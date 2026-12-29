@@ -1,0 +1,6 @@
+.tools
+dist
+node_modules
+.git
+.env*
+*.zip

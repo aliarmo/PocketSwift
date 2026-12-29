@@ -1,0 +1,25 @@
+{
+  "name": "pocketswift-preview",
+  "version": "0.1.0",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "setup": "bash setup.sh",
+    "build": "esbuild web/app.js web/worker.js --bundle --format=esm --outdir=dist",
+    "start": "npm run build && node server.js",
+    "test": "npm run build && node --test tests/*.test.js"
+  },
+  "dependencies": {
+    "@bjorn3/browser_wasi_shim": "^0.4.2",
+    "fflate": "^0.8.4",
+    "highlight.js": "^11.13.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "playwright-core": "^1.66.1"
+  }
+}

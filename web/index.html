@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>PocketSwift • SwiftUI playground</title>
+  <link rel="stylesheet" href="/style.css" />
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 32 32" width="31" height="31" aria-hidden="true">
+        <rect width="32" height="32" rx="9" fill="#fa6237" />
+        <path d="M7 9l9 7-3-9 11 12-4 6-11-4 7-1Z" fill="white" /></svg
+      >PocketSwift
+    </div>
+    <select id="example" aria-label="Example">
+      <option value="Tide">Tide · Water tracker</option>
+      <option value="Kit">Kit · Checklist</option>
+    </select>
+    <button id="export">↓ Export ZIP</button>
+  </header>
+  <main>
+    <section id="editor">
+      <div class="bar">
+        <strong>App.swift</strong><span id="info">SwiftUI</span
+        ><button id="run" aria-label="Run">▶ Run</button>
+      </div>
+      <div id="code">
+        <pre id="numbers"></pre>
+        <pre id="highlight" aria-hidden="true"></pre>
+        <textarea
+          id="source"
+          spellcheck="false"
+          autocapitalize="off"
+          autocorrect="off"
+          aria-label="Swift source"
+        ></textarea>
+      </div>
+      <pre id="error" hidden></pre>
+      <form>
+        <input
+          id="prompt"
+          placeholder="Ask AI to edit this app…"
+          required
+          aria-label="AI edit"
+        /><button id="ask">Draft</button>
+      </form>
+      <small id="notice">AI drafts change the editor only. Review before running.</small>
+    </section>
+    <section id="stage">
+      <div class="bar">
+        <span id="status" role="status">Starting</span>
+        <select id="device" aria-label="Preview size">
+          <option>iPhone</option>
+          <option>iPad</option>
+          <option>Foldable</option>
+        </select>
+        <button id="rotate" title="Rotate" aria-label="Rotate">⟳</button
+        ><button id="restart" title="Restart app">Restart</button>
+      </div>
+      <div id="canvas">
+        <div id="shell"><div id="screen"></div></div>
+      </div>
+      <footer>SWIFT / WEBASSEMBLY</footer>
+    </section>
+  </main>
+  <nav>
+    <button id="previewTab" class="active">Preview</button><button id="codeTab">Code</button>
+  </nav>
+  <script type="module" src="/app.js"></script>
+</html>

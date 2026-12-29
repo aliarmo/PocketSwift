@@ -1,0 +1,23 @@
+// !$*UTF8*$!
+{
+ archiveVersion = 1;
+ classes = {};
+ objectVersion = 56;
+ objects = {
+  100000000000000000000001 = {isa = PBXProject; buildConfigurationList = 100000000000000000000009; compatibilityVersion = "Xcode 14.0"; developmentRegion = en; knownRegions = (en, Base); mainGroup = 100000000000000000000002; productRefGroup = 100000000000000000000003; projectDirPath = ""; projectRoot = ""; targets = (100000000000000000000004); };
+  100000000000000000000002 = {isa = PBXGroup; children = (100000000000000000000005,100000000000000000000003); sourceTree = "<group>"; };
+  100000000000000000000003 = {isa = PBXGroup; children = (100000000000000000000006); name = Products; sourceTree = "<group>"; };
+  100000000000000000000004 = {isa = PBXNativeTarget; buildConfigurationList = 10000000000000000000000A; buildPhases = (100000000000000000000007); buildRules = (); dependencies = (); name = Pocket; productName = Pocket; productReference = 100000000000000000000006; productType = "com.apple.product-type.application"; };
+  100000000000000000000005 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App.swift; sourceTree = "<group>"; };
+  100000000000000000000006 = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Pocket.app; sourceTree = BUILT_PRODUCTS_DIR; };
+  100000000000000000000007 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (100000000000000000000008); runOnlyForDeploymentPostprocessing = 0; };
+  100000000000000000000008 = {isa = PBXBuildFile; fileRef = 100000000000000000000005; };
+  100000000000000000000009 = {isa = XCConfigurationList; buildConfigurations = (10000000000000000000000B,10000000000000000000000C); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+  10000000000000000000000A = {isa = XCConfigurationList; buildConfigurations = (10000000000000000000000D,10000000000000000000000E); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+  10000000000000000000000B = {isa = XCBuildConfiguration; buildSettings = {SDKROOT = iphoneos; IPHONEOS_DEPLOYMENT_TARGET = 17.0; SWIFT_VERSION = 5.0; SWIFT_OPTIMIZATION_LEVEL = "-Onone"; }; name = Debug; };
+  10000000000000000000000C = {isa = XCBuildConfiguration; buildSettings = {SDKROOT = iphoneos; IPHONEOS_DEPLOYMENT_TARGET = 17.0; SWIFT_VERSION = 5.0; }; name = Release; };
+  10000000000000000000000D = {isa = XCBuildConfiguration; buildSettings = {PRODUCT_NAME = Pocket; ALWAYS_SEARCH_USER_PATHS = NO; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_KEY_UILaunchScreen_Generation = YES; INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES; PRODUCT_BUNDLE_IDENTIFIER = org.example.pocket; TARGETED_DEVICE_FAMILY = "1,2"; }; name = Debug; };
+  10000000000000000000000E = {isa = XCBuildConfiguration; buildSettings = {PRODUCT_NAME = Pocket; ALWAYS_SEARCH_USER_PATHS = NO; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_KEY_UILaunchScreen_Generation = YES; INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES; PRODUCT_BUNDLE_IDENTIFIER = org.example.pocket; TARGETED_DEVICE_FAMILY = "1,2"; }; name = Release; };
+ };
+ rootObject = 100000000000000000000001;
+}

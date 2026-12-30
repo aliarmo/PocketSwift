@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'none'; img-src data:; script-src 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+  />
+  <title>PocketSwift · Browser / iOS</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    :root {
+      font:
+        14px/1.5 -apple-system,
+        BlinkMacSystemFont,
+        system-ui,
+        sans-serif;
+      color: #202329;
+      background: #f3f4f6;
+      font-variant-numeric: tabular-nums;
+    }
+    body,
+    h1,
+    h2,
+    p,
+    figure {
+      margin: 0;
+    }
+    body {
+      display: grid;
+      grid-template-columns: 294px 1fr;
+      min-height: 100dvh;
+    }
+    aside {
+      background: white;
+      border-right: 1px solid #dfe0e3;
+      padding: 28px 22px;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: -0.6px;
+    }
+    header svg {
+      width: 27px;
+      height: 27px;
+    }
+    h1 {
+      font-size: 23px;
+      margin: 24px 0 12px;
+      letter-spacing: -0.6px;
+    }
+    h2 {
+      font-size: 22px;
+      letter-spacing: -0.4px;
+    }
+    small,
+    p,
+    figcaption {
+      color: #656b76;
+      font-size: 13px;
+    }
+    button,
+    select,
+    input {
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+    }
+    button {
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+    }
+    button:hover {
+      background: #eef0f4;
+    }
+    [aria-pressed='true'] {
+      color: white;
+      background: #202329 !important;
+    }
+    nav button,
+    nav div {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 74px 58px;
+      text-align: right;
+      padding: 6px 8px;
+    }
+    nav :first-child {
+      text-align: left;
+    }
+    nav div {
+      text-align: right !important;
+      color: #686f7c;
+      font-size: 12px;
+    }
+    nav :is(span, small):not(:first-child) {
+      text-align: right;
+    }
+    nav button {
+      margin: 2px 0;
+    }
+    nav button span:first-child {
+      font-weight: 580;
+    }
+    aside p {
+      border-top: 1px solid #e8e9ed;
+      margin-top: 18px;
+      padding-top: 16px;
+      line-height: 1.7;
+    }
+    main {
+      min-width: 0;
+      align-self: center;
+      padding: 24px clamp(18px, 3vw, 60px);
+    }
+    section {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+    #mode {
+      display: flex;
+      border: 1px solid #dedfe3;
+      background: white;
+      padding: 3px;
+      border-radius: 11px;
+    }
+    #mode button {
+      padding: 6px 13px;
+    }
+    summary {
+      cursor: pointer;
+    }
+    details {
+      margin-top: 12px;
+      color: #626975;
+      font-size: 13px;
+    }
+    .stage {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(8px, 1.4vw, 30px);
+      margin: 18px 0;
+      align-items: center;
+    }
+    figcaption {
+      font-weight: 580;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+    .frame {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      box-shadow:
+        0 4px 16px #0000000e,
+        0 0 0 1px #0001;
+      border-radius: 6px;
+      margin: auto;
+      width: 100%;
+      max-width: calc((100dvh - 290px) * var(--ratio));
+    }
+    img, canvas {
+      display: block;
+      width: 100%;
+      user-select: none;
+      pointer-events: none;
+    }
+    .stage[data-split='true'] {
+      grid-template-columns: 1fr;
+    }
+    .stage[data-split='true'] figure:not(:first-child),
+    .stage:not([data-split='true']) #overlay,
+    .stage:not([data-split='true']) input,
+    .stage:not([data-split='true']) #line,
+    select {
+      display: none;
+    }
+    #overlay,
+    #line,
+    #cut {
+      position: absolute;
+      inset: 0;
+      margin: 0;
+    }
+    #overlay {
+      clip-path: inset(0 0 0 var(--cut));
+    }
+    #line {
+      background: #f95b38;
+      width: 2px;
+      left: var(--cut);
+      transform: translateX(-1px);
+    }
+    #cut {
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: ew-resize;
+      touch-action: pan-y;
+    }
+    .frame:focus-within {
+      outline: 2px solid #2964d8;
+      outline-offset: 3px;
+    }
+    #details {
+      font-size: 13px;
+      line-height: 1.85;
+    }
+    @media (max-width: 1020px) {
+      body {
+        display: block;
+      }
+      aside {
+        padding: 14px 18px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        border: 0;
+        border-bottom: 1px solid #ddd;
+      }
+      nav,
+      aside p,
+      h1 {
+        display: none;
+      }
+      select {
+        display: block;
+        max-width: 55%;
+        background: white;
+        border: 1px solid #ddd;
+        border-radius: 7px;
+        padding: 7px;
+      }
+      main {
+        padding-top: 16px;
+      }
+      .frame {
+        max-width: calc((100dvh - 320px) * var(--ratio));
+      }
+    }
+    @media (max-width: 650px) {
+      header {
+        font-size: 16px;
+      }
+      h2 {
+        font-size: 19px;
+      }
+      #mode button {
+        padding: 6px 10px;
+      }
+      .stage:not([data-split='true']) {
+        grid-template-columns: repeat(3, minmax(190px, 66%));
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        padding: 0 2px 8px;
+        gap: 12px;
+      }
+      figure {
+        scroll-snap-align: center;
+      }
+      .frame {
+        max-width: 100%;
+      }
+      .stage[data-split='true'] .frame {
+        max-width: min(100%, max(218px, calc((100dvh - 374px) * var(--ratio))));
+      }
+    }
+    @media (max-height: 620px) {
+      .frame {
+        max-width: 340px;
+      }
+    }
+    :root {background:#f8f7f5;color:#212024;accent-color:#dc4b1e}
+    .frame{background:white;aspect-ratio:var(--ratio);border-radius:11px}
+    #language{margin-left:auto;font-size:13px;padding:6px 9px;color:#635d5b}
+    #adjust{display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px;border-top:1px solid #dfdcd7;padding-top:14px;font-size:13px}
+    #adjust label{display:flex;gap:10px;align-items:center}
+    #amount{min-width:3ch;text-align:right;font-size:13px}
+    #threshold{width:clamp(110px,20vw,250px)}
+    #adjust label:last-of-type input{margin:0}
+    output{display:block;font-weight:580;font-size:14px;padding-top:10px}
+    [data-split=true] #line::before{content:'↔';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);padding:3px 8px;border-radius:20px;color:white;background:#dc4b1e}
+    #numbers{font-family:ui-monospace,monospace;font-size:12px}
+    #notice{white-space:pre-wrap;font-size:11px;overflow-wrap:anywhere}
+    nav button span:first-child{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+    #name{overflow-wrap:anywhere}
+    @media (min-width:1021px) {
+      body.single {display:block}
+      .single aside{padding:10px 3%;border-bottom:1px solid #ddd}
+      .single header{max-width:1320px;margin:auto}
+      .single :is(nav,aside p,h1,select){display:none}
+      .single main{max-width:1430px;margin:auto;padding-top:14px}
+      .single .frame{max-width:min(100%,max(160px,calc((100dvh - 342px) * var(--ratio))))}
+      .frame{max-width:min(100%,max(156px,calc((100dvh - 290px) * var(--ratio))))}
+    }
+    @media(max-width:1020px) {
+      aside{padding:9px 14px;gap:8px}
+      header{flex:1;gap:6px}
+      select{min-width:0;width:38%}
+      .single select{display:none}
+    }
+    @media(max-width:520px){
+      aside{padding-inline:9px}
+      header{font-size:15px}
+      header svg{width:24px}
+      #language{padding:3px;font-size:12px}
+      select{font-size:12px}
+      main{padding:13px 14px}
+      section{gap:9px}
+      .stage{margin-block:12px}
+      #adjust {padding-top:10px}
+      #threshold{width: min(40vw,160px)}
+      output{font-size:13px}
+    }
+  </style>
+  <body>
+    <aside>
+      <header>
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="9" fill="#22252a" />
+          <path d="M8 8h16v8.5a8 8 0 0 1-16 0Z" fill="white" />
+          <path d="M13.8 11.8v8l6.4-4Z" fill="#f25326" />
+        </svg>PocketSwift
+        <button id="language"></button>
+      </header>
+      <h1>Browser / iOS</h1>
+      <nav aria-label="Scenes">
+        <div><span id="scene"></span><span id="count"></span><span id="avg"></span></div>
+      </nav>
+      <select aria-label="Scene"></select>
+      <p id="intro"></p>
+    </aside>
+    <main>
+      <section>
+        <div><h2 id="name"></h2><small id="meta"></small></div>
+        <div id="mode" role="group" aria-label="View">
+          <button id="all"></button><button id="split"></button>
+        </div>
+      </section>
+      <div class="stage">
+        <figure>
+          <figcaption id="caption"></figcaption>
+          <div class="frame">
+            <img id="web" alt="Browser"/><img id="overlay" alt="iOS"/><i id="line"></i>
+            <input id="cut" type="range" min="0" max="100" value="50" aria-label="Split position">
+          </div>
+        </figure>
+        <figure>
+          <figcaption id="native"></figcaption>
+          <div class="frame"><img id="ios" alt="iOS Simulator"></div>
+        </figure>
+        <figure>
+          <figcaption id="heat"></figcaption>
+          <div class="frame"><canvas id="diff" aria-label="Difference"></canvas></div>
+        </figure>
+      </div>
+      <div id="adjust">
+        <label><span id="level"></span><input id="threshold" type="range" min="0" max="255" value="32"><strong id="amount"></strong></label>
+        <label><input id="exclude" type="checkbox"><span id="bars"></span></label>
+        <button id="reset"></button>
+      </div>
+      <output aria-live="polite"></output>
+      <p id="details"></p>
+      <details><summary id="how"></summary><p id="explain"></p><p id="numbers"></p></details>
+      <details><summary id="credits"></summary><div id="notice">
+MIT License
+
+Copyright (c) 2026 PocketSwift contributors
+Copyright (c) The Rust Project Developers (https://thanks.rust-lang.org)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+</div></details>
+    </main>
+    <script type="application/json" id="data">@@FRAMES@@</script>
+    <script type="application/octet-stream" id="engine">@@RUST@@</script>
+    <script>
+      const $=selector=>document.querySelector(selector)
+      const data=JSON.parse($('#data').textContent)
+      const encoded=$('#engine').textContent
+      const binary=Uint8Array.fromBase64 ? Uint8Array.fromBase64(encoded) : Uint8Array.from(atob(encoded),c=>c.charCodeAt(0))
+      const rust=new WebAssembly.Instance(new WebAssembly.Module(binary)).exports
+      $('#engine').remove()
+      $('#data').remove()
+      document.body.classList.toggle('single',data.length===1)
+      let zh=navigator.language.startsWith('zh')
+      const t=(en,cn)=>zh?cn:en
+      const fmt=n=>n.toLocaleString(zh?'zh-CN':'en-US')
+      let generation=0,current,heatmap,samples,mean
+      let split=matchMedia('(max-width:650px)').matches
+      const threshold=$('#threshold'),crop=$('#exclude'),output=$('output')
+      const controls=[threshold,crop,$('#reset')]
+      const buttons=data.map((item,i)=>{
+        const button=document.createElement('button')
+        const fields=[item.name,item.content.percent.toFixed(2)+'%',item.content.mean.toFixed(2)]
+        for(const value of fields){
+          const span=document.createElement('span')
+          span.textContent=value
+          button.append(span)
+        }
+        button.onclick=()=>show(i)
+        $('nav').append(button)
+        $('select').add(new Option(fields.slice(0,2).join(' · '),i))
+        return button
+      })
+      function copy(){
+        document.documentElement.lang=zh?'zh-CN':'en'
+        const text={
+          language:t('中文','EN'),scene:t('Scene','场景'),count:t('Over','超阈值'),avg:t('Mean','均差'),
+          intro:t('The table shows the recorded results within the safe area. Adjust the controls to recalculate the current scene locally.','表格显示按原始阈值、排除安全区后的结果。可在下方调整参数，本地重新计算当前画面。'),
+          all:t('All frames','三图并排'),split:t('Split view','拖动对照'),native:t('iOS Simulator','iOS 模拟器'),
+          heat:t('Difference','差异热图'),level:t('Threshold','阈值'),bars:t('Exclude safe area insets','排除安全区'),
+          reset:t('Reset','重置'),how:t('How to read this result','如何理解这组数字'),credits:t('Licenses','许可声明'),
+          explain:t('Rust compares both screenshots in this file. A pixel counts if any RGB channel differs by more than the threshold. Mean error averages all absolute channel differences on a 0–255 scale. Fonts, animation, system controls and video compression can affect the result. This measures only the captured images.','Rust 在本地比较文件里的两张截图。RGB 任一通道差值超过阈值就计入差异像素。均差为所有采样点三个通道绝对差的平均值，范围 0 到 255。字体、动画、系统控件和视频压缩都会影响结果。此处只测量截图的像素差异。'),
+        }
+        for(const [key,value] of Object.entries(text)) $('#'+key).textContent=value
+        mode(split)
+        render()
+      }
+      function describeMode(){
+        $('#details').textContent=split?t('Use All frames to see the heat map.','切换到三图并排查看差异热图。'):t('The heat map marks differences in orange.','差异热图用橙色标出超阈值位置。')
+      }
+      function mode(value){
+        split=value
+        $('.stage').dataset.split=String(split)
+        $('#caption').textContent=split?t('Browser ← Drag → iOS','左侧浏览器 · 右侧 iOS'):t('Browser','浏览器')
+        $('#all').setAttribute('aria-pressed',String(!split))
+        $('#split').setAttribute('aria-pressed',String(split))
+        if (heatmap) describeMode()
+      }
+      function render(){
+        if(!current || !heatmap) return
+        const limit=Number(threshold.value)
+        const changed=rust.compare_frames(limit)
+        const percent=changed*100/samples
+        $('#diff').getContext('2d').putImageData(heatmap,0,0)
+        $('#amount').textContent=limit
+        $('#meta').textContent=current.width+' × '+current.height+' px · '+t(percent.toFixed(2)+'% above '+limit,'超阈值 '+percent.toFixed(2)+'% · 阈值 '+limit)
+        output.dataset.stats=JSON.stringify({samples,threshold:limit,changed,mean})
+        output.textContent=fmt(changed)+' / '+fmt(samples)+t(' pixels over threshold',' 个像素超阈值')+' · '+t('Mean RGB error ','RGB 均差 ')+mean.toFixed(2)+' / 255'
+        describeMode()
+        const {full,content}=current
+        $('#numbers').textContent=t('Recorded at ','原始阈值 ')+content.threshold+' · '+t('Content ','内容 ')+content.percent.toFixed(2)+'% · '+t('Full frame ','全图 ')+full.percent.toFixed(2)+'%'
+      }
+      function analyze(){
+        if(!heatmap) return
+        const {width,height,bounds}=current
+        const [l,t,r,b]=crop.checked?bounds:[0,0,width,height]
+        samples=(r-l)*(b-t)
+        mean=rust.analyze_region(width,height,l,t,r,b)
+        if(mean<0) throw Error('Invalid bounds.')
+        render()
+      }
+      function reset(){
+        threshold.value=current.content.threshold
+        crop.checked=current.exclude
+        $('#cut').value=50
+        $('#cut').oninput()
+        analyze()
+      }
+      async function show(i){
+        const epoch=++generation
+        const item=current=data[i]
+        heatmap=null
+        controls.forEach(el=>el.disabled=true)
+        delete output.dataset.stats
+        output.textContent=t('Reading frames…','正在读取截图…')
+        $('#name').textContent=item.name
+        $('#meta').textContent=$('#details').textContent=''
+        buttons.forEach((b,n)=>b.setAttribute('aria-pressed',String(n===i)))
+        $('select').selectedIndex=i
+        const {width,height}=item
+        $('.stage').style.setProperty('--ratio',width/height)
+        $('#diff').width=width
+        $('#diff').height=height
+        const inputs=[$('#web'),$('#ios')]
+        $('#web').src=item.web
+        $('#ios').src=$('#overlay').src=item.ios
+        try {
+          await Promise.all(inputs.map(img=>img.decode()))
+          if(epoch!==generation)return
+          const count=width*height
+          const ptr=rust.comparison_buffer(count)
+          if(!ptr)throw Error('Unexpected image size.')
+          const pixels=new Uint8ClampedArray(rust.memory.buffer,ptr,count*12)
+          const ctx=$('#diff').getContext('2d',{willReadFrequently:true,alpha:false})
+          for(const [n,img] of inputs.entries()){
+            ctx.drawImage(img,0,0)
+            pixels.set(ctx.getImageData(0,0,width,height).data,n*count*4)
+          }
+          heatmap=new ImageData(pixels.subarray(count*8),width,height)
+          controls.forEach(el=>el.disabled=false)
+          reset()
+        }catch(e){
+          if(epoch===generation)output.textContent=e.message
+        }
+      }
+      $('#cut').oninput=()=>$('.stage').style.setProperty('--cut',$('#cut').value+'%')
+      $('#language').onclick=()=>{zh=!zh;copy()}
+      $('select').onchange=e=>show(e.target.selectedIndex)
+      $('#all').onclick=()=>mode(false)
+      $('#split').onclick=()=>mode(true)
+      threshold.oninput=render
+      crop.onchange=analyze
+      $('#reset').onclick=reset
+      copy()
+      show(0)
+    </script>
+  </body>
+</html>

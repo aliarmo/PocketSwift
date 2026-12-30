@@ -1,0 +1,334 @@
+{
+  "version": 1,
+  "unmatched": "offline",
+  "responses": {
+    "https://rickandmortyapi.com/api/character?page=1": {
+      "json": {
+        "info": {
+          "count": 2,
+          "pages": 1,
+          "prev": null,
+          "next": null
+        },
+        "results": [
+          {
+            "id": 1,
+            "name": "Asha Vale",
+            "status": "Alive",
+            "species": "Human",
+            "gender": "Female",
+            "origin": {
+              "name": "Orbit 9",
+              "url": "https://rickandmortyapi.com/api/location/2"
+            },
+            "location": {
+              "name": "Prism Bay",
+              "url": "https://rickandmortyapi.com/api/location/1"
+            },
+            "episode": [
+              "https://rickandmortyapi.com/api/episode/1"
+            ],
+            "url": "https://rickandmortyapi.com/api/character/1"
+          },
+          {
+            "id": 2,
+            "name": "Tomo Reed",
+            "status": "unknown",
+            "species": "Robot",
+            "gender": "Genderless",
+            "origin": {
+              "name": "Prism Bay",
+              "url": "https://rickandmortyapi.com/api/location/1"
+            },
+            "location": {
+              "name": "Orbit 9",
+              "url": "https://rickandmortyapi.com/api/location/2"
+            },
+            "episode": [
+              "https://rickandmortyapi.com/api/episode/2"
+            ],
+            "url": "https://rickandmortyapi.com/api/character/2"
+          }
+        ]
+      }
+    },
+    "https://rickandmortyapi.com/api/character/1": {
+      "json": {
+        "id": 1,
+        "name": "Asha Vale",
+        "status": "Alive",
+        "species": "Human",
+        "gender": "Female",
+        "origin": {
+          "name": "Orbit 9",
+          "url": "https://rickandmortyapi.com/api/location/2"
+        },
+        "location": {
+          "name": "Prism Bay",
+          "url": "https://rickandmortyapi.com/api/location/1"
+        },
+        "episode": [
+          "https://rickandmortyapi.com/api/episode/1"
+        ],
+        "url": "https://rickandmortyapi.com/api/character/1"
+      }
+    },
+    "https://rickandmortyapi.com/api/character/2": {
+      "json": {
+        "id": 2,
+        "name": "Tomo Reed",
+        "status": "unknown",
+        "species": "Robot",
+        "gender": "Genderless",
+        "origin": {
+          "name": "Prism Bay",
+          "url": "https://rickandmortyapi.com/api/location/1"
+        },
+        "location": {
+          "name": "Orbit 9",
+          "url": "https://rickandmortyapi.com/api/location/2"
+        },
+        "episode": [
+          "https://rickandmortyapi.com/api/episode/2"
+        ],
+        "url": "https://rickandmortyapi.com/api/character/2"
+      }
+    },
+    "https://rickandmortyapi.com/api/location?page=1": {
+      "json": {
+        "info": {
+          "count": 2,
+          "pages": 1,
+          "prev": null,
+          "next": null
+        },
+        "results": [
+          {
+            "id": 1,
+            "name": "Prism Bay",
+            "type": "Island",
+            "dimension": "Archipelago",
+            "residents": [
+              "https://rickandmortyapi.com/api/character/1"
+            ],
+            "url": "https://rickandmortyapi.com/api/location/1"
+          },
+          {
+            "id": 2,
+            "name": "Orbit 9",
+            "type": "Station",
+            "dimension": "Archipelago",
+            "residents": [
+              "https://rickandmortyapi.com/api/character/2"
+            ],
+            "url": "https://rickandmortyapi.com/api/location/2"
+          }
+        ]
+      }
+    },
+    "https://rickandmortyapi.com/api/location/1": {
+      "json": {
+        "id": 1,
+        "name": "Prism Bay",
+        "type": "Island",
+        "dimension": "Archipelago",
+        "residents": [
+          "https://rickandmortyapi.com/api/character/1"
+        ],
+        "url": "https://rickandmortyapi.com/api/location/1"
+      }
+    },
+    "https://rickandmortyapi.com/api/location/2": {
+      "json": {
+        "id": 2,
+        "name": "Orbit 9",
+        "type": "Station",
+        "dimension": "Archipelago",
+        "residents": [
+          "https://rickandmortyapi.com/api/character/2"
+        ],
+        "url": "https://rickandmortyapi.com/api/location/2"
+      }
+    },
+    "https://rickandmortyapi.com/api/episode?page=1": {
+      "json": {
+        "info": {
+          "count": 2,
+          "pages": 1,
+          "prev": null,
+          "next": null
+        },
+        "results": [
+          {
+            "id": 1,
+            "name": "Charting the fog",
+            "air_date": "June 5, 2024",
+            "episode": "S01E01",
+            "characters": [
+              "https://rickandmortyapi.com/api/character/1"
+            ],
+            "url": "https://rickandmortyapi.com/api/episode/1"
+          },
+          {
+            "id": 2,
+            "name": "A beacon in orbit",
+            "air_date": "June 6, 2024",
+            "episode": "S01E02",
+            "characters": [
+              "https://rickandmortyapi.com/api/character/2"
+            ],
+            "url": "https://rickandmortyapi.com/api/episode/2"
+          }
+        ]
+      }
+    },
+    "https://rickandmortyapi.com/api/episode/1": {
+      "json": {
+        "id": 1,
+        "name": "Charting the fog",
+        "air_date": "June 5, 2024",
+        "episode": "S01E01",
+        "characters": [
+          "https://rickandmortyapi.com/api/character/1"
+        ],
+        "url": "https://rickandmortyapi.com/api/episode/1"
+      }
+    },
+    "https://rickandmortyapi.com/api/episode/2": {
+      "json": {
+        "id": 2,
+        "name": "A beacon in orbit",
+        "air_date": "June 6, 2024",
+        "episode": "S01E02",
+        "characters": [
+          "https://rickandmortyapi.com/api/character/2"
+        ],
+        "url": "https://rickandmortyapi.com/api/episode/2"
+      }
+    },
+    "https://rickandmortyapi.com/api/character?page=1&status=alive": {
+      "json": {
+        "info": {
+          "count": 1,
+          "pages": 1,
+          "prev": null,
+          "next": null
+        },
+        "results": [
+          {
+            "id": 1,
+            "name": "Asha Vale",
+            "status": "Alive",
+            "species": "Human",
+            "gender": "Female",
+            "origin": {
+              "name": "Orbit 9",
+              "url": "https://rickandmortyapi.com/api/location/2"
+            },
+            "location": {
+              "name": "Prism Bay",
+              "url": "https://rickandmortyapi.com/api/location/1"
+            },
+            "episode": [
+              "https://rickandmortyapi.com/api/episode/1"
+            ],
+            "url": "https://rickandmortyapi.com/api/character/1"
+          }
+        ]
+      }
+    },
+    "https://rickandmortyapi.com/api/character?page=1&gender=female": {
+      "json": {
+        "info": {
+          "count": 1,
+          "pages": 1,
+          "prev": null,
+          "next": null
+        },
+        "results": [
+          {
+            "id": 1,
+            "name": "Asha Vale",
+            "status": "Alive",
+            "species": "Human",
+            "gender": "Female",
+            "origin": {
+              "name": "Orbit 9",
+              "url": "https://rickandmortyapi.com/api/location/2"
+            },
+            "location": {
+              "name": "Prism Bay",
+              "url": "https://rickandmortyapi.com/api/location/1"
+            },
+            "episode": [
+              "https://rickandmortyapi.com/api/episode/1"
+            ],
+            "url": "https://rickandmortyapi.com/api/character/1"
+          }
+        ]
+      }
+    },
+    "https://rickandmortyapi.com/api/character?page=1&gender=genderless": {
+      "json": {
+        "info": {
+          "count": 1,
+          "pages": 1,
+          "prev": null,
+          "next": null
+        },
+        "results": [
+          {
+            "id": 2,
+            "name": "Tomo Reed",
+            "status": "unknown",
+            "species": "Robot",
+            "gender": "Genderless",
+            "origin": {
+              "name": "Prism Bay",
+              "url": "https://rickandmortyapi.com/api/location/1"
+            },
+            "location": {
+              "name": "Orbit 9",
+              "url": "https://rickandmortyapi.com/api/location/2"
+            },
+            "episode": [
+              "https://rickandmortyapi.com/api/episode/2"
+            ],
+            "url": "https://rickandmortyapi.com/api/character/2"
+          }
+        ]
+      }
+    },
+    "https://rickandmortyapi.com/api/character?page=1&name=Asha": {
+      "json": {
+        "info": {
+          "count": 1,
+          "pages": 1,
+          "prev": null,
+          "next": null
+        },
+        "results": [
+          {
+            "id": 1,
+            "name": "Asha Vale",
+            "status": "Alive",
+            "species": "Human",
+            "gender": "Female",
+            "origin": {
+              "name": "Orbit 9",
+              "url": "https://rickandmortyapi.com/api/location/2"
+            },
+            "location": {
+              "name": "Prism Bay",
+              "url": "https://rickandmortyapi.com/api/location/1"
+            },
+            "episode": [
+              "https://rickandmortyapi.com/api/episode/1"
+            ],
+            "url": "https://rickandmortyapi.com/api/character/1"
+          }
+        ]
+      }
+    }
+  }
+}

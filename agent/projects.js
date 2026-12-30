@@ -1,0 +1,122 @@
+import { mkdir, readFile, readdir, rename, rm, writeFile } from 'node:fs/promises'
+import { homedir } from 'node:os'
+import { join } from 'node:path'
+import { fileLabel, validate } from '../web/project.js'
+
+// <home>/<id>/App holds the plain files Claude can edit. The conversation,
+// the complete project and its versions stay outside that directory.
+const home = () => process.env.POCKET_AGENT_HOME || join(homedir(), 'PocketSwift')
+const editable = /^(?!\.)[^/]+\.(?:swift|metal|json|csv|txt|md|markdown|plist|xcstrings)$/
+const plain = (file) => !file.module && !file.namespace && editable.test(file.name)
+export const validId = (id) => typeof id === 'string' && /^\d{8}-[\da-f]{8}$/.test(id)
+
+const readJSON = (path) => readFile(path, 'utf8').then(JSON.parse)
+async function writeJSON(path, value) {
+  await writeFile(path + '.tmp', JSON.stringify(value))
+  await rename(path + '.tmp', path)
+}
+
+export async function listProjects() {
+  const ids = (await readdir(home()).catch(() => [])).filter(validId)
+  const projects = await Promise.all(ids.map(async (id) => {
+    const state = await readJSON(join(home(), id, 'state.json')).catch(() => null)
+    return state && { id, title: state.title, updated: state.updated }
+  }))
+  return projects.filter(Boolean).sort((a, b) => b.updated - a.updated)
+}
+
+export async function openProject(id) {
+  if (!validId(id)) throw Error('Unknown project.')
+  const root = join(home(), id), dir = join(root, 'App')
+  let state = await readJSON(join(root, 'state.json')).catch((error) => {
+    if (error.code === 'ENOENT') return null
+    throw error
+  })
+  const exists = Boolean(state)
+  state ??= { title: 'New app', updated: Date.now(), messages: [], versions: 0 }
+  let files = exists ? await readJSON(join(root, 'project.json')) : []
+  const version = (n) => readJSON(join(root, 'versions', n + '.json'))
+
+  return {
+    root, dir, state, exists, version,
+    get files() { return files },
+    // The editor is the source of truth between turns. Returns the names that
+    // differ from what Claude last saw.
+    async save(next) {
+      validate(next)
+      await mkdir(join(root, 'versions'), { recursive: true })
+      await mkdir(dir, { recursive: true })
+      const previous = files
+      const wanted = new Map(next.filter(plain).map((file) => [file.name, file.source]))
+      for (const file of previous)
+        if (plain(file) && !wanted.has(file.name)) await rm(join(dir, file.name), { force: true })
+      for (const [name, source] of wanted) {
+        const path = join(dir, name)
+        if (await readFile(path, 'utf8').catch(() => null) !== source) await writeFile(path, source)
+      }
+      files = next
+      await this.store()
+      if (!state.versions) return []
+      const seen = new Map((await version(state.versions)).map((file) => [fileLabel(file), file.source]))
+      const names = next.filter((file) => seen.get(fileLabel(file)) !== file.source).map(fileLabel)
+      const current = new Set(next.map(fileLabel))
+      return [...names, ...[...seen.keys()].filter((name) => !current.has(name))]
+    },
+    // Merge Claude's edits into the project and report what the editor needs.
+    async collect() {
+      const entries = await readdir(dir, { withFileTypes: true })
+      const sources = new Map()
+      for (const entry of entries) {
+        if (!entry.isFile() || !editable.test(entry.name)) continue
+        const source = await readFile(join(dir, entry.name), 'utf8')
+        if (source.trim()) sources.set(entry.name, source)
+      }
+      const write = [], remove = [], next = []
+      let settings
+      for (const file of files) {
+        if (!plain(file)) next.push(file)
+        else if (!sources.has(file.name)) {
+          remove.push(fileLabel(file))
+          if (file.name.endsWith('.swift')) {
+            const { name, source, ...rest } = file
+            settings = { ...settings, ...rest }
+          }
+        } else {
+          const source = sources.get(file.name)
+          const changed = source !== file.source
+          next.push(changed ? { ...file, source } : file)
+          if (changed) write.push(next.at(-1))
+          sources.delete(file.name)
+        }
+      }
+      for (const [name, source] of sources) {
+        try {
+          validate([{ name, source }])
+        } catch {
+          continue // An unusable name would block every later save.
+        }
+        next.push({ name, source })
+        write.push(next.at(-1))
+      }
+      // Build settings stay with the app when the file carrying them is gone.
+      const heir = settings && next.find((file) => plain(file) && file.name.endsWith('.swift'))
+      if (heir) {
+        Object.assign(heir, settings)
+        if (!write.includes(heir)) write.push(heir)
+      }
+      files = next
+      return { write, remove }
+    },
+    // ponytail: versions are full copies, share unchanged images if disk use matters
+    async commit() {
+      const last = state.versions ? JSON.stringify(await version(state.versions)) : ''
+      if (JSON.stringify(files) !== last) await writeJSON(join(root, 'versions', ++state.versions + '.json'), files)
+      await this.store()
+    },
+    async store() {
+      state.updated = Date.now()
+      await writeJSON(join(root, 'project.json'), files)
+      await writeJSON(join(root, 'state.json'), state)
+    },
+  }
+}

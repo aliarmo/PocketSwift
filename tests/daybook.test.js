@@ -1,0 +1,87 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { playground } from './playground.js'
+
+test(
+  'Daybook uses Foundation, typed destinations, sheets, alerts and persistent JSON',
+  { timeout: 120000 },
+  async (t) => {
+    const { page, origin, ready, see, click, ui } = await playground(t)
+    page.setDefaultTimeout(9000)
+    await page.goto(origin + '/?example=Daybook')
+    await ready()
+    await see('Daybook')
+    await see('Walk along the coast')
+    await click('New note')
+    const panel = ui.getByRole('dialog')
+    await panel.getByText('New entry').waitFor()
+    assert.ok(await panel.getByRole('button', { name: 'Save' }).isDisabled())
+    const input = panel.getByPlaceholder('Write something')
+    await input.fill('星光 · Visit the observatory')
+    await input.press('Enter')
+    await panel.waitFor({ state: 'detached' })
+    await see('星光 · Visit the observatory')
+    await page.click('#restart')
+    await ready()
+    await see('星光 · Visit the observatory')
+    await ui.getByPlaceholder('Find a note').fill('observatory')
+    await see('JOURNAL   /   1')
+    await ui.getByText('星光 · Visit the observatory', { exact: true }).click()
+    await see('Delete note')
+    await click('‹ Back')
+    await see('Daybook')
+    assert.equal(await ui.getByPlaceholder('Find a note').inputValue(), 'observatory')
+    await ui.getByText('星光 · Visit the observatory', { exact: true }).click()
+    await click('Delete note')
+    const alert = ui.getByRole('alertdialog')
+    await alert.getByText('Delete this note?').waitFor()
+    await click('Cancel')
+    await alert.waitFor({ state: 'detached' })
+    await click('Delete note')
+    await click('Delete')
+    await see('No notes here')
+    await page.reload()
+    await ready()
+    await see('Walk along the coast')
+    assert.equal(await ui.getByText('星光 · Visit the observatory', { exact: true }).count(), 0)
+  },
+)
+
+test(
+  'Daybook renames or duplicates a note from its navigation menu',
+  { timeout: 90000 },
+  async (t) => {
+    const { page, origin, ready, see, click, ui } = await playground(t)
+    await page.goto(origin + '/?example=Daybook')
+    await ready()
+    page.setDefaultTimeout(7500)
+    const action = (name) => ui.getByRole('menuitem', { name, exact: true }).click()
+    const detailTitle = (title) =>
+      ui.locator('[data-view=page]:last-child').getByText(title, { exact: true }).waitFor()
+    await ui.getByText('Plant the basil', { exact: true }).click()
+    await click('More')
+    await action('Rename')
+    const text = ui.getByPlaceholder('Note title')
+    assert.equal(await text.inputValue(), 'Plant the basil')
+    await text.fill('Abandoned title')
+    await click('Cancel')
+    await detailTitle('Plant the basil')
+    await click('More')
+    await action('Rename')
+    assert.equal(await text.inputValue(), 'Plant the basil')
+    await text.fill('')
+    await ui.getByRole('button', { name: 'Save', disabled: true }).waitFor()
+    await text.fill('Windowsill garden')
+    await text.press('Enter')
+    await detailTitle('Windowsill garden')
+    await click('More')
+    await action('Duplicate')
+    await see('Windowsill garden (copy)')
+    await page.click('#restart')
+    await ready()
+    await see('Windowsill garden')
+    await see('Windowsill garden (copy)')
+    await see('JOURNAL   /   4')
+    assert.equal(await ui.getByText('Plant the basil', { exact: true }).count(), 0)
+  },
+)

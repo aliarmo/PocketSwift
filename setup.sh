@@ -29,3 +29,4 @@ else
 fi
 "$compiler" --version
 echo "$compiler" > compiler
+download sqlite-amalgamation-3550000.zip https://sqlite.org/2026/sqlite-amalgamation-3550000.zip c3408626159420e3096ff78825648787eb92e3e1250ecbae1ea096cfeb1fd782

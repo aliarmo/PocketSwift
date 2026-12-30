@@ -1,0 +1,144 @@
+{
+  "version": 1,
+  "unmatched": "offline",
+  "responses": {
+    "https://openlibrary.org/search.json?q=": {
+      "json": {
+        "numFound": 0,
+        "start": 0,
+        "docs": []
+      }
+    },
+    "https://openlibrary.org/search.json?q=Swift": {
+      "json": {
+        "numFound": 3,
+        "start": 0,
+        "docs": [
+          {
+            "key": "/works/Swift0",
+            "title": "Swift in Small Steps",
+            "author_name": [
+              "Lin Reed"
+            ]
+          },
+          {
+            "key": "/works/Swift1",
+            "title": "Views and Values",
+            "author_name": [
+              "Priya Day"
+            ]
+          },
+          {
+            "key": "/works/Swift2",
+            "title": "Programming by the Bay",
+            "author_name": [
+              "Jules Yu"
+            ]
+          }
+        ]
+      }
+    },
+    "https://openlibrary.org/search.json?q=swift": {
+      "json": {
+        "numFound": 3,
+        "start": 0,
+        "docs": [
+          {
+            "key": "/works/Swift0",
+            "title": "Swift in Small Steps",
+            "author_name": [
+              "Lin Reed"
+            ]
+          },
+          {
+            "key": "/works/Swift1",
+            "title": "Views and Values",
+            "author_name": [
+              "Priya Day"
+            ]
+          },
+          {
+            "key": "/works/Swift2",
+            "title": "Programming by the Bay",
+            "author_name": [
+              "Jules Yu"
+            ]
+          }
+        ]
+      }
+    },
+    "https://openlibrary.org/search.json?q=Moon": {
+      "json": {
+        "numFound": 2,
+        "start": 0,
+        "docs": [
+          {
+            "key": "/works/Moon0",
+            "title": "A Moon Between Islands",
+            "author_name": [
+              "Eden Park"
+            ]
+          },
+          {
+            "key": "/works/Moon1",
+            "title": "Night Maps",
+            "author_name": [
+              "Alex Roy"
+            ]
+          }
+        ]
+      }
+    },
+    "https://openlibrary.org/search.json?q=moon": {
+      "json": {
+        "numFound": 2,
+        "start": 0,
+        "docs": [
+          {
+            "key": "/works/Moon0",
+            "title": "A Moon Between Islands",
+            "author_name": [
+              "Eden Park"
+            ]
+          },
+          {
+            "key": "/works/Moon1",
+            "title": "Night Maps",
+            "author_name": [
+              "Alex Roy"
+            ]
+          }
+        ]
+      }
+    },
+    "https://openlibrary.org/search.json?q=deep%20sea": {
+      "json": {
+        "numFound": 1,
+        "start": 0,
+        "docs": [
+          {
+            "key": "/works/deep0",
+            "title": "Deep Sea Gardens",
+            "author_name": [
+              "Rin Fox"
+            ]
+          }
+        ]
+      }
+    },
+    "https://openlibrary.org/search.json?q=Cloud": {
+      "json": {
+        "numFound": 0,
+        "start": 0,
+        "docs": []
+      }
+    },
+    "https://openlibrary.org/search.json?q=cloud": {
+      "json": {
+        "numFound": 0,
+        "start": 0,
+        "docs": []
+      }
+    }
+  }
+}

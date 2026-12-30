@@ -1,0 +1,73 @@
+[
+  {
+    "repo": "SteveLeungYL/WaterTracker",
+    "commit": "6ecaeb22bc608849a68d8ae0e2638fc34ed25bba",
+    "sha256": "2ff61a376f4a475ed41d496a672695bedf5acb2808cf46fdc67ca48948e5b7be",
+    "swift": 19,
+    "cohort": "extended",
+    "nativeLimitation": "NotificationHandler.swift imports SwiftUICore directly. The installed Apple SDK requires import SwiftUI."
+  },
+  {
+    "repo": "marty-suzuki/GitHubSearchWithSwiftUI",
+    "commit": "73b5b0a08a27aef3618070a57f8c985be0f68ae5",
+    "sha256": "66bcc33c8a7d9efa31e036d089728c2a5447e0530259fcbac18ea2b252dfea0b",
+    "swift": 13,
+    "cohort": "extended",
+    "nativeLimitation": "The installed Apple SDK removed the early SwiftUI border(_:width:cornerRadius:) overload."
+  },
+  {
+    "repo": "sarimk80/Space",
+    "commit": "48e9444d664c7a7871c903a3567860de7ad3f886",
+    "sha256": "1e23ad544041fd799d8e84d223a63bb961d50c3ac2d042754bccb0af88cd855b",
+    "swift": 17,
+    "cohort": "extended",
+    "nativeLimitation": "The original project uses the early toolbarBackground(_:in:) overload. The installed Apple SDK expects for:."
+  },
+  {
+    "repo": "sameersyd/Expenso-iOS",
+    "commit": "3117e0457355ee18f5ec1ccec8f22760b29e144b",
+    "sha256": "fb9fa38e003bed9b2f3932aadc4d7c69ab995e498c3e8a8491a746e896d895e5",
+    "swift": 297,
+    "cohort": "extended",
+    "vendored": [
+      {
+        "name": "Charts",
+        "module": "Charts",
+        "swift": 140
+      },
+      {
+        "name": "lottie-ios",
+        "module": "Lottie",
+        "swift": 130
+      }
+    ],
+    "nativeLimitation": "The vendored Charts 3.6.0 ChartDataSet no longer satisfies RangeReplaceableCollection in the installed SDK."
+  },
+  {
+    "repo": "gromb57/ios-wwdc23__AdoptingSwiftDataForACoreDataApp",
+    "commit": "592b9cd569566e0ee1bfdca4c0685e8753957716",
+    "sha256": "7431925cca2b5624f7cefe08bd2fe0fbec457e4775cf011554c643916cd8e43c",
+    "swift": 14,
+    "cohort": "extended",
+    "target": "Trips-CoreData/SampleTrips",
+    "variant": "CoreData",
+    "nativeLimitation": "The original @MainActor #Preview declarations are rejected by the installed Apple SDK."
+  },
+  {
+    "repo": "gromb57/ios-wwdc23__AdoptingSwiftDataForACoreDataApp",
+    "commit": "592b9cd569566e0ee1bfdca4c0685e8753957716",
+    "sha256": "7431925cca2b5624f7cefe08bd2fe0fbec457e4775cf011554c643916cd8e43c",
+    "swift": 15,
+    "cohort": "extended",
+    "target": "Trips-SwiftData/SampleTrips",
+    "variant": "SwiftData",
+    "nativeLimitation": "The sample uses early SwiftData APIs and @MainActor #Preview declarations that the installed SDK rejects."
+  },
+  {
+    "repo": "modak-tamajit/PathPilot",
+    "commit": "2f52b278c23fc5505249c3c8792ba206d9dfd1f0",
+    "sha256": "7350e3480ada0da3c532e23cb9615eea89c9817e7d94c4a3347a5e5164bc3a34",
+    "swift": 10,
+    "nativeLimitation": "The installed Swift compiler reports an ambiguous opacity in the original Theme.swift."
+  }
+]

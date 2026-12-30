@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>PocketSwift · Compatibility</title>
+  <style>/*STYLE*/</style>
+</head>
+<body>
+  <header><div class="wrap mast">
+    <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#213fef"/><g fill="none" stroke="#fff" stroke-linecap="round" stroke-width="2.5"><path d="M9 9l7 7-7 7m8 0h6"/><path opacity=".6" d="M17 9h6"/></g></svg>PocketSwift</div>
+    <div class="right"><button id="about"></button><button id="language"></button></div>
+  </div></header>
+  <main class="wrap">
+    <section class="intro"><div><h1 id="headline"></h1><p id="summary"></p></div>
+      <div class="metric"><strong id="score"></strong><span id="measure"></span></div>
+    </section>
+    <nav id="groups" aria-label="Reports"></nav>
+    <div class="filters">
+      <label class="search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l5 5"/></svg><input id="query" autocomplete="off" type="search"></label>
+      <select id="scope"></select>
+      <select id="sort"></select>
+    </div>
+    <div class="meta"><strong id="count" aria-live="polite"></strong><span id="scope-note"></span></div>
+    <section id="results"></section>
+    <section id="empty" hidden><p></p><button id="reset"></button></section>
+    <footer><span id="footer"></span><button id="up"></button></footer>
+  </main>
+  <dialog id="detail" aria-labelledby="dialog-title">
+    <button class="close" autofocus>×</button>
+    <div id="sheet"></div>
+  </dialog>
+  <script type="application/json" id="verified">/*REPORT*/</script>
+  <script>/*SCRIPT*/</script>
+</body>
+</html>

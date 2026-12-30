@@ -1,0 +1,240 @@
+[
+  {
+    "repo": "YORDINDIA/tidybyte",
+    "commit": "de114fb37228ab288d9d085fa37bd518e2c823a7",
+    "sha256": "a13921876dcf917076ecd50f153692612c448c35f630d0e28c3cea8bc916fb6a",
+    "bytes": 53045773
+  },
+  {
+    "repo": "PndaMan/Currents",
+    "commit": "7f63647e05d8985941a863d5e1623ee19f3cc751",
+    "sha256": "09e3cfa070fa04a844aaf2f871307f23b796e6c9489d0daf55d0c1d4029eabe7",
+    "bytes": 126046573
+  },
+  {
+    "repo": "old-bozman/gubernos-ios",
+    "commit": "2d4907230b1e0577d7cc957cf1f037c851b02d92",
+    "sha256": "6569b16ecefe5b19edb17a42a14a1b849bb0a3334f6e59bb4ef06c34e3d75609",
+    "bytes": 240753
+  },
+  {
+    "repo": "writingmate/aidictation",
+    "commit": "6fefe7f3ac0dd6629c697336007ab025e28adaee",
+    "sha256": "28bde71d0d58b5e10cc672077856809236164024edd8604f70d42b928851b5f7",
+    "bytes": 33789353
+  },
+  {
+    "repo": "youyinian288/EasySeal-ios-opensource",
+    "commit": "10c02f257ab8283ac02031c181b34f3ece2326f8",
+    "sha256": "bb910d9791f597cd8f9109a1dfa5bb6593fab2df8b8aeee0916c2828c166aebb",
+    "bytes": 17480350
+  },
+  {
+    "repo": "INotSleep/Detour",
+    "commit": "f74edc4f79bd5b27a6f59a0c5957feae33c33d86",
+    "sha256": "d7624346d43dcd07c3bd41ac1e4a15ad9c20173232314723315da40d62266f0e",
+    "bytes": 3939792
+  },
+  {
+    "repo": "bakirgdev/CrocApp",
+    "commit": "622dbea0e19c673217f15750f5b260dde062a7e4",
+    "sha256": "69bd8d23e10319f07aab42367db294a4d7e72b163fa0a543e765f9e231aebd11",
+    "bytes": 6938775
+  },
+  {
+    "repo": "andreagrandi/sleeve-price",
+    "commit": "ae0310a60354504f8389bdc25f1bd021753f6959",
+    "sha256": "8ec7e5c2106022f9c7d3bd0504af7680613c483ba5a2016367d28dd54447d3de",
+    "bytes": 42518717
+  },
+  {
+    "repo": "jtsaeed/Hour-Blocks",
+    "commit": "8c2a3ab4126f2232cb4fbc37c17ead9ea5de90ad",
+    "sha256": "ba307caa1229289e798d0d4922d80fccee5bab6a5bba8556747749361b682ea1",
+    "bytes": 2516624
+  },
+  {
+    "repo": "apoorvdarshan/fud-ai",
+    "commit": "5debe8544d0ee40394ec7c735da89ccab9e73283",
+    "error": "Archive exceeds 256 MiB"
+  },
+  {
+    "repo": "Merlin1A/resecta",
+    "commit": "40fabda4f0f965c790b51293af996256d6cf26df",
+    "sha256": "3c29cd47529d851f33d639d3797e31a738cd6ec437e24d5de06addeef9692303",
+    "bytes": 54681705
+  },
+  {
+    "repo": "leogaudin/opencaptions",
+    "commit": "7d1ba7259460957d1bc625a4213914957753d1b4",
+    "sha256": "f46cfd6dea308f96f899dd64bd74020f1c2d2fabea1b0c509f8fd4b5b8f739ac",
+    "bytes": 9809802
+  },
+  {
+    "repo": "akinal5765-byte/Silverphase",
+    "commit": "4134017d4fc702389ac47f98267318a84aa5ce7e",
+    "sha256": "3574562d66d963c1a824e8273f47b4d3e7df3f1dd4120c06714498542d42d705",
+    "bytes": 238896772
+  },
+  {
+    "repo": "kabrapratik28/ThumbFree",
+    "commit": "ae0468c0ab4b73ffa24c3aa80a965718f63ecdfc",
+    "sha256": "ef08499fc68dd1766d0a8c23eacd83d829d2a4a803d3084621c4d5b300566ac4",
+    "bytes": 49426249
+  },
+  {
+    "repo": "apoorvdarshan/verceltics",
+    "commit": "cd4b2f42c1d4b9effedfa81a5abc3d0f1b0d42a0",
+    "sha256": "9239041fda2caaae32439d249d662c723f4109311e0d6ce08e9aa4c2c2301131",
+    "bytes": 23340972
+  },
+  {
+    "repo": "Gunnarguy/OpenIntelligence",
+    "commit": "4552c0aab5872216690f4ee387539c73686a58bf",
+    "sha256": "d2ef988e6d863e2fa78bdeb06e3cbf0f98a36eb9b13ea926136d11521c033ab5",
+    "bytes": 136301895
+  },
+  {
+    "repo": "criticalmaps/criticalmaps-ios",
+    "commit": "ef2e06dbbddaae49a82bb66999d5983c1053c6e0",
+    "sha256": "ff889a1007ce5fc90c114dfae872d6bb500fe30b1f148a1e69cb5ec6a135ab88",
+    "bytes": 3796875
+  },
+  {
+    "repo": "wiltodelta/folderframe",
+    "commit": "76c34477e5a4474d8ce76cf253437be1906582e4",
+    "sha256": "bf5d6328a653cdba77c501a919cbf5dfb6c703bb721a56e7b12257f63dd10eae",
+    "bytes": 1591785
+  },
+  {
+    "repo": "ordewell/ordewell",
+    "commit": "a148f9bacb6f59665fc2966f6e0683f79b9e7d81",
+    "sha256": "0d20671180857a5db3ce965f3f44b83ee66852a74718b2a61b7ab5d68d7e1e09",
+    "bytes": 43846559
+  },
+  {
+    "repo": "pinto-notes/pinto-notes",
+    "commit": "d41dbc86e1e9834caa13fea718c036ed14f086f7",
+    "sha256": "64db00d06f908ca639184ca0ce56959e15afbb79134a809fe5d0fe734658cde6",
+    "bytes": 97242083
+  },
+  {
+    "repo": "skar404/slowth",
+    "commit": "1bcfedbe499bd07d2afe0cc8e5c64d9bc10ed686",
+    "sha256": "b9a1b7526d583a76954e3b724de15a45e68220dfa6f80f4167735bb942d005fe",
+    "bytes": 20447240
+  },
+  {
+    "repo": "apoorvdarshan/scowld",
+    "commit": "1a4762e7b8f6aa84c62b8a2614e609bd3e1629cc",
+    "sha256": "c6d2184adf501a0b11b913832412727ffbbc5aff65e09968938dd941448ba87b",
+    "bytes": 58257173
+  },
+  {
+    "repo": "louiskl/Earnote",
+    "commit": "1093e07c35dc36841c17a45940fab4a8b2b76e65",
+    "sha256": "bddb5f9a9b1dce447e24463ec4d526fdb878d51b73bb71d22bb4cbeae801345a",
+    "bytes": 19178326
+  },
+  {
+    "repo": "Livinglist/Gem",
+    "commit": "011842763f06c2bfa4ed43ad936556a714f6d128",
+    "sha256": "b16d2f487cc91c913f99fee4b1c8aec1237873d6aa5e759d5464028968029d10",
+    "bytes": 75817495
+  },
+  {
+    "repo": "surfstudio/StackOv",
+    "commit": "12af4af5a7fd968a2a9ef0bf5ed3ed1c4622295e",
+    "sha256": "790345ca6473728fc29d8637d6eb1c0402ebf82e16f1c531d1804591c73c59fe",
+    "bytes": 351063
+  },
+  {
+    "repo": "satviksinha/dictate",
+    "commit": "89e6b87509fe61f72eb62a4809f543a98a26905c",
+    "sha256": "398a3bea345b0e579b977d442ceb9969120e70fb134d71d684d1f197dc969de3",
+    "bytes": 6697602
+  },
+  {
+    "repo": "jasudev/FabulaItemsProvider",
+    "commit": "af08a0815e21889db8251578ec28c2c27e5b27b1",
+    "sha256": "7e5e316ed0126d408033d178fc7409d6f5c0bd6c8b4e5d5e3fa4ed314e764b6b",
+    "bytes": 4882191
+  },
+  {
+    "repo": "sidebandstudio/EternalMonitor",
+    "commit": "152bd4d7dc60b038bc011b45d4308b888e5d9f51",
+    "sha256": "1832a48cddb1d1aa68f2e428a5479b8b286671bc7375974b45b6a846219b6919",
+    "bytes": 49147503
+  },
+  {
+    "repo": "kaishi00/hermes-conduit",
+    "commit": "0671d06383099d88662ca5ff42abfb38d28a6c1a",
+    "sha256": "c6f36793eba2c42d872d020bbdd54c9a7f9ecab5b2cae5c1c8edfcbe8a934f33",
+    "bytes": 25845884
+  },
+  {
+    "repo": "louiskl/upcycle-source",
+    "commit": "398dcd7b64639b7d1f0caf7920584571b7b67508",
+    "sha256": "a1c6fd555f71b9c20642256714a2f36a345c682899f87184fec3acb280ae200f",
+    "bytes": 10950702
+  },
+  {
+    "repo": "denis-kolchev/Paint-Anytime",
+    "commit": "3b33fadc269e7d7ed78858d4a66a4c76c3d1c0f5",
+    "error": "Archive exceeds 256 MiB"
+  },
+  {
+    "repo": "swiftyspiffy/Mapsake",
+    "commit": "bc1c65ac87ccc922a5fd2f40a12d6c93a19958fa",
+    "sha256": "3d0b767f4f2d19eef3efd84da83dd0b0888c4a689ad239ad13069107ed82419d",
+    "bytes": 69399814
+  },
+  {
+    "repo": "rokrokss/recly",
+    "commit": "e7f17a654852174f17967eca1804203e06731b1b",
+    "sha256": "086bb3c4f08c256232a231f403a74bf90ac6c6cac888e54e2dd115cc71f6239b",
+    "bytes": 16331801
+  },
+  {
+    "repo": "open-trackers/Gym-Routine-Tracker-Watch-App",
+    "commit": "a7b48ba38f3660afcd036c632d6745d1523faf63",
+    "sha256": "5c8041cf964de8a80d7b0d22e39bba8ea8f21441c50a57d64687cbb7d22acd92",
+    "bytes": 157329
+  },
+  {
+    "repo": "carlosmazzei/Kurn",
+    "commit": "6fefa0694897b4f73bade80ab650eb9e6ec54551",
+    "sha256": "9f78f94e1153553dcc480b66b5100c77b66363bdb09000aca390aac59e2c4298",
+    "bytes": 28497730
+  },
+  {
+    "repo": "CH563/oralo",
+    "commit": "dd8efb3ead378e08c0a87071f1b78a4b681efecd",
+    "sha256": "e5c0adf7e68fa56ec76fadb856e60f6cc835ef2e01d0db8b6a423d733065423c",
+    "bytes": 4959416
+  },
+  {
+    "repo": "keasbeexd/cloudroll",
+    "commit": "48ca703fa0a2c15066aca6b8888ad71d6a0b45bf",
+    "sha256": "a0af3bcca8a7a23e30a121e02c08f3102bb4c275b49ea606cd488b6fe4d6f910",
+    "bytes": 2643736
+  },
+  {
+    "repo": "nicedreamzapp/RealTime-Space",
+    "commit": "7990e9a48adb950eae8f9ed8d3089b0c227ac655",
+    "sha256": "7e39fe8ec107114f1d63608142360305a8cf77e7f902fc3e3a087ce411468d51",
+    "bytes": 163256824
+  },
+  {
+    "repo": "rafsoh/dimeApp",
+    "commit": "d5f496dd1f3385e98f4771173d4901ea6994f696",
+    "sha256": "dc4a449255a3fd0fa833ed3d42decf549b8b33a1493222a7e5ee87fc55fa3d3e",
+    "bytes": 49890622
+  },
+  {
+    "repo": "TortoTech/torto",
+    "commit": "9236520e8cc9a028ec71e88eecc0c2be8fe8cf74",
+    "sha256": "49001233e312629813dc5fcb7efa44c17432563ba1d0a15df75ae9de3a3d85f0",
+    "bytes": 23842016
+  }
+]

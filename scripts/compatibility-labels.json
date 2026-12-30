@@ -1,0 +1,341 @@
+{
+  "andreagrandi/sleeve-price": {
+    "zh": "切换到日元并设置唱片品相，检查多语言搜索输入，重启后核对两项偏好。"
+  },
+  "insidegui/DocumentBasedSwiftPlaygroundsApp": {
+    "zh": "创建文档，勾选后列表自动排序。重启检查自动保存，再打开导出的 JSON。"
+  },
+  "nothingsh/TextEditor": {
+    "zh": "输入多语言列表，撤销、重做和添加链接。恢复草稿与照片，核对 Markdown 和 HTML 导出。"
+  },
+  "Raunakg2005/notes-app-ios": {
+    "zh": "新建中英双语笔记，编辑并重启。按正文搜索，删除后再次重启确认结果。"
+  },
+  "halilozel1903/RickAndMortyKit": {
+    "zh": "加载两个本地 Swift 包。从人物依次打开地点、居民和剧集，连续返回四层，按状态筛选并切换标签页。"
+  },
+  "barbaramartina/swiftuicatalog": {
+    "zh": "搜索并使用步进器，返回后浏览全部 55 个分区。检查 190 个标签的排版，触控实时着色效果，操作两种弹窗。"
+  },
+  "igorkulman/SwiftUISampleApp": {
+    "zh": "加载六个本地包目标。选择订阅源，用 FeedKit 解析 RSS 并阅读文章。读取许可证 plist，切换到 Atom，重启后恢复订阅源。"
+  },
+  "matteom/SwiftDataMVVM": {
+    "zh": "用自定义 DynamicProperty 和 SwiftData 视图模型新增条目，查看详情并重启。编辑和删除后重新打开保留项。"
+  },
+  "TheCodeMonks/NYTimes-iOS": {
+    "zh": "用 SwiftSoup 解析文章，阅读本地 HTML。添加 Core Data 书签，打开文件夹，切换栏目并模拟断网重连。"
+  },
+  "AlexeyVoronov96/NewsApp-With-SwiftUI-And-Combine": {
+    "zh": "拒绝定位后浏览头条与分类。用上下文菜单收藏文章并保留 Core Data 来源，重启后在 Safari 预览中打开来源页。"
+  },
+  "mecid/swiftui-recipes-app": {
+    "zh": "选择早餐，用替代查询参数和本地数据加载 KFImage 图片，收藏并打开详情，再查看纯素晚餐。"
+  },
+  "kiku-jw/fitkiku": {
+    "zh": "离线启动，打开设置，无需重新编译即可切换全部八个内置场景。检查出错时的键盘焦点、详情和重启。"
+  },
+  "alfianlosari/CoronaVirusTrackerSwiftUI": {
+    "zh": "加载四份本地 JSON，用 UISearchBar 筛选虚拟区域，进入详情，选择并缩放七个地图标注。"
+  },
+  "bracketltd/BreadBuddy": {
+    "zh": "执行 GRDB 迁移，添加用时 12 分钟的食谱和网址。重启后再打开，删除并核对持久化记录。"
+  },
+  "peterfriese/SwiftUI-Concurrency-Essentials#WordBrowser": {
+    "zh": "读取本地 plist 默认值，查词并组合实时筛选条件，收藏词条后打开释义。"
+  },
+  "peterfriese/SwiftUI-Concurrency-Essentials#TaskCancellation": {
+    "zh": "提交并测试四种搜索流程。取消后恢复计算，求默认的第 50 个斐波那契数。"
+  },
+  "peterfriese/SwiftUI-Concurrency-Essentials#CombiningAsync": {
+    "zh": "验证 Combine 防抖、只处理最新搜索、异步等待和清空搜索，再组合 Future 与 Task。"
+  },
+  "alexfriedl/metro-mate-ios": {
+    "zh": "加载 55 个 WAV 资源，用键盘设置 60 和 61 BPM，检查八分音符的 500 毫秒间隔，停止后更换节拍音并模拟倾斜。"
+  },
+  "emrepbu/CosmicDaily": {
+    "zh": "播放、暂停和跳转本地视频。重启并清理应用缓存，离线恢复照片，放大到 250% 后重置。"
+  },
+  "woxtu/SwiftUI-HackerNews": {
+    "zh": "用自定义 Combine 发布者收集 12 条新闻，阅读讨论，切换 New、Show 和 Ask，返回 Top。"
+  },
+  "thestoneage/IDResistors": {
+    "zh": "从 27 kΩ 切换到五色环并设置 47 kΩ。核对 473 和 4702，输入 2.2 kΩ 得到 2201，再选 330 Ω 预设并修改颜色。"
+  },
+  "crafterm/swiftui-app-switcher": {
+    "zh": "检查 24 个图标和底部栏。短拖动取消，上滑展开，滚动卡片，点击外部关闭后再次打开。"
+  },
+  "carson-katri/reddit-swiftui": {
+    "zh": "选择 iOS 目标并链接 Json 与 Request。加载本地信息流、五张缩略图和三级评论，检查空状态、排序和切换社区。"
+  },
+  "alfianlosari/SwiftUI-MovieDB": {
+    "zh": "加载四组本地电影数据，打开海报和演员表。分别取消及完成侧滑返回，用键盘搜索并检查详情和空结果。"
+  },
+  "ra1028/SwiftUI-Combine": {
+    "zh": "加载本地 GitHub 用户，检查三个 64 位编号。输入带空格的搜索词，清空后重新搜索。"
+  },
+  "jordansinger/SwiftUI-Kit": {
+    "zh": "检查联动选择器、闰日、步进器、连续点按、内容遮盖、进度条和地图，再查看原始瀑布图片。"
+  },
+  "nalexn/clean-architecture-swiftui": {
+    "zh": "用 SwiftData 搜索国家和邻国，查看大图国旗。切换德语与深色模式，截图后重启，检查缓存的详情。"
+  },
+  "kitasuke/SwiftUI-MVVM": {
+    "zh": "搜索 GitHub，测试错误数据和离线失败。解码 64 位编号，核对四个结果，打开详情并返回。"
+  },
+  "jordibruin/Swift-Charts-Examples": {
+    "zh": "检查 25 个快照和 26 个图表画布。操作空间图例、星期和分类筛选，调整 1 小时 28 分，核对 110 个格子、价格选择和带遮罩的紫外线曲线。"
+  },
+  "1998code/iOS16-Live-Activities": {
+    "zh": "链接 WidgetKit 扩展。模拟 15 秒配送、更换司机、送达、更新、深层链接和取消，检查两个并行活动与共享图片。"
+  },
+  "VidiPT89/iSudoku": {
+    "zh": "检查随机棋盘中 81 个可访问的格子、键盘输入、双向冲突提示、撤销、提示和断点恢复。"
+  },
+  "Kolomaster68/mint-leaf": {
+    "zh": "用本地缓存汇率切换两种货币，按列读取 PDF 交易。检测重复记录，批量分类，重启后复用规则。"
+  },
+  "Integ/FinTrack": {
+    "zh": "录入两笔相同采购、运费和销售费，比较利润与现金流。侧滑核销库存，恢复并重新启动。"
+  },
+  "VintusS/Inpenso": {
+    "zh": "检查周期工资只入账一次，录入支出、设置预算、查看自定义图表。导出 JSON 后重置、恢复并检查重复记录。"
+  },
+  "MuhammadFaheemAkram/ModularHub-iOS": {
+    "zh": "加载 13 个 SwiftPM 库、本地文章和封面，按作者搜索，用 SwiftData 收藏两篇文章并保留深色模式。"
+  },
+  "a1mohamad/toefl-vocabs-ios-app": {
+    "zh": "加载 1,917 个词，使用模拟语音核对英美发音授权、答题计分和波斯语从右向左排版。导出、清空、导入并重启。"
+  },
+  "Jinxiansen/SwiftUI": {
+    "zh": "验证 SwiftUI、UIKit 与内嵌 SwiftUI 之间的导航。步长设为 2，关闭再打开，检查安全输入提交和操作菜单。"
+  },
+  "zakariaf/SplitFair": {
+    "zh": "三人分摊 10 美元账单，指定付款人并加 20% 小费，重新打开已保存的 12 美元账单。"
+  },
+  "cntrump/Fruta": {
+    "zh": "搜索果昔菜单、收藏、翻面查看营养和模拟下单。调整配方用量、切换语言，在 iPad 三栏间导航。"
+  },
+  "gromb57/ios-wwdc23__AdoptingSwiftDataForACoreDataApp": {
+    "zh": "选择应用目标，创建并编辑旅行计划，筛选心愿清单，重启后重新打开已保存的条目。"
+  },
+  "AppStorage/SuperSimpleRSS": {
+    "zh": "使用两个固定版本依赖和快捷键，发现 RSS 和 Atom 订阅源。在本地阅读文章，删除订阅，重启后在 iPad 上选择条目。"
+  },
+  "apple/sample-backyard-birds": {
+    "zh": "检查搜索建议、分层矢量图、水和食物、鸟类与植物网格。验证商店不可用状态、账户编辑、内存重置和 iPad 分栏。"
+  },
+  "bpisano/Weather": {
+    "zh": "加载天气预报，搜索并确认巴黎。移动和删除城市，横向浏览逐小时天气，核对一周预报。"
+  },
+  "jouleka/goldengo": {
+    "zh": "设置双周预算，将项目自带的 PDF 导入两次。按 70/30 拆分，重启后按备注搜索，添加咖啡账单并核对 CSV。"
+  },
+  "DatanoiseTV/ember-hackernews": {
+    "zh": "并发读取 12 篇文章，经过引导、评论和阅读页，收藏并搜索。检查 iPad 分栏和离线重启。"
+  },
+  "localastronaut/Focus": {
+    "zh": "添加活动，修改目标和自适应颜色。启动倒计时，重启后暂停并查看七天图表。"
+  },
+  "zamAi/open-habit": {
+    "zh": "拖动排序，长按日历保存备注。使用 UIKit 表情新建习惯，打卡两次，重启后查看紧凑网格。"
+  },
+  "DMLayMan/Ledgerly": {
+    "zh": "使用计算器保存午餐支出，检查月度合计、图表以及 CSV 和 JSON 下载，切换语言后重启。"
+  },
+  "po-gl/Pomodoro": {
+    "en": "Finish onboarding, start and stop a timer, change the duration and edit a project estimate.",
+    "zh": "完成引导，启动和停止番茄钟，调整时长并编辑项目估算。"
+  },
+  "gperretta/expense-tracker-ios": {
+    "en": "Load bundled transactions, inspect the debit records and verify displayed balances.",
+    "zh": "加载内置交易记录，查看扣款并核对余额。"
+  },
+  "apple/sample-food-truck": {
+    "en": "Choose the Food Truck target, check bundled artwork and inspect the temperature chart.",
+    "zh": "选择 Food Truck 应用目标，检查内置图片并查看温度图表。"
+  },
+  "JoaoFranco03/Foco": {
+    "en": "Navigate onboarding in both directions, open a quote and verify the downloaded image.",
+    "zh": "在引导页前进和后退，打开语录并核对下载的图片。"
+  },
+  "mkzung/hundred-challenge-ios": {
+    "en": "Create a 90-day challenge, restart, inspect the local guest account and open another challenge.",
+    "zh": "创建 90 天挑战，重启后查看游客账户的本地数据，再打开另一项挑战。"
+  },
+  "waynegeorge/gym-app": {
+    "en": "Add an exercise, record weights and reps and verify the exported workout.",
+    "zh": "新增动作并记录重量和次数，核对导出的训练记录。"
+  },
+  "stevenselcuk/Pomosh-iOS-watchOS": {
+    "en": "Start and pause a focus session, adjust settings, skip a phase and restart.",
+    "zh": "启动和暂停专注会话，修改设置，跳过阶段后重启。"
+  },
+  "praveensethu/FocusFlowIOS": {
+    "en": "Start, pause and resume the countdown and change the focus duration in settings.",
+    "zh": "启动、暂停和恢复倒计时，在设置中修改专注时长。"
+  },
+  "TeamNickHart/RecipeFetcher": {
+    "zh": "从离线状态恢复，对自带的 63 份食谱排序和筛选，从缓存刷新并打开详情。"
+  },
+  "David200308/Budget-iOS-APP": {
+    "en": "Add a grocery purchase, export its CSV, import the ledger and verify the amount and category.",
+    "zh": "记录日用品支出，导出 CSV 后重新导入账本，核对金额和分类。"
+  },
+  "okmoz/Habit": {
+    "en": "Create a habit with a name and motivation and toggle its completion.",
+    "zh": "输入名称和动机，保存习惯后切换完成状态。"
+  },
+  "delawaremathguy/ShoppingList": {
+    "en": "Seed a sample shopping list, inspect its three entries and enter a new item.",
+    "zh": "加载购物清单示例，核对三个条目并输入新商品。"
+  },
+  "albertjin222/habitkit-ios": {
+    "en": "Create a habit with a custom icon and six weekly sessions, then check its progress on Today.",
+    "zh": "自选图标并设置每周六次的习惯，在今天页面核对进度。"
+  },
+  "filiplazov/SimpleMath": {
+    "en": "Change a value, check an answer, reset and verify the updated number.",
+    "zh": "调整数字并提交答案，重置后核对新数值。"
+  },
+  "ajaygandecha/pocketchem": {
+    "en": "Open the isotope list, inspect element categories, search for oxygen and enter a molecular formula.",
+    "zh": "打开同位素列表，查看元素分类，搜索氧元素并输入分子式。"
+  },
+  "signerlabs/bobaloyalty-ios": {
+    "en": "Check the member balance, choose a large drink, add tapioca and check out.",
+    "zh": "核对会员积分，选择大杯饮品并加珍珠，完成结算。"
+  },
+  "zolplay-labs/swiftui-sky": {
+    "en": "Move the time slider and switch between manual and local time.",
+    "zh": "调整时间滑块，在手动和本地时间之间切换。"
+  },
+  "kozhydlo/GlassTodo": {
+    "en": "Complete onboarding with a name and use the quick task field to add a reminder.",
+    "zh": "输入姓名完成引导，使用快捷输入框新增待办事项。"
+  },
+  "metaforismo/LifeGrid": {
+    "en": "Switch the onboarding language, check localized text and advance through the welcome screens.",
+    "zh": "在引导页切换语言，检查本地化文字并继续浏览欢迎页。"
+  },
+  "dinkar1708/hacker-news-swiftui": {
+    "en": "Read sample headlines with local responses and open the linked article.",
+    "zh": "使用本地响应读取新闻列表，打开关联文章。"
+  },
+  "jmartinn/cadence": {
+    "en": "Import a JSON backup, confirm replacement and inspect total spending and reminder settings.",
+    "zh": "导入 JSON 备份并确认替换，检查支出合计和提醒设置。"
+  },
+  "JeffESchmitz/ExpenseTracker-SwiftUI": {
+    "en": "Add a transaction and download the exported data for inspection.",
+    "zh": "新增交易并下载导出文件，核对其中的数据。"
+  },
+  "cheukchuen/swiftui-landmarks": {
+    "en": "Change the featured landmark with paging and keyboard input, then inspect the user profile.",
+    "zh": "通过分页和键盘切换推荐地标，再查看用户资料。"
+  },
+  "matboone/FinanceTracker": {
+    "en": "Record purchases on several dates and inspect the totals in the selected time window.",
+    "zh": "为不同日期录入消费，检查选定时间范围内的合计。"
+  },
+  "ishaanbedi/SDNotes": {
+    "en": "Write two notes, edit and delete a note, return to the list and check saved content.",
+    "zh": "创建两条笔记，编辑并删除其中一条，返回列表核对保留内容。"
+  },
+  "SwiftieDev/SwiftUI-ToDos-App": {
+    "en": "Add two reminders, restart and delete one of them.",
+    "zh": "添加两条提醒，重启后删除其中一条。"
+  },
+  "Felix-Kariuki/Tasky": {
+    "en": "Set a task title and details, then edit a time using the minute wheel and keyboard.",
+    "zh": "输入任务标题和详情，用分钟滚轮和键盘调整时间。"
+  },
+  "chowkingman/swift_counter": {
+    "en": "Increment, rotate, decrement twice to a negative count and rotate back.",
+    "zh": "加一并旋转设备，减两次得到负数，随后转回原方向。"
+  },
+  "ricardomongza99/Convert": {
+    "en": "Convert tons to kilograms, swap the units and select a temperature scale.",
+    "zh": "在吨和千克之间换算并交换单位，再切换到温度换算。"
+  },
+  "brozrost/Klyk": {
+    "en": "Tap the counter, reset it and check the saved value after restarting.",
+    "zh": "点按和重置计数器，重启后检查保存的数值。"
+  },
+  "OmPreetham/UnitConverter": {
+    "en": "Convert Celsius to Fahrenheit and Kelvin, including a negative temperature.",
+    "zh": "切换华氏度与开尔文，验证负摄氏温度的换算。"
+  },
+  "PREMSAIKVARMAOFFICIAL/TodoViewApp": {
+    "en": "Check blank input and add tasks in English and Chinese.",
+    "zh": "测试空白输入，再分别添加英文和中文任务。"
+  },
+  "RitoVolley/CounterApp": {
+    "en": "Set the step to five, count in both directions and reset in the Japanese UI.",
+    "zh": "在日文界面将步长设为 5，执行加减和重置。"
+  },
+  "selinsmry/TipCalculator": {
+    "en": "Split a $100 bill, adjust the tip with the keyboard and try a negative amount.",
+    "zh": "两人平分 100 美元账单，用键盘调整小费，再测试负数金额。"
+  },
+  "angelagarwal2/WeSplit": {
+    "en": "Dismiss the keyboard and split a bill five ways with a 10% tip.",
+    "zh": "收起键盘，加上 10% 小费后将账单平分给 5 人。"
+  },
+  "consuelita/ColorPicker": {
+    "en": "Change RGB channels, apply the color and sample the rendered pixels after rotation.",
+    "zh": "调整 RGB 通道并应用颜色，旋转设备后采样像素验证结果。"
+  },
+  "2019342a/numberCounter": {
+    "en": "Count above and below zero and verify the English number names.",
+    "zh": "增减计数至负数，核对各数值的英文拼写。"
+  },
+  "rishav-jha-mech/unit-converter-ios": {
+    "en": "Check invalid input, convert boiling point to Fahrenheit and return to length units.",
+    "zh": "检查无效输入，将水的沸点换算成华氏度，再切回长度单位。"
+  },
+  "herme5/starter-counter-app": {
+    "en": "Try an invalid step in Settings, correct it and test the updated counter.",
+    "zh": "在设置中输入无效步长，更正后检查计数变化。"
+  },
+  "rishav-jha-mech/todo-list-ios": {
+    "en": "Add tasks with Return and the plus button, mark one complete and restart.",
+    "zh": "分别通过回车和加号添加任务，勾选完成后重启。"
+  },
+  "ihedzde/unit-converter": {
+    "en": "Convert days to hours and minutes, then switch to yards and feet.",
+    "zh": "将天数换算为小时与分钟，再切换到码和英尺。"
+  },
+  "neurothrone/wesplit": {
+    "en": "Use the navigation pickers to split a $100 bill six ways with a 5% tip.",
+    "zh": "在选择页面设置 6 人平分 100 美元账单，另加 5% 小费。"
+  },
+  "SteveLeungYL/WaterTracker": {
+    "zh": "拖动带遮罩的水位，核对 HealthKit 不可用时的处理，重启后保留计量单位和提醒选项。",
+    "reason": "NotificationHandler.swift 直接导入了 SwiftUICore，本机 Apple SDK 要求改为导入 SwiftUI。"
+  },
+  "marty-suzuki/GitHubSearchWithSwiftUI": {
+    "zh": "解码 64 位仓库编号，处理 HTTP 429 和两次防抖搜索。阅读本地文章后再次搜索。",
+    "reason": "本机 Apple SDK 已移除早期的 border(_:width:cornerRadius:) 重载。"
+  },
+  "sarimk80/Space": {
+    "zh": "通过 Combine 回放三份 HTTP 响应。打开行星详情，切换到卫星并查看两组乘员。",
+    "reason": "原项目使用旧版 toolbarBackground(_:in:) 重载，本机 Apple SDK 要求使用 for: 参数。"
+  },
+  "sameersyd/Expenso-iOS": {
+    "zh": "播放本地动画，新增四笔交易和一张照片，导出 CSV。切换币种，重新打开附件并检查三类支出。",
+    "reason": "项目自带的 Charts 3.6.0 中，ChartDataSet 不再满足本机 SDK 的 RangeReplaceableCollection 协议要求。"
+  },
+  "gromb57/ios-wwdc23__AdoptingSwiftDataForACoreDataApp#CoreData": {
+    "zh": "选择应用目标，创建并编辑旅行计划，筛选心愿清单，重启后重新打开已保存的条目。",
+    "reason": "本机 Apple SDK 无法编译原项目的 @MainActor #Preview 声明。"
+  },
+  "gromb57/ios-wwdc23__AdoptingSwiftDataForACoreDataApp#SwiftData": {
+    "zh": "选择应用目标，创建并编辑旅行计划，筛选心愿清单，重启后重新打开已保存的条目。",
+    "reason": "本机 Apple SDK 无法编译示例中的早期 SwiftData API 和 @MainActor #Preview 声明。"
+  },
+  "modak-tamajit/PathPilot": {
+    "zh": "打开 Swift Playgrounds 应用，选择两个科目，回答全部十道题并查看职业推荐。",
+    "reason": "本机 Swift 编译器无法确定原项目 Theme.swift 中的 opacity 指代哪个声明。"
+  }
+}

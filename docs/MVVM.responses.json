@@ -1,0 +1,108 @@
+{
+  "version": 1,
+  "unmatched": "offline",
+  "responses": {
+    "https://example.invalid/preview/PaperSky": {
+      "text": "<article><h1>PaperSky</h1><p>Collect notes about the weather and sketch cloud formations.</p></article>"
+    },
+    "https://example.invalid/preview/Lumen": {
+      "text": "<article><h1>Lumen</h1><p>Explore colors in SwiftUI.</p></article>"
+    },
+    "https://example.invalid/preview/Sandglass": {
+      "text": "<article><h1>Sandglass</h1><p>Time a task with a monotonic clock.</p></article>"
+    },
+    "https://api.github.com/search/repositories?q=SwiftUI": {
+      "json": {
+        "items": [
+          {
+            "id": 5000000301,
+            "full_name": "preview/PaperSky",
+            "description": "A SwiftUI notebook for cloud watchers.",
+            "stargazers_count": 74,
+            "html_url": "https://example.invalid/preview/PaperSky"
+          },
+          {
+            "id": 5000000302,
+            "full_name": "preview/Lumen",
+            "description": null,
+            "stargazers_count": 32,
+            "html_url": "https://example.invalid/preview/Lumen"
+          }
+        ]
+      }
+    },
+    "https://api.github.com/search/repositories?q=Rust": {
+      "json": {
+        "items": [
+          {
+            "id": 5000000401,
+            "full_name": "preview/Sandglass",
+            "description": "Small Rust routines for measuring time.",
+            "stargazers_count": 55,
+            "html_url": "https://example.invalid/preview/Sandglass"
+          }
+        ]
+      }
+    },
+    "https://api.github.com/search/repositories?q=limit": {
+      "status": 429,
+      "json": {
+        "message": "Preview rate limit. Try a different search."
+      }
+    },
+    "https://api.github.com/search/repositories?q=SwiftUI&order=desc": {
+      "json": {
+        "items": [
+          {
+            "id": 5000000101,
+            "full_name": "preview/Aurora",
+            "description": "Local search fixture",
+            "stargazers_count": 30,
+            "language": "Swift",
+            "owner": {
+              "id": 4100000001,
+              "login": "preview",
+              "avatar_url": "https://example.invalid/preview/avatar.png"
+            }
+          },
+          {
+            "id": 5000000102,
+            "full_name": "preview/TrailNotes",
+            "description": "Local search fixture",
+            "stargazers_count": 29,
+            "language": "Swift",
+            "owner": {
+              "id": 4100000001,
+              "login": "preview",
+              "avatar_url": "https://example.invalid/preview/avatar.png"
+            }
+          },
+          {
+            "id": 5000000103,
+            "full_name": "preview/小账本",
+            "description": "Local search fixture",
+            "stargazers_count": 28,
+            "language": "Swift",
+            "owner": {
+              "id": 4100000001,
+              "login": "preview",
+              "avatar_url": "https://example.invalid/preview/avatar.png"
+            }
+          },
+          {
+            "id": 5000000104,
+            "full_name": "preview/City Guide",
+            "description": "Local search fixture",
+            "stargazers_count": 27,
+            "language": "Swift",
+            "owner": {
+              "id": 4100000001,
+              "login": "preview",
+              "avatar_url": "https://example.invalid/preview/avatar.png"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

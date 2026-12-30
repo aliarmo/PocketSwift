@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; media-src blob:; worker-src blob:; script-src 'unsafe-inline' 'wasm-unsafe-eval' blob:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <meta name="theme-color" content="#faf9f6">
+  <meta name="description" content="Run a SwiftUI app in the browser, change its Swift values live and download the matching Xcode project.">
+  <meta property="og:title" content="@@NAME@@ · PocketSwift">
+  <meta property="og:description" content="A SwiftUI app you can remix in your browser.">
+  <title>PocketSwift · @@NAME@@</title>
+  <style id="play-style">@@STYLE@@</style>
+</head>
+<body id="player">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    <symbol id="icon-share" viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M6 11H4v10h16V11h-2"/></symbol>
+    <symbol id="icon-save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+    <symbol id="icon-code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></symbol>
+    <symbol id="icon-reset" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1.5 7M4 4v6h6"/></symbol>
+    <symbol id="icon-dice" viewBox="0 0 24 24"><g transform="rotate(-12 12 12)"><rect x="3" y="3" width="18" height="18" rx="4"/><path stroke-width="3.1" d="M8 8h.01M16 8h.01M12 12h.01M8 16h.01M16 16h.01"/></g></symbol>
+    <symbol id="icon-expand" viewBox="0 0 24 24"><path d="M8 4H4v4M16 4h4v4M8 20H4v-4M16 20h4v-4"/></symbol>
+  </defs></svg>
+  <div class="play-nav">
+    <div class="wordmark"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#22252a"/><path d="M8 8h16v8.5a8 8 0 0 1-16 0Z" fill="white"/><path d="M13.8 11.8v8l6.4-4Z" fill="#f25326"/></svg>PocketSwift</div>
+    <a id="editHere" hidden>Open editor ↗</a>
+    <button id="language" lang="zh-CN">中文</button>
+    <button id="viewSource"><svg class="ico"><use href="#icon-code"/></svg><span data-text="source">Swift source</span></button>
+    <button id="share" class="filled"><svg class="ico"><use href="#icon-share"/></svg><span data-text="share">Share</span></button>
+  </div>
+  <div class="play-grid">
+    <div class="pitch">
+      <div class="play-kicker"><i></i><span data-text="kicker">SwiftUI playground</span></div>
+      <h1 id="headline">@@NAME@@</h1>
+      <p id="intro"></p>
+    </div>
+    <section id="stage" aria-label="Live preview">
+      <div class="bar play-bar">
+        @@CONTROLS@@
+        <button id="restart" title="Restart app" aria-label="Restart app"><svg class="ico"><use href="#icon-reset"/></svg></button>
+        <button id="expand" title="Full size" aria-label="Full size"><svg class="ico"><use href="#icon-expand"/></svg></button>
+      </div>
+      <div id="canvas">
+        <div id="shell"><div id="screen"></div></div>
+        <div id="load" role="status">Loading Swift…</div>
+      </div>
+      <div id="performanceReadout" hidden></div>
+    </section>
+    <div class="mix">
+      <div id="tuning"></div>
+      <div class="mix-actions" id="mixActions">
+        <button id="shuffle"><svg class="ico"><use href="#icon-dice"/></svg><span data-text="shuffle">Shuffle</span></button>
+        <button id="remix" hidden data-text="remix">Open artwork</button>
+        <button id="reset"><svg class="ico"><use href="#icon-reset"/></svg><span data-text="reset">Reset</span></button>
+      </div>
+      <div id="takeaway">
+        <button id="xcode" class="filled"><svg class="ico"><use href="#icon-save"/></svg><span data-text="xcode">Download Xcode project</span></button>
+        <button id="card"><span data-text="card">Save image</span></button>
+      </div>
+      <p class="under" data-text="under">Swift runs locally in WebAssembly. Rust updates the scene.</p>
+    </div>
+  </div>
+  <div class="play-foot">
+    <span id="runtime" role="status"></span>
+    <button id="about" data-text="about">How it works</button>
+    <button id="credits" data-text="licenses">Licenses</button>
+  </div>
+  <dialog id="sheet" aria-labelledby="sheetTitle">
+    <div class="sheet-top"><h2 id="sheetTitle"></h2><button id="closeSheet" data-text="done">Done</button></div>
+    <div id="sheetBody"></div>
+  </dialog>
+  <div id="message" role="status" hidden></div>
+  @@SETTINGS@@
+  <script type="application/json" id="play-state">@@STATE@@</script>
+  <script type="application/json" id="play-input">@@PROJECT@@</script>
+  <script type="application/octet-stream" id="pocket-worker">@@WORKER@@</script>
+  <script type="application/octet-stream" id="pocket-program" data-size="@@SIZE@@">@@PROGRAM@@</script>
+  <script type="module" id="play-script">@@SCRIPT@@</script>
+</body>
+</html>

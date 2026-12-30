@@ -1,0 +1,828 @@
+[
+  {
+    "repo": "andreagrandi/sleeve-price",
+    "commit": "ae0310a60354504f8389bdc25f1bd021753f6959",
+    "sha256": "8ec7e5c2106022f9c7d3bd0504af7680613c483ba5a2016367d28dd54447d3de",
+    "bytes": 42518717,
+    "swift": 102,
+    "cohort": "extended"
+  },
+  {
+    "repo": "insidegui/DocumentBasedSwiftPlaygroundsApp",
+    "commit": "1d8d9bb62ad21e2bebadbb2ff177dc81a11c2f71",
+    "sha256": "71f297e740732a599412d456ecc41f95bcafb1cdfd0fa1bf58d234a3dea8bc53",
+    "swift": 4,
+    "cohort": "extended",
+    "sourceNote": "Public sample, no license file in archive. Source not bundled."
+  },
+  {
+    "repo": "nothingsh/TextEditor",
+    "commit": "c0f68eb1ff0da2c66b82284c66e88a03a64b9430",
+    "sha256": "b90e8a452cfaa4a70d676ab21e307e7c0b6500a118c0ab387a5999faeac8397e",
+    "swift": 25,
+    "cohort": "extended"
+  },
+  {
+    "repo": "Raunakg2005/notes-app-ios",
+    "commit": "636ed00b3df2bd86c9384f516ed8313a16e6b62e",
+    "sha256": "afbbdd90e0a507f5d3c9570994328756138ab3adccea174f7c27972595d5e4c5",
+    "swift": 5,
+    "cohort": "extended"
+  },
+  {
+    "repo": "halilozel1903/RickAndMortyKit",
+    "commit": "1777500060e69d3f0057970ce98f937a4598c5af",
+    "sha256": "f65384a5bdc16ebf233590df3f07c3df4dc15a52c2632cce96372046650fc026",
+    "swift": 28,
+    "cohort": "extended"
+  },
+  {
+    "repo": "barbaramartina/swiftuicatalog",
+    "commit": "3303db53b5110d46ed228ddde042217d7e61cd5c",
+    "sha256": "9ec42836f015644c61fcc97ad9eb60a6a66731dd0a7f4ba8b64cee4a782e4a88",
+    "swift": 120,
+    "cohort": "extended"
+  },
+  {
+    "repo": "igorkulman/SwiftUISampleApp",
+    "commit": "d7bc27da851faaadd6e11f6762ac85581c7d2df0",
+    "sha256": "5a762e8bcfdb55985ca3d85a49a3b78e26f4ab759fa618e02ae44dc49ee479f1",
+    "swift": 128,
+    "cohort": "extended",
+    "dependencies": [
+      {
+        "repo": "nmdias/FeedKit",
+        "commit": "68493a33d862c33c9a9f67ec729b3b7df1b20ade",
+        "sha256": "028a81488d421905b098939ab446c0cd96844e602b1469990362c7bb0b42ebd9",
+        "attach": true,
+        "module": "FeedKit",
+        "swift": 94
+      }
+    ]
+  },
+  {
+    "repo": "matteom/SwiftDataMVVM",
+    "commit": "a41b366d03208170b34b86703bdc60a19ee3f3f4",
+    "sha256": "6684557d947afa2f3116a5f64a0711cb7d0dde2fc7eb60e71929e08e9f8cd36d",
+    "swift": 5,
+    "cohort": "extended"
+  },
+  {
+    "repo": "TheCodeMonks/NYTimes-iOS",
+    "commit": "7a60237c47a744133b28a225c53b66cff37952fa",
+    "sha256": "6718a74763134e5c277e19bde9a74233495261cb83bd8bc25f1d1a3c900dc76c",
+    "swift": 132,
+    "cohort": "extended",
+    "dependencies": [
+      {
+        "repo": "onevcat/Kingfisher",
+        "commit": "fd6aee6d3774db191b22e331cc88f00041a2ca85",
+        "sha256": "c835775b9594bc9c87fda569322ccba8a52ee56c9d72acba14579e6919d6ccea",
+        "attach": true,
+        "modules": {
+          "Kingfisher": 48,
+          "KingfisherSwiftUI": 3
+        },
+        "paths": {
+          "Kingfisher": "Sources",
+          "KingfisherSwiftUI": "Sources/SwiftUI"
+        }
+      },
+      {
+        "repo": "ashleymills/Reachability.swift",
+        "commit": "c01bbdf2d633cf049ae1ed1a68a2020a8bda32e2",
+        "sha256": "cb81c9404f8a227d1cf999f88c8d843233fad6d66ec0b223517dc5fbd53cdce5",
+        "attach": true,
+        "module": "Reachability",
+        "swift": 1,
+        "paths": {
+          "Reachability": "Sources"
+        }
+      },
+      {
+        "repo": "scinfu/SwiftSoup",
+        "commit": "774dc9c7213085db8aa59595e27c1cd22e428904",
+        "sha256": "35f62f756e573f67bafa97f49e02971a5a869ab972d3ffb92aafd07aa5eff48b",
+        "attach": true,
+        "module": "SwiftSoup",
+        "swift": 56,
+        "paths": {
+          "SwiftSoup": "Sources"
+        }
+      }
+    ]
+  },
+  {
+    "repo": "AlexeyVoronov96/NewsApp-With-SwiftUI-And-Combine",
+    "commit": "17d4040951322215ee3b581cf2ad8b3585146f2a",
+    "sha256": "2b3dea294bd2ad9f46e583a34f571effa39622d39132b13639daf1ba25aef73e",
+    "swift": 106,
+    "cohort": "extended",
+    "dependencies": [
+      {
+        "repo": "onevcat/Kingfisher",
+        "commit": "44bfa76787a0f07e4d5ae3304e9d4f631fd519bd",
+        "sha256": "37919eb860edcc3e6a09dc2c325384d56a7c8ac5a8f7a8903fdeb60fd40e5eb4",
+        "attach": true,
+        "modules": {
+          "Kingfisher": 47,
+          "KingfisherSwiftUI": 3
+        },
+        "paths": {
+          "Kingfisher": "Sources",
+          "KingfisherSwiftUI": "Sources/SwiftUI"
+        }
+      }
+    ]
+  },
+  {
+    "repo": "mecid/swiftui-recipes-app",
+    "commit": "e5a08e8c48fb59cc5884b66eba09d48bee2b86bb",
+    "sha256": "48f825b34e2292058256f776280b0fa5e736fc9155b7f7b078fe344de9eee07c",
+    "swift": 71,
+    "cohort": "extended",
+    "dependencies": [
+      {
+        "repo": "onevcat/Kingfisher",
+        "commit": "44bfa76787a0f07e4d5ae3304e9d4f631fd519bd",
+        "sha256": "37919eb860edcc3e6a09dc2c325384d56a7c8ac5a8f7a8903fdeb60fd40e5eb4",
+        "attach": true,
+        "modules": {
+          "Kingfisher": 47,
+          "KingfisherSwiftUI": 3
+        },
+        "paths": {
+          "Kingfisher": "Sources",
+          "KingfisherSwiftUI": "Sources/SwiftUI"
+        }
+      }
+    ]
+  },
+  {
+    "repo": "kiku-jw/fitkiku",
+    "commit": "746609d2cc9ecf93610de46df5c6d3b44522fb9f",
+    "sha256": "b06ea017da8f31ed48772b3068f42291880e4f85711bf549e326b25eac1f2d51",
+    "swift": 9,
+    "cohort": "extended"
+  },
+  {
+    "repo": "alfianlosari/CoronaVirusTrackerSwiftUI",
+    "commit": "ed5e688aff6e23f182470709b2e4204d7f3dc396",
+    "sha256": "cbc9e8617f98e707420e5417a4fcf8ee719b3a1df8200f7435511be497453235",
+    "swift": 24,
+    "cohort": "extended"
+  },
+  {
+    "repo": "bracketltd/BreadBuddy",
+    "commit": "23918057a736515e7c88aef006e23a6dd31aa594",
+    "sha256": "72940fc95a1d946539df28f0579edeb69b59b076278ef87e515e37e5fe8e649f",
+    "swift": 226,
+    "cohort": "extended",
+    "dependencies": [
+      {
+        "repo": "groue/GRDB.swift",
+        "commit": "e069e2732e3ee2b67bf89c1bda1937da0eaee7ef",
+        "sha256": "5f35d38c5aad1f7fa9f9e7f0272234f81ecaa46d80853d4673a7e142efe14721",
+        "attach": true,
+        "modules": {
+          "GRDB": 164
+        },
+        "paths": {
+          "GRDB": "GRDB"
+        }
+      }
+    ]
+  },
+  {
+    "repo": "peterfriese/SwiftUI-Concurrency-Essentials",
+    "commit": "432ac28ef82e65d6f48a8b783d8281c9d1a54f92",
+    "sha256": "774205dc61af8f4ef39791abd13f851fbdee3093942c4b0ba3837f84ee346d02",
+    "swift": 8,
+    "cohort": "extended",
+    "variant": "WordBrowser",
+    "target": "WordBrowser",
+    "previewData": "dictionary"
+  },
+  {
+    "repo": "peterfriese/SwiftUI-Concurrency-Essentials",
+    "commit": "432ac28ef82e65d6f48a8b783d8281c9d1a54f92",
+    "sha256": "774205dc61af8f4ef39791abd13f851fbdee3093942c4b0ba3837f84ee346d02",
+    "swift": 10,
+    "cohort": "extended",
+    "variant": "TaskCancellation",
+    "target": "TaskCancellation"
+  },
+  {
+    "repo": "peterfriese/SwiftUI-Concurrency-Essentials",
+    "commit": "432ac28ef82e65d6f48a8b783d8281c9d1a54f92",
+    "sha256": "774205dc61af8f4ef39791abd13f851fbdee3093942c4b0ba3837f84ee346d02",
+    "swift": 9,
+    "cohort": "extended",
+    "variant": "CombiningAsync",
+    "target": "CombiningAsync"
+  },
+  {
+    "repo": "alexfriedl/metro-mate-ios",
+    "commit": "d142c83bb548a890e7bbddc41664d07556b3adc4",
+    "sha256": "14ab5f47e918f215a15ff7ce6d52866536466faeb536a4d644a6d69f27c9464b",
+    "swift": 19,
+    "cohort": "extended"
+  },
+  {
+    "repo": "emrepbu/CosmicDaily",
+    "commit": "4e624184b9d84c2f61d854d19160e34ab39df98f",
+    "sha256": "fc3586c142174800e275f6bdafbda5f002e3c71c49b66fdcbc6738a43fe687ba",
+    "swift": 20,
+    "cohort": "extended"
+  },
+  {
+    "repo": "woxtu/SwiftUI-HackerNews",
+    "commit": "954386bf7555b466f2e9725be4d164dec2b49852",
+    "sha256": "8623bd68a46c1fe11d5112fc2ad6e7b243d5c2e34104fdbfa692a30f0ab12d71",
+    "swift": 11,
+    "cohort": "extended"
+  },
+  {
+    "repo": "thestoneage/IDResistors",
+    "commit": "8677e3b76ecf6a06bbca883cee9260d370b1ed60",
+    "sha256": "58a6563d3b28ab88075fbb2b80c39ea01ef2bf9385be80f5a777e7a42e7fc727",
+    "swift": 16,
+    "cohort": "extended"
+  },
+  {
+    "repo": "crafterm/swiftui-app-switcher",
+    "commit": "2d6d69be91d32f4041d76767b116d23d3f420cbf",
+    "sha256": "a3f17fdaa42b117d72deed7a2c2dd538089314c6271c2bb98830a73a7f0b8776",
+    "swift": 8,
+    "cohort": "extended"
+  },
+  {
+    "repo": "carson-katri/reddit-swiftui",
+    "commit": "cc71ae8b677c835d098ec0e0dfa293ec5e76b55c",
+    "sha256": "6b806b97b1dc074af147e759f1f935027e29090c5eb9976f72e5664f3ae0d9c6",
+    "swift": 40,
+    "cohort": "extended",
+    "dependencies": [
+      {
+        "repo": "carson-katri/swift-request",
+        "commit": "5de85a849f22e56471af6cb0367bd575519b131f",
+        "sha256": "ef932230e552719478527171e25562e2750a9750f9907c678ed0ab91fef96b38",
+        "attach": true,
+        "modules": {
+          "Json": 3,
+          "Request": 20
+        }
+      }
+    ]
+  },
+  {
+    "repo": "alfianlosari/SwiftUI-MovieDB",
+    "commit": "d5ca76c507f7d8a532833bd26d9fcf5860e8f680",
+    "sha256": "99ac3d4665608e571c387b4b31399a43446566b8e37d8b46f4b04d9085458bec",
+    "swift": 19,
+    "cohort": "extended"
+  },
+  {
+    "repo": "ra1028/SwiftUI-Combine",
+    "commit": "7a20076ae08b77ef71776db8fad8014670cbefbc",
+    "sha256": "041e503fd0e747c69d72767438a03092fd75e085c16efb6a656ca2344ff6a65c",
+    "swift": 8,
+    "cohort": "extended"
+  },
+  {
+    "repo": "jordansinger/SwiftUI-Kit",
+    "commit": "1211aa6b1aee07a3860e4f45d5cd5efcfec64509",
+    "sha256": "3dd01c63b68c489160634147c925684fc44d2cdab44e8c49d7a7975e8d3c01b7",
+    "swift": 16,
+    "cohort": "extended"
+  },
+  {
+    "repo": "nalexn/clean-architecture-swiftui",
+    "commit": "9eca97b8cfff96a14084b564b1fefd949c93d232",
+    "sha256": "d0e83c91b389643224bb2b88b09268354ff7b29724a2e8437113343aae26f2eb",
+    "swift": 41,
+    "cohort": "extended",
+    "dependencies": [
+      {
+        "module": "EnvironmentOverrides",
+        "repo": "nalexn/EnvironmentOverrides",
+        "commit": "d0b763a678d254e51c74c48e83119bd063250ba3",
+        "sha256": "33ba6ba57771e46ae4da05a3c62651d2544d26ae074f2feb50379677a74e1088",
+        "swift": 5
+      }
+    ]
+  },
+  {
+    "repo": "kitasuke/SwiftUI-MVVM",
+    "commit": "7b32cfb5e0704034dea445002e3726968b2b7431",
+    "sha256": "db48e86909fd5312716913eb3bc095fc39bcec10170457f035e12ed5b42eb23f",
+    "swift": 17,
+    "cohort": "extended"
+  },
+  {
+    "repo": "jordibruin/Swift-Charts-Examples",
+    "commit": "5134bcfff65ce169ef0b23412d95daef383ea537",
+    "sha256": "399eb462cbfb9964e03540034c2d9b5d577d2ae24bc19d718005723bb27f464c",
+    "swift": 43,
+    "cohort": "extended"
+  },
+  {
+    "repo": "1998code/iOS16-Live-Activities",
+    "commit": "07e4d29743e8a1b1399a18a66ca6aa3bdf175172",
+    "sha256": "4aa4db600bd61b5d1d759b7d63b37beb33674c25ccca84ab7c837bfd5fdbbf9f",
+    "swift": 5,
+    "cohort": "extended"
+  },
+  {
+    "repo": "VidiPT89/iSudoku",
+    "commit": "5ee29e586896ed15906eb894912f261053c3991e",
+    "sha256": "1de8942cf08ca417359d101e9c61aa5c6003eb2e2cc039e07daf8d36c2d8efec",
+    "swift": 31,
+    "cohort": "extended"
+  },
+  {
+    "repo": "Kolomaster68/mint-leaf",
+    "commit": "921a8a8c19f777b21df2875cacb2a9573c4a6744",
+    "sha256": "e1564d6ff5c2e5029144c2a56dbae4f4918c1badba0a7fff94ed6af8eff72ef4",
+    "swift": 76,
+    "cohort": "extended"
+  },
+  {
+    "repo": "Integ/FinTrack",
+    "commit": "bf7df099cfe31a29c672a10edfd5d118e0aefd15",
+    "sha256": "740b78ec288ad6be9529996e954a8fce20569cbf86b31c68179afeffdc14bf64",
+    "swift": 20,
+    "cohort": "extended"
+  },
+  {
+    "repo": "VintusS/Inpenso",
+    "commit": "cffe086a49c085abe8b0081990205033b96e1306",
+    "sha256": "4642db06695bfe0d182acb46ef2c657921bed24df5a0b715e4c08edbdff1fe48",
+    "swift": 67,
+    "cohort": "extended"
+  },
+  {
+    "repo": "MuhammadFaheemAkram/ModularHub-iOS",
+    "commit": "584f2be1652e5db2d75e6fbd0bda7d96db6be2f9",
+    "sha256": "01dbb2581f09188ae308972bd5cac01b1830a378262b59c78ce2eb1592a9e252",
+    "swift": 57,
+    "cohort": "extended"
+  },
+  {
+    "repo": "a1mohamad/toefl-vocabs-ios-app",
+    "commit": "0b67a4dc8b5368b17739579a4ae2b069efec2b68",
+    "sha256": "fe8f62e2fa77b7ac7adbbb510b79fc9a2d7d67b553e6482af6ea4808dd3e46e7",
+    "swift": 30,
+    "cohort": "extended"
+  },
+  {
+    "repo": "Jinxiansen/SwiftUI",
+    "commit": "d8192c12098f80f8a4bd2387a969f010c38c5773",
+    "sha256": "c37f3d6d9e49d229559fea92b2096d666ec1e20125460728515c5d066a490b6e",
+    "swift": 41,
+    "cohort": "extended"
+  },
+  {
+    "repo": "zakariaf/SplitFair",
+    "commit": "eea8181d0c180a709e56701e9ac667aaae317e62",
+    "sha256": "fa50076fa7bb2b2a19d93ca0715508e5c032ed38850861f2661b658e2aadbbf3",
+    "swift": 35,
+    "cohort": "extended"
+  },
+  {
+    "repo": "cntrump/Fruta",
+    "commit": "fb40feb3516db256a3a931ac57ace1c329cd5785",
+    "sha256": "c822668861ae70215b802fd298c63cb82341d531014a4c482f2a11a821a26cc3",
+    "swift": 51,
+    "cohort": "extended"
+  },
+  {
+    "repo": "gromb57/ios-wwdc23__AdoptingSwiftDataForACoreDataApp",
+    "commit": "592b9cd569566e0ee1bfdca4c0685e8753957716",
+    "sha256": "7431925cca2b5624f7cefe08bd2fe0fbec457e4775cf011554c643916cd8e43c",
+    "swift": 14,
+    "cohort": "extended",
+    "target": "Trips-Coexistence/SampleTrips"
+  },
+  {
+    "repo": "AppStorage/SuperSimpleRSS",
+    "commit": "02c6b54138b83fc164089a43264c53abd2ac44e4",
+    "sha256": "710cb22fe7a7cbf8914253616a7e15d49504fc8b0aef5a79dd5ff072b58b674f",
+    "swift": 165,
+    "cohort": "extended",
+    "dependencies": [
+      {
+        "repo": "nmdias/FeedKit",
+        "commit": "68493a33d862c33c9a9f67ec729b3b7df1b20ade",
+        "sha256": "028a81488d421905b098939ab446c0cd96844e602b1469990362c7bb0b42ebd9",
+        "attach": true,
+        "module": "FeedKit",
+        "swift": 94
+      },
+      {
+        "repo": "scinfu/SwiftSoup",
+        "commit": "02c63b7be50bda384f22c56c64d347231754a07e",
+        "sha256": "fc6cce9ba926aa99596e9ff4f935ed3bd21d2888cc4ccd8699ce36384ce005d8",
+        "attach": true,
+        "module": "SwiftSoup",
+        "swift": 56,
+        "paths": {
+          "SwiftSoup": "Sources"
+        }
+      }
+    ]
+  },
+  {
+    "repo": "apple/sample-backyard-birds",
+    "commit": "1843d5655bf884b501e2889ad9862ec58978fdbe",
+    "sha256": "907d050dc9ba07474e101ad5837d18a44d8731965448c615d9bf7d623622f02e",
+    "swift": 98,
+    "cohort": "extended"
+  },
+  {
+    "repo": "bpisano/Weather",
+    "commit": "d43e6545491a16d893942971d7826f017ef6a902",
+    "sha256": "8afa016885c175f5127215f1ab2a5416ec0afebadcf4bdfae1effe5f0e1e1d82",
+    "swift": 25,
+    "cohort": "extended"
+  },
+  {
+    "repo": "jouleka/goldengo",
+    "commit": "afb2bf50f079082f599a97d8acb6b2e0cdba0727",
+    "sha256": "9b42d448b4c58fc960004f1cad68b2eb5eafc7935268bca2a9d0e3c228e25403",
+    "swift": 148,
+    "cohort": "extended"
+  },
+  {
+    "repo": "DatanoiseTV/ember-hackernews",
+    "commit": "1ed87d7fcf2f3a6eeb466595f45300e10aba5267",
+    "sha256": "5c84e072adcb5e864a6605a1b051bd1a3ac2e23f4d9e7acfd3610190838da553",
+    "swift": 50,
+    "cohort": "extended"
+  },
+  {
+    "repo": "localastronaut/Focus",
+    "commit": "790dadf9c7f4053ca51a6de599f0cc02d6664baf",
+    "sha256": "64cb9412db0a933513b29f98f9ea9940ad03956e295db9d59b308de94d0bb3be",
+    "swift": 12,
+    "cohort": "extended"
+  },
+  {
+    "repo": "zamAi/open-habit",
+    "commit": "345db86a2492494a41ec15255bec6c985485da11",
+    "sha256": "66fe25516965409707395e315b9a89aa7bcc61877273cd647bbc6575003aaa82",
+    "swift": 24,
+    "cohort": "extended"
+  },
+  {
+    "repo": "DMLayMan/Ledgerly",
+    "commit": "904e23fe1cd780335f7ed63a8641579f51ccee4b",
+    "sha256": "03a93036fa73b616503e3b93c62d7e8672678033c46b0b19f3d8ff12e2e34b73",
+    "swift": 51,
+    "cohort": "extended"
+  },
+  {
+    "repo": "po-gl/Pomodoro",
+    "commit": "9db4bc18e7283d370c0134e0c6fac6978d11fedb",
+    "sha256": "ef9d9f04d7ae5b1add3b376efb3cf8bf6475794e85be37b16cd5b4c453fe9094",
+    "swift": 175,
+    "cohort": "extended",
+    "generated": 1,
+    "dependencies": [
+      {
+        "repo": "apple/swift-algorithms",
+        "commit": "f6919dfc309e7f1b56224378b11e28bab5bccc42",
+        "sha256": "149c10ee29cd2ce59560b93a01b5b9f0cd704009fcffa61a344043cabca6af33",
+        "attach": true,
+        "license": "LICENSE.txt",
+        "modules": {
+          "Algorithms": 27
+        }
+      },
+      {
+        "repo": "apple/swift-numerics",
+        "commit": "0a5bc04095a675662cf24757cc0640aa2204253b",
+        "sha256": "4285d3fad81716fc721cd434f9b33a7fb9637a4a837570753dd4913ddaee9298",
+        "attach": true,
+        "license": "LICENSE.txt",
+        "modules": {
+          "RealModule": 10
+        }
+      }
+    ]
+  },
+  {
+    "repo": "gperretta/expense-tracker-ios",
+    "commit": "048dec1c11f827d4391a3c00e9023d52bfb88756",
+    "sha256": "90fea011d5e27706f10ea6055fcd706fac51ec137f458b69f7356d5e3e594c62",
+    "swift": 114,
+    "cohort": "extended",
+    "dependencies": [
+      {
+        "repo": "AppPear/ChartView",
+        "commit": "caa75ecbc0d68f2b50d714909566406f80214186",
+        "sha256": "25a9bf894f5d962676facf700f5997ae90937a9365ac6b5c267827c75f1a63c8",
+        "attach": true,
+        "modules": {
+          "SwiftUICharts": 34
+        }
+      },
+      {
+        "repo": "apple/swift-collections",
+        "commit": "937e904258d22af6e447a0b72c0bc67583ef64a2",
+        "sha256": "5837dc850d549411b8f75226f70fe7cd446247695e55d2fe644f9792fa310a82",
+        "attach": true,
+        "license": "LICENSE.txt",
+        "modules": {
+          "Collections": 1,
+          "DequeModule": 19,
+          "OrderedCollections": 50
+        }
+      }
+    ]
+  },
+  {
+    "repo": "apple/sample-food-truck",
+    "commit": "3954a769e99f3cc53297d94f2b960ceb2665b3d6",
+    "sha256": "c2a7d7afa8a9915ab6aec5b41ef90fb019541959f106571af242ea8060c31469",
+    "swift": 73,
+    "cohort": "extended",
+    "target": "Food Truck"
+  },
+  {
+    "repo": "JoaoFranco03/Foco",
+    "commit": "27803fff97338bbc005769ac866e1b2a8d0130aa",
+    "sha256": "1070b19fd416a21154f7fb9d8318818691c1ceded07e29791a60d9d2af9caf02",
+    "swift": 52,
+    "cohort": "extended"
+  },
+  {
+    "repo": "mkzung/hundred-challenge-ios",
+    "commit": "83beb22ede8cf4ce6e3ffc3983616559207f421c",
+    "sha256": "2a233ccec9efc28bc52705a35c72faa7be81487abd997f15a95cb7b26b0beb36",
+    "swift": 15,
+    "cohort": "extended"
+  },
+  {
+    "repo": "waynegeorge/gym-app",
+    "commit": "f112381e1ed24d4cd2e8004d9b63c794261af2f0",
+    "sha256": "3f005cbb36c0b649c02435696bc6c6a5a008b599cf276dd99e54d19d7842fb7c",
+    "swift": 12,
+    "cohort": "extended"
+  },
+  {
+    "repo": "stevenselcuk/Pomosh-iOS-watchOS",
+    "commit": "434a295409034899d229b50a5fba31c493ae6a0a",
+    "sha256": "0e397a151d4386916eef72b895c19286623ee1b2572a424f446c211027d08105",
+    "swift": 8,
+    "cohort": "extended"
+  },
+  {
+    "repo": "praveensethu/FocusFlowIOS",
+    "commit": "5fbbc0901ee8e34aaabb414276e833904e3c271e",
+    "sha256": "5dd242212dc2eef5f6efac7e55d991e936223298354406eabf4bfdfb83c13b1c",
+    "swift": 5,
+    "cohort": "extended"
+  },
+  {
+    "repo": "TeamNickHart/RecipeFetcher",
+    "commit": "d835c9199c28dae37e8aa91ebdcf7dd60542d47a",
+    "sha256": "d6bc001ab436f7a81af60c5fd199dc0eba1b7e06e5a49527e1cf8a8a1209a39d",
+    "swift": 20,
+    "cohort": "extended"
+  },
+  {
+    "repo": "David200308/Budget-iOS-APP",
+    "commit": "699a9f1126c6cbeff8b8ad377e68302ff7e4adf5",
+    "sha256": "639eaa24a05650838c810408c33796dd23492fb89791ac7d71c4e9ffc374eb43",
+    "swift": 15,
+    "cohort": "extended"
+  },
+  {
+    "repo": "okmoz/Habit",
+    "commit": "457711d500bf50626fdbb7260b6a4b00e504c305",
+    "sha256": "b5df8ca2fac5d3dd051278b7f1c2a82a76595eb04d1a3867adb7fdead8e66cb1",
+    "swift": 24,
+    "cohort": "extended"
+  },
+  {
+    "repo": "delawaremathguy/ShoppingList",
+    "commit": "33f19b26457bb4b4a19806502fd2d458ce691e25",
+    "sha256": "e9c29fa26186a471db63b976a7cbbf9965bd645914602c865a5bcc2748a38a97",
+    "swift": 36,
+    "cohort": "extended"
+  },
+  {
+    "repo": "albertjin222/habitkit-ios",
+    "commit": "eda6c5fba0a9ac6d5354391758034505d10bce32",
+    "sha256": "614f514c811fbdf2ca7b72898cfad4841639784561ed08976b492457271b6e32",
+    "swift": 14,
+    "cohort": "extended"
+  },
+  {
+    "repo": "filiplazov/SimpleMath",
+    "commit": "1d56a06d3ebf5ca7d01c4643581b4bf24078dfec",
+    "sha256": "feb722608ae974d16c90f1032f67a9ae78e24b1aa7c5adaa80e4f9d7308b6b3e",
+    "swift": 68,
+    "cohort": "extended",
+    "dependencies": [
+      {
+        "module": "CornerStacks",
+        "repo": "filiplazov/CornerStacks",
+        "commit": "ab944879891c48ff53459a14c813b139bd24fa17",
+        "sha256": "14c28e5c1c281d843d992c9f33aad0aa0fe2c6b189136538ef1520be75febb0b",
+        "swift": 8
+      }
+    ]
+  },
+  {
+    "repo": "ajaygandecha/pocketchem",
+    "commit": "c8f4c13e38e8bc9c7fd6e5123e0aec0a0f698106",
+    "sha256": "6d68316851b6b0d2ffa47442e9e2cd3d7a40222aa73c510f8cef8ea49eec57af",
+    "swift": 45,
+    "cohort": "extended",
+    "dependencies": [
+      {
+        "module": "CloudStorage",
+        "repo": "nonstrict-hq/CloudStorage",
+        "commit": "766a589bd1347dbf9c0f658dd6f35e82ba445392",
+        "sha256": "03caa5e68e0445d3b784ef61fc1ba52f9473ad7d2b54a59f3a823c9ae30c5fc5",
+        "swift": 2
+      }
+    ]
+  },
+  {
+    "repo": "signerlabs/bobaloyalty-ios",
+    "commit": "eb5d1ae01c3feece847f9e52f922a199fcd3c733",
+    "sha256": "dd0c11b4b7b8f8778dc9d947b57e2d5994bba515e56a353931edaa3d9c4cc7c0",
+    "swift": 43,
+    "cohort": "extended"
+  },
+  {
+    "repo": "zolplay-labs/swiftui-sky",
+    "commit": "655ed508e4380e2db5d604d6709178c214b11390",
+    "sha256": "ce3b6124f041ebeb261a9e6ee4309602d4ff84cfe8fc8cfcd0814e21df5bc92d",
+    "swift": 13,
+    "cohort": "extended"
+  },
+  {
+    "repo": "kozhydlo/GlassTodo",
+    "commit": "0b5f39213e2aee724633d39ac82a3d693d966e06",
+    "sha256": "8a5b1197a7b55bc176a843ad674c93e9059bffe5ea209211f0b2dc5fdb12d21b",
+    "swift": 29,
+    "cohort": "extended"
+  },
+  {
+    "repo": "metaforismo/LifeGrid",
+    "commit": "131b2345616690ca635091a6742cb95688177302",
+    "sha256": "e29b4dc934e9cf361c4d23464d140c0d7e6fd9878f200985b93732828021dff4",
+    "swift": 23,
+    "cohort": "extended"
+  },
+  {
+    "repo": "dinkar1708/hacker-news-swiftui",
+    "commit": "3c52d9184073c126228bfe571dd024f8e80f7d0f",
+    "sha256": "afc932020a670a79c4ae6a5161b37b981344b3cf55355afa84d1be5f4240a30f",
+    "swift": 12,
+    "cohort": "extended"
+  },
+  {
+    "repo": "jmartinn/cadence",
+    "commit": "6b21b3b5db202651af03264305e4c03f943cef9d",
+    "sha256": "553ae3892c1b4beab0f2b190fd886c39202878dd0cf42b7b79ed5564376e0988",
+    "swift": 66,
+    "cohort": "extended"
+  },
+  {
+    "repo": "JeffESchmitz/ExpenseTracker-SwiftUI",
+    "commit": "0740ba616ecc2679dd3631cf4b22baa9cfb11e9a",
+    "sha256": "324c9959d173754398533f125a45df06e5cb820e919551ec164e55779c7f1726",
+    "swift": 29,
+    "cohort": "extended"
+  },
+  {
+    "repo": "cheukchuen/swiftui-landmarks",
+    "commit": "2e901cc26835563934a553333e1d8672ff56bf82",
+    "sha256": "6a68fe67c38fe5cf9d2d2be74db56daa9558564c1bbde23e254f2e15e7ff3601",
+    "swift": 32,
+    "cohort": "extended"
+  },
+  {
+    "repo": "matboone/FinanceTracker",
+    "commit": "871749713af6b969ef6ef2e719df2adc8c0fe62b",
+    "sha256": "aafef49f6bc0faf30d93cf0d12b082b497b72573358e761e99566f5916d79381",
+    "swift": 6,
+    "cohort": "extended"
+  },
+  {
+    "repo": "ishaanbedi/SDNotes",
+    "commit": "ff79fca6d12eda63c637fa78eabff363de84f88f",
+    "sha256": "9187007fe54c766481b08cc6ce8e3a2048d82e9d7ffe7bbce9f53f3469474337",
+    "swift": 2,
+    "cohort": "extended"
+  },
+  {
+    "repo": "SwiftieDev/SwiftUI-ToDos-App",
+    "commit": "73ffb1aa7f865f8851771a2742ea80d1954e049e",
+    "sha256": "f316c848b93b1fcdf9ecc47378d45216a9d8ec1dfacbaf8f476474df5c87ffce",
+    "swift": 9,
+    "cohort": "extended"
+  },
+  {
+    "repo": "Felix-Kariuki/Tasky",
+    "commit": "874cd0f4bdca5ef076346e5488a366f4924b7e96",
+    "sha256": "ed133be002083adee90d30fc0b84fee8b750764ab135bcc527d6c8e6ccb1f937",
+    "swift": 6,
+    "cohort": "extended"
+  },
+  {
+    "repo": "chowkingman/swift_counter",
+    "commit": "8f356c9b9641fd26cf2784c90a0e45e1930f8556",
+    "sha256": "3e2ec63ca3a1227b8e491e7c0c6c73aa77b7f95ced1803b6d3295f13695c5fd1",
+    "swift": 2
+  },
+  {
+    "repo": "ricardomongza99/Convert",
+    "commit": "8470ae3ebf8a0cbcc427e8808b0431896409c2d6",
+    "sha256": "c707dd98fb1c8642769fa4bda9743d48fe92a237d45a1cc41d6cc0b290c6d426",
+    "swift": 14
+  },
+  {
+    "repo": "brozrost/Klyk",
+    "commit": "ee42a764cf067e9c3885afaba7fa0b10fb446d87",
+    "sha256": "b7b82a703ce9c0c08cf796e8c6397193f0d24dfd9ff95a6af93e22e3602a2e5a",
+    "swift": 5
+  },
+  {
+    "repo": "OmPreetham/UnitConverter",
+    "commit": "e847157e1c177b5b5a720ca19e27ba951e06f3dd",
+    "sha256": "90990b7244748dbbd750f9b42e587b3557e5f5b56acacb77c70fa903e4c9f70e",
+    "swift": 2
+  },
+  {
+    "repo": "PREMSAIKVARMAOFFICIAL/TodoViewApp",
+    "commit": "19e6a68a289a3bcdf377c111028c91c27b255952",
+    "sha256": "ba407d12f5999e0215221f71140eaa82fdf4412bc2ea1c0988431ba83fce4fcb",
+    "swift": 3
+  },
+  {
+    "repo": "RitoVolley/CounterApp",
+    "commit": "dc9385384cab97658ba7f1b51dd96d051b868298",
+    "sha256": "6c658cbec5c33124c4e438419909db9324079f534b0b3e95451f9cb3b4b80149",
+    "swift": 2
+  },
+  {
+    "repo": "selinsmry/TipCalculator",
+    "commit": "69646b747885ec979cbafe1bee87f221747c80f0",
+    "sha256": "681a93c5a5024caaacaa809fb2c1790d0b2a30a78df9427f6dc97034a72a41c5",
+    "swift": 2
+  },
+  {
+    "repo": "angelagarwal2/WeSplit",
+    "commit": "a9d169d0948499cb03c8fbd2c465592d5c2ee7a1",
+    "sha256": "7457346f8adafc0a3d24306a6ade4155b804854ae00aaf8627f35e856a860304",
+    "swift": 2
+  },
+  {
+    "repo": "consuelita/ColorPicker",
+    "commit": "4176da11a1204c63e08ea50c3f87e7315dbf95af",
+    "sha256": "12489669fde026995e9ea0ce67a1d7b80099503634dd967ffd22b0f32a91bc98",
+    "swift": 9
+  },
+  {
+    "repo": "2019342a/numberCounter",
+    "commit": "24d3509fb4b24b80a86200c5983e63be0970039d",
+    "sha256": "99917531a82dd946717b3bcb8d3ccb01d1e9751ef4321e31d3b6cd07fdb40d9e",
+    "swift": 5
+  },
+  {
+    "repo": "rishav-jha-mech/unit-converter-ios",
+    "commit": "0b5cf23e38eac29321c69fed86df2fed49a86060",
+    "sha256": "66b80322d83adbbc6b50ea61b6714dc08e79f59ad90e6d18f60ff4bd46522fff",
+    "swift": 3
+  },
+  {
+    "repo": "herme5/starter-counter-app",
+    "commit": "35c5398180392fcc6e47e3d33ce15c6902533fe5",
+    "sha256": "138700cc772e8941a222c9670a72f1284cc0af358497c0480fed1fafadf80a3d",
+    "swift": 22
+  },
+  {
+    "repo": "rishav-jha-mech/todo-list-ios",
+    "commit": "b997f4bcb8d04a672a8b498a9bfd4e989430563a",
+    "sha256": "2c119a25a14dd4b37a3d478b04d6754fdd32999477bd69fa83efeb889b8adecb",
+    "swift": 4
+  },
+  {
+    "repo": "ihedzde/unit-converter",
+    "commit": "df505940cea101cfc20e58c06e12b0484de00c01",
+    "sha256": "913ffc725d57ab3467e404bcb14abcb33c42279203d0a9f49940efd67b6f6158",
+    "swift": 9
+  },
+  {
+    "repo": "neurothrone/wesplit",
+    "commit": "38a9fdc8cb3294404ddd197eb2bda992e3ce0784",
+    "sha256": "b64546fcc7724fb3397a510c7f2373e89b354bbd418c69669e058759caa372ac",
+    "swift": 4
+  }
+]

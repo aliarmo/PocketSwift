@@ -1,0 +1,123 @@
+# User guide
+
+[README](../README.md) · [简体中文](guide.zh-CN.md)
+
+## Bring your own Swift
+
+The editor compiles Swift to WebAssembly. Rust computes scene changes and drives layout, motion and image comparison. On an Apple Silicon Mac you can also build the same source with Apple's SDK and operate a dedicated iOS Simulator alongside the browser preview.
+
+```sh
+npm ci
+npm run setup
+npm start
+```
+
+Follow the address printed in the terminal. The default is [127.0.0.1:4173](http://127.0.0.1:4173). If it is taken, a default local launch tries the next ports. Set `PORT=4174 npm start` to pin the port.
+
+- Open [Bloom](http://127.0.0.1:4173/?example=Bloom), [Closet](http://127.0.0.1:4173/?example=Closet) or [Prism](http://127.0.0.1:4173/?example=Prism), or use **Open** to load a Swift file, a folder or a source ZIP.
+- Choose the app entry or an individual `#Preview`. Run with **⌘/Ctrl + Enter**. Export a draft before refreshing.
+- Give a local numeric constant a slider or a list of choices. These ordinary Swift comments have no effect in Xcode.
+
+```swift
+import SwiftUI
+
+struct Stamp: View {
+    var body: some View {
+        let diameter = 144.0  // @tune 48...280 step 2
+        let paint = 0         // @tune Orange | Blue
+        Circle()
+            .fill(paint == 0 ? Color.orange : Color.blue)
+            .frame(width: diameter, height: diameter)
+    }
+}
+```
+
+The browser build reads these constants from live slots. Moving a control updates the running view without recompiling. The editor, simulator and Xcode export get regular Swift literals. [More examples and limits](sharing.md)
+
+## Build with Claude Code
+
+Install and sign in to [Claude Code](https://code.claude.com/docs), then start PocketSwift. Select **Agent** above the editor and describe the app you want. The preview updates whenever Claude finishes a group of files. If a build fails or the running app crashes, the error and the last action return to the same session, with up to three automatic fixes after each message. The last working build stays interactive while a build fails. After hand edits, a crash waits for you to select **Fix with Claude**.
+
+- Send another message to keep going. Every turn is a version you can **Restore**, and a reload returns to the conversation.
+- Files and conversations are kept in `~/PocketSwift/<project>`, with the Swift sources in `App`. Set `POCKET_AGENT_HOME` to move them.
+- Claude only gets file tools confined to that `App` directory and cannot run commands. Code and messages go to Claude and use your own account's allowance.
+- This is available only on a loopback address. A different `HOST` or `ORIGIN` turns it off.
+
+## Check against iOS
+
+![One Swift app running in the browser and on the iOS simulator with linked input](compare.png)
+
+Choose **Compare → Link touches**. In Prism, tap **Switch finish** once on the browser side. Both models should turn blue. Turn off **Rotate**, open **Inspect** and drag the split line. **Save report** creates a portable HTML file with both screenshots and a Rust-powered difference view. The [sample report](iOS-Compare.zip?raw=true) works offline without a simulator.
+
+| Mode | What runs | Requirements |
+| --- | --- | --- |
+| Browser | Swift compiled for WASI with PocketSwift's SwiftUI compatibility layer | Local compiler to build, recent browser to run a saved file |
+| iOS Simulator | A native app built against the Apple SDK, streamed to the browser | Apple Silicon Mac, Xcode, an installed iOS 17+ runtime and the Metal toolchain for Metal sources |
+| Compare | Both programs, optional mirrored touches and a pixel inspector | Both sets of build requirements |
+
+The browser covers a subset of SwiftUI, UIKit, SceneKit and Metal. Layout, system controls, text, gestures and permissions can differ. The simulator is useful for catching these gaps. A saved HTML preview runs the browser version. A saved comparison contains still frames.
+
+## Export from the terminal
+
+```sh
+npm run export -- examples/Bloom.swift dist/MyBloom.html --play --zip --xcode
+node offline.js examples/Closet dist/Closet.html --zip --xcode
+node offline.js examples/Closet dist/Palette.html --preview 1
+```
+
+| For | Choose | Contents |
+| --- | --- | --- |
+| Trying the app | **↓ HTML** or **↓ Offline ZIP** | Executable preview with bundled assets and runtime notices |
+| Remixing | **Share…** or `--play` | **Includes the complete project source and bundled assets.** Review them before sharing. Reopen via **Open → Offline preview… → Edit saved source** |
+| Building on Apple platforms | **↓ Xcode ZIP** or `--xcode` | Swift files and a minimal Xcode project. Configure your own signing team and bundle ID for hardware |
+| Reporting a difference | **Inspect → Save report** | Screenshots and measurements. Check both frames for personal information |
+
+The CLI compiles locally unless `ORIGIN` is explicitly set. That option sends project input to the selected server. HTML exports are executable. Only open files, compile code and run native projects from sources you trust.
+
+## Remix the Bloom playground
+
+Unzip the [playground](Bloom-Play.zip?raw=true) and open `index.html`, or run `npm run demo`.
+
+1. Press **Pause** in the phone. Drag **Petals** and pick **Tidal**. The flower changes and the app stays paused.
+2. Click the **Petals** label to find the exact Swift literal. **Download Xcode project** gives you the edited source.
+3. **Save wallpaper**, press **Reset**, then drop the PNG back onto the page. Or use **Open artwork** and enter `B1-5-35-Q-1`. You should get eight blue petals.
+
+A Bloom PNG carries four slider positions. The share card also prints a code for sites that recompress images. Neither format captures app state such as a drag angle, a selected photo or a typed message. [How sharing works](sharing.md)
+
+Writing a tutorial? Host the [static player](launch.md) on HTTPS and choose **Share → Embed in a website**. Readers can try your example inside the article, then open their version and download its Swift source. [Embedding guide](sharing.md#embed-a-playground)
+
+## Explore the examples
+
+For the videos, matching wallpapers and ready-to-copy posts, open `dist/Launch.html` after [building the release kit](launch.md).
+
+Run `npm run gallery` and open `dist/Examples.html` for a bilingual gallery. The ZIP in `dist/PocketSwift-Demos.zip` includes 12 offline apps with Xcode projects and a separate component preview.
+
+| Example | Try this |
+| --- | --- |
+| [Bloom](../examples/Bloom.swift) · [Orbit](../examples/Orbit.swift) | Change a Swift value during animation. Drag to rotate or move the orbit |
+| [Prism](../examples/Prism) | Switch a 3D material, inspect the Metal effect and compare it with iOS |
+| [Closet](../examples/Closet) | Save an outfit to a calendar, choose a photo and run a single component preview |
+| [Daybook](../examples/Daybook.swift) · [Queue](../examples/Queue.swift) | Edit notes and reorder rows while preserving per-item state |
+| [FieldNotes](../examples/FieldNotes) | Try photos, location, pinch and rotation where permissions allow |
+| [Tide](../examples/Tide.swift) · [Kit](../examples/Kit.swift) · [Swatches](../examples/Swatches.swift) · [Relay](../examples/Relay.swift) | Explore buttons, tabs, lists, grids and spring animations |
+
+## Setup and scope
+
+- Use Node.js 20+, npm, Bash, curl, unzip and shasum. On macOS, setup downloads Swift 6.3 and the SwiftWasm SDK into `.tools`. Allow about 1.6 GB of downloads and at least 8 GB of working space. Run setup again after moving the folder. On Linux, install Swift.org Swift 6.3 RELEASE with `wasm-ld` first. `SWIFTC` can point to the compiler.
+- The build uses an existing Rust installation with `wasm32-unknown-unknown` or provisions a project-local Rust toolchain. The Rust modules have no external crate dependencies. [Build recipe](../rust.sh) · [Dockerfile](../Dockerfile)
+- Import one target at a time. Use at most 128 files, 2 MiB of Swift and Metal, 8 MiB of PNG/JPEG assets and 32 MiB per source ZIP. Resolve duplicate basenames first. The importer skips build scripts. SwiftPM dependencies, Pods, signing settings and multi-target builds need manual work.
+- Keep the compiler on loopback. It is a single-user development service without authentication. `POCKET_NATIVE=0 npm start` disables native execution. For public hosting use the [static demo package](launch.md). Optional draft generation is off without an API key.
+
+## Test and measure
+
+On an M3 Pro in headless Chrome 159, 60 Bloom slider updates took a median of **1.0 ms** from input to the new Swift scene and **9.3 ms** to the next animation frame callback. The test checked the drawing and text, with one running worker and the network disabled. It excludes display latency. [Method and results](scene-engine.md#调节-swift-常量) · [Benchmark](../bench/tune.mjs)
+
+```sh
+npm test
+npm run showcase
+npm run check:showcase
+npm run bench:tune
+npm run gallery
+```
+
+Browser tests use local Chrome or `CHROME_PATH`. Run `npm run test:native`, `npm run test:ios-web` and `npm run bench:fidelity` separately on a supported Mac. [Contributing](../CONTRIBUTING.md) covers test selection and reporting a rendering bug.

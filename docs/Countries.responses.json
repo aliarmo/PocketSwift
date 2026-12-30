@@ -1,0 +1,138 @@
+{
+  "version": 1,
+  "unmatched": "offline",
+  "responses": {
+    "https://restcountries.com/v2/all?fields=name,translations,population,flag,alpha3Code": {
+      "json": [
+        {
+          "name": "Italy",
+          "translations": {
+            "fr": "Italie",
+            "de": "Italien",
+            "es": "Italia"
+          },
+          "population": 59000000,
+          "alpha2Code": "IT",
+          "alpha3Code": "ITA"
+        },
+        {
+          "name": "Germany",
+          "translations": {
+            "fr": "Allemagne",
+            "de": "Deutschland",
+            "es": "Alemania"
+          },
+          "population": 83000000,
+          "alpha2Code": "DE",
+          "alpha3Code": "DEU"
+        },
+        {
+          "name": "Belgium",
+          "translations": {
+            "fr": "Belgique",
+            "de": "Belgien",
+            "es": "Bélgica"
+          },
+          "population": 12000000,
+          "alpha2Code": "BE",
+          "alpha3Code": "BEL"
+        },
+        {
+          "name": "France",
+          "translations": {
+            "fr": "France",
+            "de": "Frankreich",
+            "es": "Francia"
+          },
+          "population": 68000000,
+          "alpha2Code": "FR",
+          "alpha3Code": "FRA"
+        }
+      ]
+    },
+    "https://restcountries.com/v2/name/Italy": {
+      "json": [
+        {
+          "capital": "Rome",
+          "currencies": [
+            {
+              "code": "EUR",
+              "name": "Euro",
+              "symbol": "€"
+            }
+          ],
+          "borders": [
+            "FRA"
+          ]
+        }
+      ]
+    },
+    "https://flagcdn.com/w640/it.jpg": {
+      "base64": "iVBORw0KGgoAAAANSUhEUgAAALQAAAB4CAIAAADUhU+qAAABYElEQVR42u3SAQ0AIADDsPtBAA4QiDAsgQ2edJmEJnvVfQs7Y9YdOOCAAw444IADDjjggAMOOOCAAw444IADDjjggAMOOOCAAw444IADDjjggAMOOOCAAw444IADDjjggAMOOOCAAw444IADDjjggAMOOOCAAw444IADDjjggAMOOOCAAw444IADDjjggAMOOOCAAw444IADDjjggAMOOOCAAw444IADDjjggAMOOOCAAw444IADDjjggAMOOOCAAw444IADDjjggAMOOOCAAw444IADDjjggAMOOOCAAw444IADDjjggAMOOOCAAw444IADDjjggAMOOOCAAw444IADDjjggAMOOOCAAw444IADDjjggAMOOOCAAw444IADDjjggAMOOOCAAw444IADDjjggAMOOOCAAw444IADDjjggAMOOOCAAw444IADDjjggAMOOOCAAw444IADDjh++QGqLDTkMhJzJQAAAABJRU5ErkJggg=="
+    },
+    "https://restcountries.com/v2/name/Germany": {
+      "json": [
+        {
+          "capital": "Berlin",
+          "currencies": [
+            {
+              "code": "EUR",
+              "name": "Euro",
+              "symbol": "€"
+            }
+          ],
+          "borders": [
+            "FRA",
+            "BEL"
+          ]
+        }
+      ]
+    },
+    "https://flagcdn.com/w640/de.jpg": {
+      "base64": "iVBORw0KGgoAAAANSUhEUgAAALQAAAB4CAIAAADUhU+qAAAA9UlEQVR42u3SAQ0AIBADsVnAvyccoAUMPAaWLqdgaZbZZ3GBwWFwGBwGh8FhcBgcBofBYXCYwWFwGBwGh8FhcBgcBofBYXCYwWFwGBwGh8FhcBgcBofBYXCYwWFwGBwGh8FhcBgcBofV4DiR5lwgOASH4BAcgkNwCA7BITgEhwSH4BAcgkNwCA7BITgEh+CQ4BAcgkNwCA7BITgEh+AQHJILBIfgEByCQ3AIDsGhHhx3S3MuEByCQ3AIDsEhOASH4BAcgkOCQ3AIDsEhOASH4BAcgkNwSHAIDsEhOASH4BAcgkNwCA4JDsEhOASH4BAcgkNwqKYHbT6MUU87VfsAAAAASUVORK5CYII="
+    },
+    "https://restcountries.com/v2/name/Belgium": {
+      "json": [
+        {
+          "capital": "Brussels",
+          "currencies": [
+            {
+              "code": "EUR",
+              "name": "Euro",
+              "symbol": "€"
+            }
+          ],
+          "borders": [
+            "FRA",
+            "DEU"
+          ]
+        }
+      ]
+    },
+    "https://flagcdn.com/w640/be.jpg": {
+      "base64": "iVBORw0KGgoAAAANSUhEUgAAALQAAAB4CAIAAADUhU+qAAABYklEQVR42u3SMQ0AIBAEwbdAQYES/NugRchjg0tmsxKmRmB9Ztx37bgLDjjggAMOOOCAAw444IADDjjggAMOOOCAAw444IADDjjggAMOOOCAAw444IADDjjggAMOOOCAAw444IADDjjggAMOOOCAAw444IADDjjggAMOOOCAAw444IADDjjggAMOOOCAAw444IADDjjggAMOOOCAAw444IADDjjggAMOOOCAAw444IADDjjggAMOOOCAAw444IADDjjggAMOOOCAAw444IADDjjggAMOOOCAAw444IADDjjggAMOOOCAAw444IADDjjggAMOOOCAAw444IADDjjggAMOOOCAAw444IADDjjggAMOOOCAAw444IADDjjggAMOOOCAAw444IADDjjggAMOOOCAAw444IADDjjggAMOOOCAAw444IADDjjggAMOOOCAAw444IADDjjggAMOOOCAA45ffqaJn/QZ+vqbAAAAAElFTkSuQmCC"
+    },
+    "https://restcountries.com/v2/name/France": {
+      "json": [
+        {
+          "capital": "Paris",
+          "currencies": [
+            {
+              "code": "EUR",
+              "name": "Euro",
+              "symbol": "€"
+            }
+          ],
+          "borders": [
+            "ITA",
+            "BEL",
+            "DEU"
+          ]
+        }
+      ]
+    },
+    "https://flagcdn.com/w640/fr.jpg": {
+      "base64": "iVBORw0KGgoAAAANSUhEUgAAALQAAAB4CAIAAADUhU+qAAABYElEQVR42u3SQQ0AIAADsXnhhQSEIhMNYIMlvZyEJmPXfQs7c9UdOOCAAw444IADDjjggAMOOOCAAw444IADDjjggAMOOOCAAw444IADDjjggAMOOOCAAw444IADDjjggAMOOOCAAw444IADDjjggAMOOOCAAw444IADDjjggAMOOOCAAw444IADDjjggAMOOOCAAw444IADDjjggAMOOOCAAw444IADDjjggAMOOOCAAw444IADDjjggAMOOOCAAw444IADDjjggAMOOOCAAw444IADDjjggAMOOOCAAw444IADDjjggAMOOOCAAw444IADDjjggAMOOOCAAw444IADDjjggAMOOOCAAw444IADDjjggAMOOOCAAw444IADDjjggAMOOOCAAw444IADDjjggAMOOOCAAw444IADDjjggAMOOOCAAw444IADDjjggAMOOOCAAw444IADDjh++QEOnhjEs+MrJgAAAABJRU5ErkJggg=="
+    }
+  }
+}

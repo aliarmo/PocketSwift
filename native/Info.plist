@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+  <key>CFBundleIdentifier</key><string>org.pocketswift.preview</string>
+  <key>CFBundleDisplayName</key><string>PocketSwift</string>
+  <key>CFBundleExecutable</key><string>Pocket</string>
+  <key>CFBundleName</key><string>Pocket</string>
+  <key>CFBundlePackageType</key><string>APPL</string>
+  <key>CFBundleVersion</key><string>1</string>
+  <key>CFBundleShortVersionString</key><string>1.0</string>
+  <key>CFBundleSupportedPlatforms</key><array><string>iPhoneSimulator</string></array>
+  <key>LSRequiresIPhoneOS</key><true/>
+  <key>MinimumOSVersion</key><string>17.0</string>
+  <key>UIDeviceFamily</key><array><integer>1</integer><integer>2</integer></array>
+  <key>UILaunchScreen</key><dict/>
+  <key>UIApplicationSceneManifest</key><dict>
+    <key>UIApplicationSupportsMultipleScenes</key><true/>
+    <key>UISceneConfigurations</key><dict/>
+  </dict>
+  <key>NSCameraUsageDescription</key><string>The preview app requested the camera.</string>
+  <key>NSMicrophoneUsageDescription</key><string>The preview app requested the microphone.</string>
+  <key>NSPhotoLibraryUsageDescription</key><string>The preview app requested photos in the simulator.</string>
+  <key>NSPhotoLibraryAddUsageDescription</key><string>The preview app wants to save a photo.</string>
+  <key>NSLocationWhenInUseUsageDescription</key><string>The preview app requested the simulated location.</string>
+  <key>NSMotionUsageDescription</key><string>The preview app requested motion data.</string>
+</dict></plist>

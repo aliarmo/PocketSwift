@@ -1,0 +1,276 @@
+/* Shared by the editor and the source-inclusive player. */
+.tune-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 7px 12px;
+  align-items: center;
+  color: #212024;
+  min-width: 0;
+}
+.tune-label {
+  font-weight: 590;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.tune-row input[type='number'] {
+  width: 86px;
+  height: 28px;
+  border-radius: 7px;
+  border: 1px solid #e5e2df;
+  font:
+    550 13px ui-monospace,
+    SFMono-Regular,
+    Consolas,
+    monospace;
+  background: #fff;
+  color: #2d2927;
+  text-align: center;
+  padding: 2px 3px;
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+.tune-row input::-webkit-outer-spin-button,
+.tune-row input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.tune-row input[type='range'] {
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  height: 24px;
+  margin: 0;
+  width: 100%;
+  min-width: 0;
+  grid-column: 1/-1;
+  --pos: calc(10px + (100% - 20px) * var(--frac));
+  border-radius: 6px;
+}
+.tune-row input[type='range']::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  background: var(--tone, #f25326);
+  box-shadow:
+    0 1px 4px #5a2b1240,
+    0 0 0 1px #d9502125;
+}
+.tune-row input[type='range']::-moz-range-thumb {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  background: var(--tone, #f25326);
+  box-shadow: 0 1px 4px #5a2b1240;
+}
+.tune-choices {
+  grid-column: 1/-1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 3px;
+}
+.tune-choices button {
+  font: inherit;
+  font-size: 14px;
+  font-weight: 530;
+  padding: 10px 8px;
+  flex: 1 1 auto;
+  color: #353031;
+  background: #fff;
+  border: 1px solid #e5e2df;
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+}
+
+.tune-row input[type='range'] {
+  background: linear-gradient(to right, var(--tone, #f25326) 0 var(--pos), #e6e3df var(--pos) 100%)
+    center/100% 5px no-repeat;
+  accent-color: var(--tone, #f25326);
+}
+.tune-choices button[aria-pressed='true'] {
+  background: color-mix(in srgb, var(--tone, #f25326) 9%, white);
+  color: color-mix(in srgb, var(--tone, #f25326) 74%, black);
+  border-color: color-mix(in srgb, var(--tone, #f25326) 80%, white);
+}
+.tune-choices button:hover {
+  border-color: var(--tone, #f25326);
+}
+#livePanel {
+  border-top: 1px solid #e7e4df;
+  padding: 12px 18px;
+  background: #fff;
+  max-height: 40%;
+  overflow: auto;
+  flex-shrink: 0;
+  container-type: inline-size;
+}
+#livePanel[inert] {
+  opacity: 0.58;
+}
+#stage.immersive #livePanel {
+  display: none;
+}
+.live-title,
+#editorFoot {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #676772;
+  font-size: 12px;
+}
+.live-title {
+  margin-bottom: 10px;
+  gap: 8px;
+}
+.live-title strong {
+  font-size: 14px;
+  letter-spacing: -0.3px;
+  color: #201f21;
+}
+.live-title button {
+  padding: 4px 8px;
+  font-size: 12px;
+  border-radius: 7px;
+}
+#shuffleTuning {
+  margin-left: auto;
+}
+#liveInputs {
+  display: grid;
+  gap: 9px 15px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+#liveInputs .tune-row {
+  gap: 2px 8px;
+}
+#liveInputs .tune-row input[type='number'] {
+  width: 70px;
+  height: 24px;
+  font-size: 12px;
+}
+#liveInputs .tune-label {
+  font-size: 13px;
+}
+#liveInputs .tune-choices {
+  gap: 4px;
+}
+#liveInputs .tune-choices button {
+  font-size: 12px;
+  padding: 6px;
+  border-radius: 7px;
+}
+#editorFoot {
+  padding: 10px 18px;
+  justify-content: space-between;
+  flex: none;
+  border-top: 1px solid #eeecea;
+}
+#notice {
+  margin: 0;
+  font-size: 12px;
+  color: #676772;
+}
+#tryBloom {
+  color: #bc3b18;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+#tryBloom:hover {
+  text-decoration: underline;
+}
+#playExport,
+#savePlay {
+  background: #242326;
+  color: #fff;
+  border-color: #242326;
+}
+#playExport:hover,
+#savePlay:hover {
+  background: #474447;
+}
+#playDialog {
+  width: min(440px, 94vw);
+  line-height: 1.5;
+}
+#playDialog p {
+  color: #555660;
+}
+#playDialog #included {
+  color: #a43309;
+  background: #fff0e9;
+  padding: 12px 14px;
+  border-radius: 9px;
+}
+#playDialog .actions {
+  margin-top: 16px;
+  justify-content: end;
+}
+#playDialog button {
+  padding: 9px 12px;
+}
+@container (max-width:530px) {
+  .live-title span {
+    display: none;
+  }
+  #liveInputs {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  #liveInputs .tune-row {
+    grid-template-columns: minmax(73px, 25%) 1fr 70px;
+  }
+  #liveInputs .tune-row input[type='range'] {
+    grid-column: 2;
+    grid-row: 1;
+    height: 26px;
+  }
+  #liveInputs .tune-row:has(.tune-choices) {
+    grid-template-columns: 1fr;
+  }
+  #liveInputs .tune-choices {
+    margin-top: 0;
+  }
+  #liveInputs .tune-row:has(.tune-choices) .tune-label {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  #livePanel {
+    padding: 8px 14px;
+  }
+  #liveInputs .tune-row input[type='number'] {
+    font-size: 16px;
+  }
+  .live-title {
+    margin-bottom: 6px;
+  }
+  #editorFoot {
+    padding: 8px 12px;
+  }
+}
+#livePanel button.tune-label {
+  color: inherit;
+  border: 0;
+  text-align: left;
+  background: transparent;
+  padding: 2px 0;
+  width: max-content;
+  max-width: 100%;
+  letter-spacing: -0.1px;
+}
+#livePanel button.tune-label:hover {
+  color: #b73b14;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#editor:has(#livePanel:not([hidden])) [data-tune-line] {
+  background: #ffe8db;
+  box-shadow: 0 0 0 2px #ffe8db;
+  border-radius: 2px;
+  color: #9c360d;
+}

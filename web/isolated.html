@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Isolated offline viewer</title>
+<style>html,body,iframe{width:100%;height:100%;margin:0;border:0;display:block}</style>
+<iframe title="Offline Swift application" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe>
+<script>
+  // Both levels have opaque origins. Shell policy is set by the HTTP
+  // response. Load one package and permit the parent to replay those same
+  // bytes, including when the browser has since gone offline.
+  let loaded=false
+  const viewer=document.querySelector('iframe')
+  function mount(event){
+    if(event.source!==parent)return
+    if(!loaded && event.data instanceof Uint8Array){
+      loaded=true
+      viewer.srcdoc=new TextDecoder().decode(event.data)
+    }else if(loaded && event.data==='pocketswift:restart')viewer.srcdoc=viewer.srcdoc
+  }
+  addEventListener('message',mount)
+  parent.postMessage('pocketswift:ready','*')
+</script>
+</html>

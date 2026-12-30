@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' file:; media-src 'self' file:; form-action 'none'">
+<title>PocketSwift · Launch kit</title>
+<style>@@STYLE@@</style>
+</head>
+<body>
+<header>
+  <div class="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#22252a"/><path d="M8 8h16v8.5a8 8 0 0 1-16 0Z" fill="white"/><path d="M13.8 11.8v8l6.4-4Z" fill="#f25326"/></svg>PocketSwift</div>
+  <button id="language" type="button"><span lang="en">中文</span><span lang="zh-CN">EN</span></button>
+  <a id="open" class="solid" target="_blank" rel="noopener noreferrer"><span lang="en">Try it ↗</span><span lang="zh-CN">立即试玩 ↗</span></a>
+</header>
+<main>
+  <h1><span lang="en">Share a SwiftUI playground.</span><span lang="zh-CN">分享 SwiftUI 试玩页。</span></h1>
+  <p class="lead" lang="en">Pick a flower. Its share card, wallpaper and post all use the same Swift values.</p>
+  <p class="lead" lang="zh-CN">选一朵花，配套的分享图、壁纸和文案会一起更新。点「立即试玩」就能离线操作。</p>
+  <div class="layout">
+    <section class="art">
+      <a id="live" target="_blank" rel="noopener noreferrer"><img id="hero" alt="Bloom" width="1200" height="630"></a>
+      <div class="picks">@@CARDS@@</div>
+      <div class="downloads">
+        <a id="card" target="_blank" rel="noopener noreferrer"><span lang="en">Share card ↗</span><span lang="zh-CN">卡片原图 ↗</span></a>
+        <a id="paper" target="_blank" rel="noopener noreferrer"><span lang="en">4K wallpaper ↗</span><span lang="zh-CN">4K 壁纸 ↗</span></a>
+        <button type="button" id="code"><code></code>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="9" y="8" width="11" height="13" rx="2"/><path d="M6 16H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1"/></svg></button>
+      </div>
+      <p class="note" lang="en">Save the original in its own tab or find all images and clips in <code>dist/launch/</code>.</p>
+      <p class="note" lang="zh-CN">原图可在新标签页另存，所有图片和视频也都在 <code>dist/launch/</code> 目录。</p>
+    </section>
+    <section class="copy">
+      <h2><span lang="en">Draft a post</span><span lang="zh-CN">准备发布文案</span></h2>
+      <div id="tabs">
+        <button type="button" data-topic="zh">中文</button>
+        <button type="button" data-topic="en">English</button>
+        <button type="button" data-topic="tech"><span lang="en">Technical</span><span lang="zh-CN">技术版</span></button>
+      </div>
+      <p id="post" aria-live="polite" tabindex="0"></p>
+      <label for="url"><span lang="en">Public demo URL · optional</span><span lang="zh-CN">公开试玩地址 · 选填</span></label>
+      <input id="url" type="url" placeholder="https://…" autocomplete="off" spellcheck="false" aria-describedby="hint">
+      <small id="hint"></small>
+      <button type="button" id="copy" class="solid"><span lang="en">Copy post</span><span lang="zh-CN">复制文案</span></button>
+    </section>
+  </div>
+  <section class="section">
+    <h2><span lang="en">Watch the walkthroughs</span><span lang="zh-CN">演示视频</span></h2>
+    <div class="clips">
+      <div>
+        <video controls playsinline muted preload="metadata" src="dist/launch/Bloom.mp4" poster="dist/launch/Bloom.png"></video>
+        <a href="dist/launch/Bloom.mp4" target="_blank" rel="noopener noreferrer"><span lang="en">English · Desktop</span><span lang="zh-CN">英文横屏</span> 1920 × 1080 ↗</a>
+      </div>
+      <div>
+        <video controls playsinline muted preload="metadata" src="dist/launch/Bloom-vertical.mp4#t=0.1"></video>
+        <a href="dist/launch/Bloom-vertical.mp4" target="_blank" rel="noopener noreferrer"><span lang="en">中文 · Mobile</span><span lang="zh-CN">中文竖屏</span> 1080 × 1920 ↗</a>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <h2><span lang="en">Files to share</span><span lang="zh-CN">可单独分发的文件</span></h2>
+    <div class="files">
+      <a href="docs/Bloom-Play.zip" download><span lang="en">Offline playground</span><span lang="zh-CN">离线试玩包</span><small>HTML · ZIP ↓</small></a>
+      <a href="dist/play/index.zip" download="Bloom-Xcode.zip"><span lang="en">Xcode project</span><span lang="zh-CN">Xcode 工程</span><small>Swift · ZIP ↓</small></a>
+      <a href="docs/iOS-Compare.zip" download><span lang="en">Compare with iOS</span><span lang="zh-CN">iOS 对照报告</span><small>HTML · ZIP ↓</small></a>
+      <a href="dist/PocketSwift-Site.zip" download><span lang="en">Static site</span><span lang="zh-CN">静态网站</span><small>HTML + PNG · ZIP ↓</small></a>
+    </div>
+    <p lang="en">Only upload the two files inside the static site ZIP to host a demo. These files include the Bloom source. No compiler service is needed.</p>
+    <p lang="zh-CN">部署试玩页时只需取出静态网站 ZIP 中的两个文件。页面包含 Bloom 源码，无需开放本地编译服务。</p>
+  </section>
+</main>
+<div id="status" role="status"></div>
+<script>@@SCRIPT@@</script>
+</body></html>

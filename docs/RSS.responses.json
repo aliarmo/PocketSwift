@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "unmatched": "offline",
+  "responses": {
+    "https://gazette.example/": {
+      "text": "<!doctype html><html><head><title>Field Notes</title><link rel=\"alternate\" type=\"application/rss+xml\" href=\"https://gazette.example/news.xml\"></head><body>Field Notes</body></html>"
+    },
+    "https://gazette.example/news.xml": {
+      "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><rss version=\"2.0\"><channel><title>Field Notes</title><link>https://gazette.example/</link><description>Notes from the shore</description><item><title>Arrival of the terns</title><link>https://gazette.example/terns</link><description>Terns are nesting beside the dunes.</description><pubDate>Wed, 15 Apr 2026 09:00:00 +0000</pubDate></item><item><title>The old pier</title><link>https://gazette.example/pier</link><description>We counted five boats.</description><pubDate>Tue, 14 Apr 2026 12:00:00 +0000</pubDate></item></channel></rss>"
+    },
+    "https://gazette.example/terns": {
+      "text": "<!doctype html><html><head><title>Arrival of the terns</title></head><body><article><h1>Arrival of the terns</h1><p>We watched the first pair return to the dunes, with fish for their young.</p></article></body></html>"
+    },
+    "https://gazette.example/pier": {
+      "text": "<!doctype html><html><head><title>The old pier</title></head><body><article><h1>The old pier</h1><p>Five boats lay at anchor beyond the pier.</p></article></body></html>"
+    },
+    "https://journal.example/atom.xml": {
+      "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><feed xmlns=\"http://www.w3.org/2005/Atom\"><title>Pine Journal</title><link href=\"https://journal.example/\"/><id>https://journal.example/</id><updated>2026-04-16T10:30:00Z</updated><entry><id>https://journal.example/forest</id><title>A walk through the pines</title><link href=\"https://journal.example/forest\"/><summary>Red squirrels return to the valley.</summary><updated>2026-04-16T10:30:00Z</updated><published>2026-04-16T10:30:00Z</published></entry></feed>"
+    },
+    "https://journal.example/forest": {
+      "text": "<html><head><title>A walk through the pines</title></head><body><article><h1>A walk through the pines</h1><p>The red squirrels returned after a long winter.</p></article></body></html>"
+    },
+    "https://journal.example/index.html": {
+      "text": "<html><head><title>Pine Journal</title><link rel=\"alternate\" type=\"application/rss+xml\" href=\"/atom.xml\"></head><body>Pine Journal</body></html>"
+    }
+  }
+}

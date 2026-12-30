@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "unmatched": "offline",
+  "previewLaunch": {
+    "environment": {
+      "FITKIKU_DEMO_SCENARIO": "current"
+    }
+  },
+  "responses": {}
+}

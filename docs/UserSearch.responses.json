@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "unmatched": "offline",
+  "responses": {
+    "https://api.github.com/search/users?q=pocket": {
+      "json": {
+        "items": [
+          {
+            "id": 6800000123,
+            "login": "pocket-tide",
+            "avatar_url": "https://pictures.example/0.png"
+          },
+          {
+            "id": 6800000124,
+            "login": "amber-notes",
+            "avatar_url": "https://pictures.example/1.png"
+          },
+          {
+            "id": 6800000125,
+            "login": "tiny-trails",
+            "avatar_url": "https://pictures.example/2.png"
+          }
+        ]
+      }
+    },
+    "https://api.github.com/search/users?q=ra1028": {
+      "json": {
+        "items": [
+          {
+            "id": 6800000124,
+            "login": "amber-notes",
+            "avatar_url": "https://pictures.example/1.png"
+          }
+        ]
+      }
+    },
+    "https://api.github.com/search/users?q=tiny trails": {
+      "json": {
+        "items": [
+          {
+            "id": 6800000125,
+            "login": "tiny-trails",
+            "avatar_url": "https://pictures.example/2.png"
+          }
+        ]
+      }
+    },
+    "https://api.github.com/search/users?q=none": {
+      "json": {
+        "items": []
+      }
+    },
+    "https://pictures.example/0.png": {
+      "base64": "iVBORw0KGgoAAAANSUhEUgAAACwAAAAsCAIAAACR5s1WAAAAgElEQVR42u3WQQ6AIAxE0Z7CG3pqr2HiUhcmxhhDqVKg+pPZz1sAgwzj1DwCAgQIEM6IdZn3tEEc9efUQ9zWv6HERKiCB46AiEyB1QGCg8lj9bnt6GhF+dSA6Ol2/H7KTfVWirgKMh3iLchxREAUEagOqSNIO0CoiOKChAMEiGs2HVtkSDPAElcAAAAASUVORK5CYII="
+    },
+    "https://pictures.example/1.png": {
+      "base64": "iVBORw0KGgoAAAANSUhEUgAAACwAAAAsCAIAAACR5s1WAAAAf0lEQVR42u3WQQqAMAxE0ZzJe3l7QXCjC0FEpGm0aRv9MPt5i7ZTWcaheQQECBAgnBHrPO1pgzjqz6mHuK1/Q4mJUAUPHAERmQKrAwQHk8fqc9vR0YryqQHR0+34/ZSb6q0UcRVkOsRbkOOIgCgiUB1SR5B2gFARxQUJBwgQ12xxgtOItITKnwAAAABJRU5ErkJggg=="
+    },
+    "https://pictures.example/2.png": {
+      "base64": "iVBORw0KGgoAAAANSUhEUgAAACwAAAAsCAIAAACR5s1WAAAAgElEQVR42u3WQQ6AIAxE0Z7Bc3oTr2viUhcmxhhDqVKg+pPZz1sAgwzT2DwCAgQIEM6IdZn3tEEc9efUQ9zWv6HERKiCB46AiEyB1QGCg8lj9bnt6GhF+dSA6Ol2/H7KTfVWirgKMh3iLchxREAUEagOqSNIO0CoiOKChAMEiGs2UfG+K1pWdgwAAAAASUVORK5CYII="
+    }
+  }
+}

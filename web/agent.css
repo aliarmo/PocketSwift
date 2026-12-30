@@ -1,0 +1,115 @@
+#editorMode:not([hidden]) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  font-size: 13px;
+  border-bottom: 1px solid #eee;
+}
+#agentProjects {
+  min-width: 0;
+  flex: 0 1 220px;
+  margin-left: auto;
+}
+#agentNew {
+  flex: none;
+}
+#editor.agent > .bar,
+#editor.agent > #code,
+#editor.agent > #resource,
+#editor.agent > #projectIssue,
+#editor.agent > form,
+#editor.agent > #editorFoot {
+  display: none;
+}
+#agentLog:not([hidden]) {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px 20px;
+  line-height: 1.5;
+}
+#agentLog > * {
+  max-width: 88%;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+#agentLog .user {
+  align-self: flex-end;
+  padding: 9px 13px;
+  border-radius: 14px;
+  background: #22252a;
+  color: white;
+}
+#agentLog .note {
+  color: #707681;
+  font-size: 13px;
+}
+#agentLog .note button {
+  margin-left: 8px;
+  padding: 3px 9px;
+  font-size: 12px;
+}
+#agentLog .error {
+  color: #a12d1d;
+}
+#agentLog details {
+  color: #707681;
+  font-size: 13px;
+}
+#agentLog details pre {
+  max-height: 180px;
+  overflow: auto;
+  font-size: 12px;
+  line-height: 18px;
+}
+#agentComposer:not([hidden]) {
+  margin: 14px 16px;
+  padding: 8px;
+  border: 1px solid #ddd;
+  border-radius: 13px;
+}
+#agentComposer:focus-within {
+  border-color: #888d96;
+}
+#agentPrompt {
+  display: block;
+  position: static;
+  width: 100%;
+  height: auto;
+  padding: 6px;
+  border: 0;
+  outline: none;
+  resize: none;
+  background: transparent;
+  color: inherit;
+  caret-color: auto;
+  -webkit-text-fill-color: currentColor;
+  font: inherit;
+  line-height: 1.45;
+  white-space: pre-wrap;
+}
+#agentComposer > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+#agentStart {
+  padding: 6px 8px;
+  font-size: 13px;
+}
+#agentNote {
+  flex: 1;
+  margin: 0;
+}
+#agentSend {
+  background: #22252a;
+  color: white;
+}
+/* Locked while Claude is working or a build is running. */
+#livePanel[inert] {
+  opacity: 0.45;
+}

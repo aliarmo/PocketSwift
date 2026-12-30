@@ -1,0 +1,37 @@
+# Architecture
+
+PocketSwift has a local Node.js server, a Swift runtime that implements part of SwiftUI, two Rust WebAssembly modules and a browser host. [Detailed notes and benchmarks](scene-engine.md) are in Chinese.
+
+## From source to screen
+
+1. **Import.** The browser reads files, a folder or a ZIP. [`web/project.js`](../web/project.js) selects one app target. Build scripts and package manifests are never executed.
+2. **Compile.** [`compiler.js`](../compiler.js) adapts some syntax in a temporary copy, then runs Swift 6.3 against the precompiled modules in [`runtime`](../runtime). The target is WASI. Identical jobs are merged and recent results stay in memory.
+3. **Run.** [`web/worker.js`](../web/worker.js) starts the program in a worker. After an event, Swift evaluates the view tree and writes it as compact binary records.
+4. **Compare.** The [`scene`](../scene/src/lib.rs) module matches nodes by identity and returns only what was added, moved, changed or removed.
+5. **Draw.** [`web/render.js`](../web/render.js) applies those changes. Text and controls are DOM elements. Drawing uses Canvas, and 3D uses WebGL 2.
+
+## Agent
+
+[`agent`](../agent) starts the installed Claude Code CLI in `~/PocketSwift/<project>/App`. It can read, write and search files there and has no shell. Its instructions list the APIs found in the current runtime. When a step finishes, changed files go to the browser and the preview rebuilds. A build failure or crash is sent back to the same session, up to three times per message.
+
+## iOS Simulator
+
+[`native`](../native) builds the same files with Apple's SDK and streams a dedicated simulator to the page. **Compare** runs both versions and can mirror touches from the browser. [Native preview notes](native-preview.md)
+
+## Known limits of this design
+
+- Many views share one erased type instead of SwiftUI's generic types. Code that names those types may not compile.
+- Layout relies mostly on CSS. SwiftUI proposes sizes differently, so custom `Layout` code can produce different results.
+- An event evaluates the view tree from the root. Rust keeps the resulting screen update small.
+
+## Repository map
+
+| Path | Contents |
+| --- | --- |
+| `web` | Editor, player, import and rendering |
+| `runtime` | Swift implementation of the supported APIs |
+| `scene` | Rust scene comparison and browser helpers |
+| `agent` | Claude Code sessions, project files and versions |
+| `native` | Simulator builds, streaming and input |
+| `examples` | Apps that also build in Xcode |
+| `tests`, `bench` | Browser, compiler and simulator checks |

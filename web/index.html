@@ -4,25 +4,66 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
   <title>PocketSwift • SwiftUI playground</title>
   <link rel="stylesheet" href="/style.css" />
+  <link rel="stylesheet" href="/tune.css" />
+  <link rel="stylesheet" href="/agent.css" />
   <header>
     <div class="brand">
       <svg viewBox="0 0 32 32" width="31" height="31" aria-hidden="true">
-        <rect width="32" height="32" rx="9" fill="#fa6237" />
-        <path d="M7 9l9 7-3-9 11 12-4 6-11-4 7-1Z" fill="white" /></svg
+        <rect width="32" height="32" rx="9" fill="#22252a" />
+        <path d="M8 8h16v8.5a8 8 0 0 1-16 0Z" fill="white" />
+        <path d="M13.8 11.8v8l6.4-4Z" fill="#f25326" /></svg
       >PocketSwift
     </div>
     <select id="example" aria-label="Example">
       <option value="Tide">Tide · Water tracker</option>
+      <option value="Bloom">Bloom · Generative art</option>
       <option value="Kit">Kit · Checklist</option>
+      <option value="Orbit">Orbit · Motion studio</option>
+      <option value="Relay">Relay · Spring animation</option>
+      <option value="Prism">Prism · 3D studio</option>
+      <option value="Closet">搭配手记 · Closet</option>
+      <option value="FieldNotes">Field notes · Photos &amp; GPS</option>
+      <option value="Swatches">Swatches · Color library</option>
+      <option value="Daybook">Daybook · Notes</option>
+      <option value="Queue">Queue · Reading list</option>
     </select>
-    <button id="export">↓ Export ZIP</button>
+    <div class="actions">
+      <input type="file" id="openFiles" accept=".swift,.metal,.png,.jpg,.jpeg,.mp4,.m4v,.mov,.webm,.wav,.mp3,.m4a,.aac,.json,.csv,.txt,.plist,.xcstrings,.zip,.html,.htm" multiple hidden>
+      <input type="file" id="openPackage" accept=".html,.htm,.zip" hidden>
+      <input type="file" id="openFolder" webkitdirectory multiple hidden>
+      <button id="import" title="Open a public GitHub repository, local SwiftUI folder or ZIP">Open</button>
+      <button id="more" hidden popovertarget="outputs" aria-label="Preview and export">Export ▾</button>
+      <div id="outputs">
+        <button id="popout" hidden title="Open an isolated browser snapshot in a new tab">↗ Preview</button>
+        <button id="offline" title="Download an interactive WebAssembly preview">↓ HTML</button>
+        <button id="offlineZip" hidden title="Download the offline HTML and licenses">↓ Offline ZIP</button>
+        <button id="export" title="Download Swift sources and the Xcode project">↓ Xcode ZIP</button>
+        <button id="playExport" hidden title="Create a playable page with source and live controls">Share…</button>
+      </div>
+    </div>
   </header>
   <main>
     <section id="editor">
+      <div id="editorMode" hidden>
+        <div class="switcher" role="group" aria-label="Editor mode">
+          <button id="sourceMode" aria-pressed="true">Source</button>
+          <button id="agentMode" aria-pressed="false">Agent</button>
+        </div>
+        <select id="agentProjects" hidden aria-label="Agent projects"></select>
+        <button id="agentNew" hidden>New app</button>
+      </div>
+      <div id="agentLog" hidden role="log" aria-label="Conversation"></div>
       <div class="bar">
-        <strong>App.swift</strong><span id="info">SwiftUI</span
+        <select id="files" aria-label="Source file"></select>
+        <button id="addFile" title="New source file" aria-label="New file">＋</button>
+        <button id="fileMenu" title="Rename or remove this file" aria-label="Manage file">•••</button>
+        <select id="previewTarget" hidden aria-label="Preview target" title="Run the app or an individual #Preview"></select>
+        <span id="info">SwiftUI</span
         ><button id="run" aria-label="Run">▶ Run</button>
       </div>
+      <button id="projectIssue" hidden aria-haspopup="dialog">
+        <strong></strong><span></span><b aria-hidden="true">›</b>
+      </button>
       <div id="code">
         <pre id="numbers"></pre>
         <pre id="highlight" aria-hidden="true"></pre>
@@ -34,8 +75,30 @@
           aria-label="Swift source"
         ></textarea>
       </div>
+      <div id="resource" hidden><img id="resourceImage" alt=""><span id="resourceCaption"></span></div>
       <pre id="error" hidden></pre>
-      <form>
+      <div id="livePanel" hidden>
+        <div class="live-title">
+          <strong>Live controls</strong>
+          <span>Use <code>// @tune</code> on a local constant</span>
+          <button id="shuffleTuning">Shuffle</button>
+          <button id="resetTuning" aria-label="Reset controls">Reset</button>
+        </div>
+        <div id="liveInputs"></div>
+      </div>
+      <div id="agentComposer" hidden>
+        <textarea id="agentPrompt" rows="3" aria-label="Message to Claude Code"></textarea>
+        <div>
+          <select id="agentStart" aria-label="Start from">
+            <option value="new">New app</option>
+            <option value="current">Copy of this project</option>
+          </select>
+          <small id="agentNote"></small>
+          <button id="agentStop" hidden>Stop</button>
+          <button id="agentSend">Send</button>
+        </div>
+      </div>
+      <form hidden>
         <input
           id="prompt"
           placeholder="Ask AI to edit this app…"
@@ -43,27 +106,238 @@
           aria-label="AI edit"
         /><button id="ask">Draft</button>
       </form>
-      <small id="notice">AI drafts change the editor only. Review before running.</small>
+      <div id="editorFoot">
+        <small id="notice"></small>
+        <button id="projectCheck" hidden aria-haspopup="dialog"></button>
+        <a id="tryBloom" hidden href="/play" target="_blank" rel="noopener">Try Bloom ↗</a>
+      </div>
     </section>
     <section id="stage">
-      <div class="bar">
+      <div id="mode">
+        <div class="switcher" role="group" aria-label="Preview engine">
+          <button id="web" aria-pressed="true">Browser</button>
+          <button id="native" aria-pressed="false" disabled title="Requires Xcode on a local Apple Silicon Mac">iOS Simulator</button>
+          <button id="compare" aria-pressed="false" disabled title="Browser and native iOS side by side">Compare</button>
+        </div>
+        <div id="pairTools" hidden>
+          <button id="linkTouches" aria-pressed="false" title="Send Browser touches and scrolls to the same coordinates on iOS. Keyboard input stays separate.">Link touches</button>
+          <button id="inspect" hidden title="Compare captured frames">Inspect</button>
+        </div>
+        <button id="stopRecord" hidden aria-label="Stop and save recording">Stop</button>
         <span id="status" role="status">Starting</span>
+      </div>
+      <div class="bar">
         <select id="device" aria-label="Preview size">
           <option>iPhone</option>
           <option>iPad</option>
-          <option>Foldable</option>
+          <option value="Duo">iPhone Duo</option>
+          <option value="Foldable">Foldable</option>
+          <optgroup label="Swift Preview">
+            <option value="Phone">Phone</option>
+            <option value="Book">Foldable 480</option>
+            <option value="Tablet">Tablet</option>
+            <option value="Window">Full window</option>
+          </optgroup>
+          <option value="Custom">Custom</option>
         </select>
-        <button id="rotate" title="Rotate" aria-label="Rotate">⟳</button
-        ><button id="restart" title="Restart app">Restart</button>
+        <button id="fold" hidden>Fold</button>
+        <button id="editSize" hidden title="Set preview dimensions">400 × 864</button>
+        <select id="zoom" aria-label="Zoom">
+          <option value="0">Fit</option>
+          <option value="0.5">50%</option>
+          <option value="0.75">75%</option>
+          <option value="1">100%</option>
+          <option value="1.25">125%</option>
+        </select>
+        <button id="pan" hidden aria-pressed="false" title="Drag the enlarged preview without sending touches. Press Esc to exit.">Pan</button>
+        <button id="rotate" title="Rotate" aria-label="Rotate">⟳</button>
+        <button id="display" title="Appearance, text size and screenshots" aria-label="Display options">◐</button>
+        <button id="restart" title="Restart app">Restart</button>
       </div>
       <div id="canvas">
         <div id="shell"><div id="screen"></div></div>
+        <div id="mirror" hidden><div id="glass" class="simulator"></div></div>
       </div>
-      <footer>SWIFT / WEBASSEMBLY</footer>
+      <div id="performanceReadout" hidden aria-label="Last measured performance sample"></div>
+      <footer id="metrics">Swift + Rust · WebAssembly</footer>
     </section>
   </main>
   <nav>
     <button id="previewTab" class="active">Preview</button><button id="codeTab">Code</button>
   </nav>
+  <dialog id="playDialog" aria-labelledby="playTitle">
+    <h3 id="playTitle">Share a playable page</h3>
+    <p>Anyone with this HTML can run your app offline, adjust <code>@tune</code> values and download the Xcode project.</p>
+    <p id="included"></p>
+    <p>For a preview without bundled source files, use the regular HTML export.</p>
+    <div class="actions">
+      <button id="cancelPlay">Cancel</button>
+      <button id="savePlay">Download with source</button>
+    </div>
+  </dialog>
+  <dialog id="displayMenu">
+    <h3>Preview options</h3>
+    <details id="launchControls" hidden>
+      <summary>Launch options</summary>
+      <small>Web preview only. Use test values, never credentials or private links. These settings stay out of exported projects.</small>
+      <div class="launch-fields"></div>
+      <div role="status"></div>
+      <div class="actions">
+        <button type="button" data-reset>Reset</button>
+        <button type="button" data-apply>Run with options</button>
+      </div>
+    </details>
+    <div id="viewSize"></div>
+    <div id="dimensions" hidden>
+      <label>Width in points <input id="width" type="number" min="240" max="1600" value="400"></label>
+      <label>Height in points <input id="height" type="number" min="240" max="1600" value="864"></label>
+      <label>Safe area
+        <select id="insets">
+          <option value="phone">Phone</option>
+          <option value="tablet">Tablet</option>
+          <option value="none">None</option>
+        </select>
+      </label>
+    </div>
+    <label>Appearance
+      <select id="theme"><option value="light">Light</option><option value="dark">Dark</option></select>
+    </label>
+    <label id="languageRow" hidden>App language
+      <select id="appLanguage"></select>
+    </label>
+    <label>Text size
+      <select id="typeSize">
+        <option value="small">Small</option>
+        <option value="large" selected>Default</option>
+        <option value="extra-extra-large">XXL</option>
+        <option value="accessibility-large">Accessibility</option>
+      </select>
+    </label>
+    <label>Reduce motion (web)<input id="reduceMotion" type="checkbox"></label>
+    <label>Low power mode (web)<input id="lowPower" type="checkbox"></label>
+    <label>Simulate no connection (web)<input id="disconnected" type="checkbox"></label>
+    <details id="motionControls" hidden>
+      <summary>Simulate device tilt</summary>
+      <label>Pitch<input id="tiltPitch" type="range" min="-90" max="90" value="0"></label>
+      <label>Roll<input id="tiltRoll" type="range" min="-180" max="180" value="0"></label>
+      <label>Yaw<input id="tiltYaw" type="range" min="-180" max="180" value="0"></label>
+      <label>Continuous updates<input id="tiltStream" type="checkbox"></label>
+      <button id="tiltReset" type="button">Reset tilt</button>
+    </details>
+    <label>Performance metrics<input id="profile" type="checkbox"></label>
+    <label id="buildModeRow" hidden>Browser build
+      <select id="buildMode" title="Applies on the next Run. Offline exports are always optimized.">
+        <option value="fast">Fast preview</option>
+        <option value="optimized">Optimized</option>
+      </select>
+    </label>
+    <div id="insertPanel" hidden>
+      <label for="iosText">Type on iOS</label>
+      <small>Tap an iOS text field first. Insert text without changing your clipboard.</small>
+      <div class="actions">
+        <input id="iosText" autocomplete="off" maxlength="128" placeholder="Unicode text" spellcheck="false">
+        <button id="insertText">Insert</button>
+      </div>
+    </div>
+    <div id="recordPanel" hidden>
+      <button id="record">Record iOS</button>
+      <small>Simulator only · silent MP4 · up to 60 seconds</small>
+    </div>
+    <p role="status" id="captureInfo"></p>
+    <div class="actions"><button id="hideControls">Hide controls</button><button id="capture">Save PNG</button><button id="closeDisplay">Done</button></div>
+  </dialog>
+  <dialog id="fileDialog">
+    <h3 id="dialogTitle">New file</h3>
+    <input type="text" id="fileName" placeholder="View.swift" aria-label="Filename" maxlength="100">
+    <p id="fileError" role="alert"></p>
+    <div class="actions">
+      <button id="removeFile">Remove</button>
+      <input id="attachments" type="file" hidden multiple accept=".swift,.metal,.png,.jpg,.jpeg,.mp4,.m4v,.mov,.webm,.wav,.mp3,.m4a,.aac,.json,.csv,.txt,.plist,.xcstrings,.zip">
+      <button id="attach">Import files</button>
+      <button id="cancelFile">Cancel</button>
+      <button id="saveFile">Save</button>
+    </div>
+  </dialog>
+  <div id="dropTarget" hidden>
+    <div><strong>Drop your SwiftUI project</strong><span>Folder, ZIP or Swift files · Opens as a new draft</span></div>
+  </div>
+  <dialog id="projectDialog" aria-labelledby="projectTitle">
+    <header>
+      <div>
+        <h3 id="projectTitle">Browser compatibility</h3>
+        <p id="projectSummary"></p>
+      </div>
+      <button aria-label="Close compatibility report">Done</button>
+    </header>
+    <div id="projectDetails"></div>
+  </dialog>
+  <dialog id="targetDialog" aria-labelledby="targetTitle">
+    <h3 id="targetTitle">Choose an iOS app</h3>
+    <p>Several app targets are included. Select the one to preview.</p>
+    <div id="targetOptions"></div>
+    <div class="actions"><button id="cancelTarget">Cancel</button></div>
+  </dialog>
+  <dialog id="packageSources" aria-labelledby="sourceTitle" aria-describedby="sourcePrivacy">
+    <h3 id="sourceTitle">Add pinned Swift packages?</h3>
+    <p id="sourcePrivacy">Download public sources at these revisions from Package.resolved. GitHub receives the repository names and commits through codeload.github.com. Your project files stay local.</p>
+    <ul id="sourcePins"></ul>
+    <p>Only add code you trust. You can also drop matching source ZIPs with the project to work offline.</p>
+    <p id="sourceProgress" role="status" aria-live="polite"></p>
+    <div class="actions">
+      <button id="skipPackages">Skip these packages</button>
+      <button id="downloadPackages">Download sources</button>
+    </div>
+  </dialog>
+  <dialog id="openProject" aria-labelledby="openTitle">
+    <h3 id="openTitle">Open a project</h3>
+    <div id="repositoryForm" hidden>
+      <label for="repositoryURL">Public GitHub repository</label>
+      <select id="testedProject" hidden aria-label="Tested SwiftUI projects"></select>
+      <div>
+        <input id="repositoryURL" placeholder="owner/repository or GitHub URL" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off" maxlength="420" aria-describedby="repositoryHint repositoryStatus">
+        <button id="downloadRepository">Import</button>
+      </div>
+      <small id="repositoryHint">The local server reuses verified catalog ZIPs or downloads public sources up to 64 MiB without credentials. Dependencies require separate approval.</small>
+      <p id="repositoryStatus" role="status"></p>
+      <a href="/compatibility" target="_blank" rel="noopener noreferrer" id="compatibilityReport" hidden>Explore verified projects and screenshots ↗</a>
+      <a id="sourceRevision" target="_blank" rel="noopener noreferrer" hidden></a>
+    </div>
+    <p>Drop a SwiftUI project folder or ZIP anywhere in the editor. You can also open a single view.</p>
+    <button id="chooseFiles">Files or ZIP</button>
+    <button id="chooseFolder">Project folder</button>
+    <button id="choosePackage">Offline preview…</button>
+    <small>Open an interactive HTML or offline preview ZIP in a separate viewer. Files stay in this browser.</small>
+    <small>Only run trusted code. Opening a project creates a new draft. Your current draft stays in the example list.</small>
+    <div class="actions"><button id="cancelOpen">Cancel</button></div>
+  </dialog>
+  <dialog id="packageViewer" aria-labelledby="packageName">
+    <div class="actions"><h3 id="packageName">Local preview</h3><button id="closePackage">Close</button></div>
+    <div id="packageBody" role="status"></div>
+    <div class="actions">
+      <span id="packageInfo"></span>
+      <button id="packageNotices" hidden>Licenses</button>
+      <button id="extractProject" hidden>Edit saved source</button>
+      <button id="startPackage" disabled>Run locally</button>
+    </div>
+  </dialog>
+  <dialog id="inspector" aria-label="Frame comparison">
+    <div class="actions">
+      <h3>Frame comparison</h3>
+      <button id="saveReport" title="A self-contained HTML report with both screenshots">Save report</button>
+      <button id="saveInspection">Save PNG</button>
+      <button id="closeInspection">Done</button>
+    </div>
+    <div class="switcher">
+      <button data-layer="web">Browser</button><button data-layer="split">Split</button>
+      <button data-layer="diff">Difference</button><button data-layer="ios">iOS</button>
+    </div>
+    <div class="compare-frame"><canvas aria-label="Captured comparison"></canvas></div>
+    <label>Split position <input id="boundary" type="range" min="0" max="100" value="50"></label>
+    <label hidden>Threshold <input id="tolerance" type="range" min="0" max="255" value="32"></label>
+    <label hidden><input id="excludeBars" type="checkbox">Exclude safe area insets</label>
+    <output></output>
+    <small id="pixel"></small>
+    <small>Reports include both complete screenshots. Check them for private content.</small>
+  </dialog>
   <script type="module" src="/app.js"></script>
 </html>

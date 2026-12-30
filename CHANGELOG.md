@@ -1,0 +1,11 @@
+# Changelog
+
+## 0.1.0 (unreleased)
+
+First public version. Alpha quality.
+
+- Describe an app in **Agent** and use it while Claude Code writes it. Build failures and crashes go back to the same conversation for up to three automatic fixes.
+- Compile a subset of SwiftUI to WebAssembly and run it in the browser, with phone, foldable, tablet and custom sizes.
+- Run the same source in an iOS Simulator, mirror touches and inspect pixel differences on an Apple Silicon Mac.
+- Tune numeric Swift constants with live controls.
+- Export a single offline HTML file, a page with source and controls, or an Xcode project.

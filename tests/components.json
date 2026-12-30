@@ -1,0 +1,51 @@
+[
+  {
+    "repo": "anibalventura/to-do-list-ios",
+    "commit": "26d99916eba880320e81c99a25b25b3ddd873980",
+    "sha256": "d60a3075dee46cb4014dad1c1a7b31199d8a7ea18abe993125cb1330da4d05e6",
+    "swift": 58,
+    "blocked": [
+      "FirebaseCore",
+      "FirebaseFirestore",
+      "FirebaseAuth",
+      "Firebase"
+    ],
+    "previews": {
+      "AuthBackgroundGradient.swift:1": "Sign In",
+      "AuthBackgroundGradient.swift:2": "Create Account",
+      "AuthButtons.swift:1": "Sign In",
+      "AuthButtons.swift:2": "Don't have an account?",
+      "AuthButtons.swift:3": "Welcome Back",
+      "AuthFormField.swift:1": "Enter your email",
+      "AuthHeaderView.swift:1": "Welcome back to ToDoList",
+      "ButtonView.swift:1": "Label",
+      "EmptyStateView.swift:1": "No Tasks Yet",
+      "EmptyStateView.swift:2": "No Results Found",
+      "EmptyStateView.swift:3": "No Tasks Today",
+      "EmptyStateView.swift:4": "No Favorites Yet",
+      "HeaderView.swift:1": "Subtitle",
+      "LoadingView.swift:1": "Signing you in",
+      "LoadingView.swift:2": "Creating your account",
+      "LoadingView.swift:3": null,
+      "LoadingView.swift:4": "Normal app content",
+      "SkeletonView.swift:1": "Todo Item Skeleton",
+      "AppearanceSettingsView.swift:1": "Theme",
+      "AboutAppView.swift:1": "Version 1.0 Build 1",
+      "HelpSettingsView.swift:1": "Version 1.0, Build (1)"
+    }
+  },
+  {
+    "repo": "rcasanovan/SwiftData",
+    "commit": "89bebfcb1722f512e03ea53922af1925c9c2e049",
+    "sha256": "a6c88d6960f174c9dbee487cbfaac996dd4692502869215fe64d6eac5e6916b7",
+    "swift": 12,
+    "blocked": [
+      "ComposableArchitecture"
+    ],
+    "previews": {
+      "HeaderView.swift:1": "SwiftData demo",
+      "HeaderView.swift:2": "SwiftData demo",
+      "TaskView.swift:1": "Task title"
+    }
+  }
+]

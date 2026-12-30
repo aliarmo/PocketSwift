@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>PocketSwift · Offline gallery</title>
+<style>@@STYLE@@</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#22252a"/><path d="M8 8h16v8.5a8 8 0 0 1-16 0Z" fill="white"/><path d="M13.8 11.8v8l6.4-4Z" fill="#f25326"/></svg>
+    PocketSwift
+  </div>
+  <nav>
+    <button id="language"><span lang="en">中文</span><span lang="zh-CN">English</span></button>
+    @@LINKS@@
+  </nav>
+</header>
+<div class="title">
+  <h1><span lang="en">Try a Swift app.</span><span lang="zh-CN">Swift 应用体验集</span></h1>
+  <p lang="en">Open a preview offline or take the same source into Xcode.</p>
+  <p lang="zh-CN">点开示例即可离线操作。点 Xcode 下载对应的 Swift 工程。</p>
+</div>
+<main>@@CARDS@@</main>
+<div class="extra">
+  <strong lang="en">Preview a single component</strong><strong lang="zh-CN">单独试一个组件</strong>
+  <a href="Palette.html"><span lang="en">Closet palette</span><span lang="zh-CN">配色速览</span> · #Preview ↗</a>
+</div>
+<div class="end">
+  <p lang="en">These previews run in the browser. Controls and layout may differ on iOS.</p>
+  <p lang="zh-CN">示例在浏览器中运行，控件与排版可能和 iOS 有差异。</p>
+  <p lang="en">Use a recent Chrome with WebGL 2 for 3D.</p><p lang="zh-CN">建议使用新版 Chrome，3D 画面需要 WebGL 2。</p>
+</div>
+<script>
+  const root=document.documentElement
+  if(navigator.language.startsWith('zh'))root.lang='zh-CN'
+  document.getElementById('language').onclick=()=>{root.lang=root.lang==='en'?'zh-CN':'en'}
+</script>
+</body></html>

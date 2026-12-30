@@ -1,0 +1,107 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { playground } from './playground.js'
+
+test(
+  'navigation toolbars, nested menus, confirmations and keyboard focus',
+  { timeout: 90000 },
+  async (t) => {
+    const { page, origin, see, click, ui, ready } = await playground(t)
+    await page.goto(origin)
+    await see('750 ml')
+    await page.locator('#openFiles').setInputFiles('tests/fixtures/Toolbar.swift')
+    await page.waitForFunction(() => document.querySelector('#status').textContent === 'Press Run')
+    await page.click('#run')
+    await ready()
+    page.setDefaultTimeout(6500)
+    const button = (name) => ui.getByRole('button', { name, exact: true })
+    const choice = (name) => ui.getByRole('menuitem', { name, exact: true })
+    const menu = ui.getByRole('menu').first()
+    const confirm = ui.getByRole('dialog')
+    const focused = () => page.evaluate(() => document.activeElement.textContent)
+    await see('Samples')
+    await see('Count 0')
+    assert.equal(await ui.getByRole('toolbar').count(), 2)
+    assert.ok(await button('Undo').isDisabled())
+    await click('Add')
+    await see('Count 1')
+    const add = await button('Add').boundingBox()
+    await button('Actions').press('ArrowDown')
+    await menu.waitFor()
+    assert.ok(await choice('Unavailable').isDisabled())
+    assert.equal(await focused(), 'Add two')
+    await page.keyboard.press('ArrowDown')
+    assert.equal(await focused(), 'More')
+    await page.keyboard.press('Escape')
+    await menu.waitFor({ state: 'detached' })
+    assert.equal(await focused(), 'Actions')
+
+    await click('Actions')
+    await choice('Add two').click()
+    await see('Count 3')
+    await click('Actions')
+    await choice('More').click()
+    await choice('Add five').click()
+    await menu.waitFor({ state: 'detached' })
+    await see('Count 8')
+    await click('Actions')
+    await choice('Reset').click()
+    await confirm.getByText('Reset count?').waitFor()
+    await confirm.getByText('This cannot be undone.').waitFor()
+    assert.equal(await focused(), 'Cancel')
+    await click('Cancel')
+    await confirm.waitFor({ state: 'detached' })
+    await see('Count 8')
+    await click('Clear')
+    await confirm.waitFor()
+    assert.equal(await confirm.getByText('Clear?').count(), 0)
+    assert.equal(await confirm.getByRole('button').count(), 2)
+    await page.keyboard.press('Escape')
+    await confirm.waitFor({ state: 'detached' })
+    await see('Kept')
+
+    // The first tap outside dismisses only the menu, even if the tap
+    // happened directly over a button that normally changes the count.
+    await click('Scale')
+    await menu.waitFor()
+    const bottom = await menu.boundingBox()
+    const display = await ui.boundingBox()
+    assert.ok(bottom.y > display.y + display.height / 2)
+    await page.mouse.click(add.x + add.width / 2, add.y + add.height / 2)
+    await menu.waitFor({ state: 'detached' })
+    await see('Count 8')
+    await click('Scale')
+    await choice('Triple').click()
+    await see('Count 24')
+    await click('Details')
+    await see('Second page')
+    await ui.getByRole('heading', { name: 'Details' }).waitFor()
+    assert.equal(await button('‹ Back').count(), 0)
+    assert.equal(await button('Actions').count(), 0)
+    await click('Done')
+    await see('Count 24')
+
+    await page.selectOption('#zoom', '1.25')
+    await click('Actions')
+    await menu.waitFor()
+    const inside = async () => {
+      const panel = await menu.boundingBox()
+      const box = await ui.boundingBox()
+      assert.ok(panel.x >= box.x && panel.x + panel.width <= box.x + box.width)
+      assert.ok(panel.y >= box.y && panel.y + panel.height <= box.y + box.height)
+    }
+    await inside()
+    await page.click('#rotate')
+    await page.waitForFunction(
+      () =>
+        document.querySelector('#screen').offsetWidth >
+        document.querySelector('#screen').offsetHeight,
+    )
+    await inside()
+    await choice('Reset').click()
+    await click('Remove 24')
+    await confirm.waitFor({ state: 'detached' })
+    await see('Count 0')
+    assert.ok(await button('Undo').isDisabled())
+  },
+)

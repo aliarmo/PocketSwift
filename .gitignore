@@ -4,3 +4,6 @@ dist/
 .env
 .DS_Store
 .env.*
+
+scene/target/
+scene/host/target/

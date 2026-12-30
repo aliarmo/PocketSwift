@@ -1,0 +1,344 @@
+{
+  "version": 1,
+  "unmatched": "offline",
+  "redactQueryCredentials": true,
+  "responses": {
+    "https://api.darksky.net/forecast//45.572353,5.915807?units=ca&lang=fr": {
+      "json": {
+        "currently": {
+          "time": 1783353600,
+          "temperature": 19,
+          "icon": "clear-day"
+        },
+        "hourly": {
+          "data": [
+            {
+              "time": 1783353600,
+              "temperature": 19,
+              "icon": "clear-day"
+            },
+            {
+              "time": 1783357200,
+              "temperature": 21,
+              "icon": "cloudy"
+            },
+            {
+              "time": 1783360800,
+              "temperature": 22,
+              "icon": "partly-cloudy-day"
+            },
+            {
+              "time": 1783364400,
+              "temperature": 20,
+              "icon": "rain"
+            },
+            {
+              "time": 1783368000,
+              "temperature": 18,
+              "icon": "cloudy"
+            },
+            {
+              "time": 1783371600,
+              "temperature": 17,
+              "icon": "clear-day"
+            },
+            {
+              "time": 1783375200,
+              "temperature": 16,
+              "icon": "clear-night"
+            },
+            {
+              "time": 1783378800,
+              "temperature": 14,
+              "icon": "clear-night"
+            }
+          ]
+        },
+        "daily": {
+          "data": [
+            {
+              "time": 1783353600,
+              "temperatureLow": 12,
+              "temperatureHigh": 22,
+              "icon": "clear-day"
+            },
+            {
+              "time": 1783440000,
+              "temperatureLow": 11,
+              "temperatureHigh": 23,
+              "icon": "rain"
+            },
+            {
+              "time": 1783526400,
+              "temperatureLow": 10,
+              "temperatureHigh": 24,
+              "icon": "cloudy"
+            },
+            {
+              "time": 1783612800,
+              "temperatureLow": 12,
+              "temperatureHigh": 25,
+              "icon": "fog"
+            },
+            {
+              "time": 1783699200,
+              "temperatureLow": 11,
+              "temperatureHigh": 22,
+              "icon": "clear-day"
+            },
+            {
+              "time": 1783785600,
+              "temperatureLow": 10,
+              "temperatureHigh": 23,
+              "icon": "wind"
+            },
+            {
+              "time": 1783872000,
+              "temperatureLow": 12,
+              "temperatureHigh": 24,
+              "icon": "rain"
+            }
+          ]
+        }
+      }
+    },
+    "https://maps.googleapis.com/maps/api/place/autocomplete/json?input=Paris&types=(cities)&key=REDACTED": {
+      "json": {
+        "predictions": [
+          {
+            "place_id": "local-paris",
+            "description": "Paris, France"
+          },
+          {
+            "place_id": "local-texas",
+            "description": "Paris, TX, USA"
+          }
+        ]
+      }
+    },
+    "https://maps.googleapis.com/maps/api/place/details/json?placeid=local-paris&key=REDACTED": {
+      "json": {
+        "result": {
+          "name": "Paris",
+          "geometry": {
+            "location": {
+              "lng": 2.3522,
+              "lat": 48.8566
+            }
+          }
+        }
+      }
+    },
+    "https://maps.googleapis.com/maps/api/place/details/json?placeid=local-texas&key=REDACTED": {
+      "json": {
+        "result": {
+          "name": "Paris, TX",
+          "geometry": {
+            "location": {
+              "lng": -95.5555,
+              "lat": 33.6617
+            }
+          }
+        }
+      }
+    },
+    "https://api.darksky.net/forecast//48.8566,2.3522?units=ca&lang=fr": {
+      "json": {
+        "currently": {
+          "time": 1783353600,
+          "temperature": 16,
+          "icon": "rain"
+        },
+        "hourly": {
+          "data": [
+            {
+              "time": 1783353600,
+              "temperature": 16,
+              "icon": "rain"
+            },
+            {
+              "time": 1783357200,
+              "temperature": 18,
+              "icon": "cloudy"
+            },
+            {
+              "time": 1783360800,
+              "temperature": 19,
+              "icon": "partly-cloudy-day"
+            },
+            {
+              "time": 1783364400,
+              "temperature": 17,
+              "icon": "rain"
+            },
+            {
+              "time": 1783368000,
+              "temperature": 15,
+              "icon": "cloudy"
+            },
+            {
+              "time": 1783371600,
+              "temperature": 14,
+              "icon": "clear-day"
+            },
+            {
+              "time": 1783375200,
+              "temperature": 13,
+              "icon": "clear-night"
+            },
+            {
+              "time": 1783378800,
+              "temperature": 11,
+              "icon": "clear-night"
+            }
+          ]
+        },
+        "daily": {
+          "data": [
+            {
+              "time": 1783353600,
+              "temperatureLow": 9,
+              "temperatureHigh": 19,
+              "icon": "clear-day"
+            },
+            {
+              "time": 1783440000,
+              "temperatureLow": 8,
+              "temperatureHigh": 20,
+              "icon": "rain"
+            },
+            {
+              "time": 1783526400,
+              "temperatureLow": 7,
+              "temperatureHigh": 21,
+              "icon": "cloudy"
+            },
+            {
+              "time": 1783612800,
+              "temperatureLow": 9,
+              "temperatureHigh": 22,
+              "icon": "fog"
+            },
+            {
+              "time": 1783699200,
+              "temperatureLow": 8,
+              "temperatureHigh": 19,
+              "icon": "clear-day"
+            },
+            {
+              "time": 1783785600,
+              "temperatureLow": 7,
+              "temperatureHigh": 20,
+              "icon": "wind"
+            },
+            {
+              "time": 1783872000,
+              "temperatureLow": 9,
+              "temperatureHigh": 21,
+              "icon": "rain"
+            }
+          ]
+        }
+      }
+    },
+    "https://api.darksky.net/forecast//33.6617,-95.5555?units=ca&lang=fr": {
+      "json": {
+        "currently": {
+          "time": 1783353600,
+          "temperature": 27,
+          "icon": "wind"
+        },
+        "hourly": {
+          "data": [
+            {
+              "time": 1783353600,
+              "temperature": 27,
+              "icon": "wind"
+            },
+            {
+              "time": 1783357200,
+              "temperature": 29,
+              "icon": "cloudy"
+            },
+            {
+              "time": 1783360800,
+              "temperature": 30,
+              "icon": "partly-cloudy-day"
+            },
+            {
+              "time": 1783364400,
+              "temperature": 28,
+              "icon": "rain"
+            },
+            {
+              "time": 1783368000,
+              "temperature": 26,
+              "icon": "cloudy"
+            },
+            {
+              "time": 1783371600,
+              "temperature": 25,
+              "icon": "clear-day"
+            },
+            {
+              "time": 1783375200,
+              "temperature": 24,
+              "icon": "clear-night"
+            },
+            {
+              "time": 1783378800,
+              "temperature": 22,
+              "icon": "clear-night"
+            }
+          ]
+        },
+        "daily": {
+          "data": [
+            {
+              "time": 1783353600,
+              "temperatureLow": 20,
+              "temperatureHigh": 30,
+              "icon": "clear-day"
+            },
+            {
+              "time": 1783440000,
+              "temperatureLow": 19,
+              "temperatureHigh": 31,
+              "icon": "rain"
+            },
+            {
+              "time": 1783526400,
+              "temperatureLow": 18,
+              "temperatureHigh": 32,
+              "icon": "cloudy"
+            },
+            {
+              "time": 1783612800,
+              "temperatureLow": 20,
+              "temperatureHigh": 33,
+              "icon": "fog"
+            },
+            {
+              "time": 1783699200,
+              "temperatureLow": 19,
+              "temperatureHigh": 30,
+              "icon": "clear-day"
+            },
+            {
+              "time": 1783785600,
+              "temperatureLow": 18,
+              "temperatureHigh": 31,
+              "icon": "wind"
+            },
+            {
+              "time": 1783872000,
+              "temperatureLow": 20,
+              "temperatureHigh": 32,
+              "icon": "rain"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

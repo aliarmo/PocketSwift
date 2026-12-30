@@ -1,0 +1,275 @@
+{
+  "version": 1,
+  "unmatched": "offline",
+  "responses": {
+    "https://hacker-news.firebaseio.com/v0/askstories.json": {
+      "json": [103, 107, 110]
+    },
+    "https://hacker-news.firebaseio.com/v0/showstories.json": {
+      "json": [104, 105, 111]
+    },
+    "https://news.ycombinator.com/item?id=101": {
+      "text": "<article><h1>Swift in your browser</h1><p>ash · 241 points</p><p>Can the app run entirely offline?</p><p>Yes. Save it with the local responses included.</p></article>"
+    },
+    "https://news.ycombinator.com/item?id=102": {
+      "text": "<article><h1>Sketching better map labels</h1><p>Move the label before moving the pin.</p></article>"
+    },
+    "https://news.ycombinator.com/item?id=103": {
+      "text": "<article><h1>The case for quiet notifications</h1><p>Which reminders can wait until tomorrow?</p></article>"
+    },
+    "https://news.ycombinator.com/item?id=104": {
+      "text": "<article><h1>An offline reading list</h1><p>Save the discussion with the story.</p></article>"
+    },
+    "https://news.ycombinator.com/item?id=105": {
+      "text": "<article><h1>A smaller WebAssembly bundle</h1><p>Start by looking at the largest sections of the binary.</p></article>"
+    },
+    "https://news.ycombinator.com/item?id=106": {
+      "text": "<article><h1>An afternoon with the accessibility inspector</h1><p>We found three controls that all read as Button.</p></article>"
+    },
+    "https://news.ycombinator.com/item?id=107": {
+      "text": "<article><h1>Measuring frame time</h1><p>Record input latency separately from paint time.</p></article>"
+    },
+    "https://news.ycombinator.com/item?id=108": {
+      "text": "<article><h1>Designing for long translations</h1><p>Flexible labels leave room for the full date.</p></article>"
+    },
+    "https://news.ycombinator.com/item?id=109": {
+      "text": "<article><h1>SwiftUI views without an app delegate</h1><p>The scene owns its first window.</p></article>"
+    },
+    "https://news.ycombinator.com/item?id=110": {
+      "text": "<article><h1>Keyboard navigation on iPad</h1><p>Give each row a clear focus target.</p></article>"
+    },
+    "https://news.ycombinator.com/item?id=111": {
+      "text": "<article><h1>Building an archive you can keep</h1><p>A single file can include the reader and its data.</p></article>"
+    },
+    "https://news.ycombinator.com/item?id=112": {
+      "text": "<article><h1>A dozen stories, one local file</h1><p>The last item arrived before the first.</p></article>"
+    },
+    "https://hacker-news.firebaseio.com/v0/topstories.json": {
+      "json": [
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112
+      ]
+    },
+    "https://hacker-news.firebaseio.com/v0/newstories.json": {
+      "json": [
+        112,
+        109,
+        101
+      ]
+    },
+    "https://hacker-news.firebaseio.com/v0/item/101.json": {
+      "json": {
+        "id": 101,
+        "type": "story",
+        "title": "Swift in your browser",
+        "by": "ash",
+        "time": 1798501734,
+        "score": 241,
+        "url": "https://preview.example/blog",
+        "kids": [
+          201
+        ],
+        "descendants": 2
+      }
+    },
+    "https://hacker-news.firebaseio.com/v0/item/102.json": {
+      "json": {
+        "id": 102,
+        "type": "story",
+        "title": "Sketching better map labels",
+        "by": "sam",
+        "time": 1798500467,
+        "score": 223,
+        "text": "An offline story for previewing a reading app.",
+        "descendants": 0
+      }
+    },
+    "https://hacker-news.firebaseio.com/v0/item/103.json": {
+      "json": {
+        "id": 103,
+        "type": "story",
+        "title": "The case for quiet notifications",
+        "by": "rory",
+        "time": 1798499200,
+        "score": 205,
+        "text": "An offline story for previewing a reading app.",
+        "descendants": 0
+      }
+    },
+    "https://hacker-news.firebaseio.com/v0/item/104.json": {
+      "json": {
+        "id": 104,
+        "type": "story",
+        "title": "An offline reading list",
+        "by": "lee",
+        "time": 1798497933,
+        "score": 187,
+        "text": "An offline story for previewing a reading app.",
+        "descendants": 0
+      }
+    },
+    "https://hacker-news.firebaseio.com/v0/item/105.json": {
+      "json": {
+        "id": 105,
+        "type": "story",
+        "title": "A smaller WebAssembly bundle",
+        "by": "ash",
+        "time": 1798496666,
+        "score": 169,
+        "text": "An offline story for previewing a reading app.",
+        "descendants": 0
+      }
+    },
+    "https://hacker-news.firebaseio.com/v0/item/106.json": {
+      "json": {
+        "id": 106,
+        "type": "story",
+        "title": "An afternoon with the accessibility inspector",
+        "by": "sam",
+        "time": 1798495399,
+        "score": 151,
+        "text": "An offline story for previewing a reading app.",
+        "descendants": 0
+      }
+    },
+    "https://hacker-news.firebaseio.com/v0/item/107.json": {
+      "json": {
+        "id": 107,
+        "type": "story",
+        "title": "Measuring frame time",
+        "by": "rory",
+        "time": 1798494132,
+        "score": 133,
+        "text": "An offline story for previewing a reading app.",
+        "descendants": 0
+      }
+    },
+    "https://hacker-news.firebaseio.com/v0/item/108.json": {
+      "json": {
+        "id": 108,
+        "type": "story",
+        "title": "Designing for long translations",
+        "by": "lee",
+        "time": 1798492865,
+        "score": 115,
+        "text": "An offline story for previewing a reading app.",
+        "descendants": 0
+      }
+    },
+    "https://hacker-news.firebaseio.com/v0/item/109.json": {
+      "json": {
+        "id": 109,
+        "type": "story",
+        "title": "SwiftUI views without an app delegate",
+        "by": "ash",
+        "time": 1798491598,
+        "score": 97,
+        "text": "An offline story for previewing a reading app.",
+        "descendants": 0
+      }
+    },
+    "https://hacker-news.firebaseio.com/v0/item/110.json": {
+      "json": {
+        "id": 110,
+        "type": "story",
+        "title": "Keyboard navigation on iPad",
+        "by": "sam",
+        "time": 1798490331,
+        "score": 79,
+        "text": "An offline story for previewing a reading app.",
+        "descendants": 0
+      }
+    },
+    "https://hacker-news.firebaseio.com/v0/item/111.json": {
+      "json": {
+        "id": 111,
+        "type": "story",
+        "title": "Building an archive you can keep",
+        "by": "rory",
+        "time": 1798489064,
+        "score": 61,
+        "text": "An offline story for previewing a reading app.",
+        "descendants": 0
+      }
+    },
+    "https://hacker-news.firebaseio.com/v0/item/112.json": {
+      "json": {
+        "id": 112,
+        "type": "story",
+        "title": "A dozen stories, one local file",
+        "by": "lee",
+        "time": 1798487797,
+        "score": 43,
+        "text": "An offline story for previewing a reading app.",
+        "descendants": 0
+      }
+    },
+    "https://hn.algolia.com/api/v1/items/101": {
+      "json": {
+        "id": 101,
+        "children": [
+          {
+            "id": 201,
+            "author": "reader",
+            "created_at_i": 1798501854,
+            "text": "A <b>native</b> reader with <i>Swift</i>. <a href=\"https://preview.example/details\">Learn more</a>",
+            "children": [
+              {
+                "id": 202,
+                "author": "explorer",
+                "created_at_i": 1798502054,
+                "text": "My nested reply"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "https://preview.example/blog": {
+      "text": "<article><h1>Reader mode</h1><p>Offline article for the preview.</p><script>throw Error(\"Scripts must never run\")</script></article>"
+    },
+    "https://preview.example/details": {
+      "text": "<article><h1>Further reading</h1><p>A link from a comment.</p></article>"
+    },
+    "https://hn.algolia.com/api/v1/search?query=Swift&tags=story&page=0&hitsPerPage=30": {
+      "json": {
+        "hits": [
+          {
+            "objectID": "501",
+            "title": "Swift search result",
+            "author": "ana",
+            "points": 32,
+            "num_comments": 2,
+            "created_at_i": 1798501734,
+            "story_text": "This story can be found offline."
+          }
+        ]
+      }
+    },
+    "https://hn.algolia.com/api/v1/search_by_date?query=Swift&tags=story&page=0&hitsPerPage=30": {
+      "json": {
+        "hits": [
+          {
+            "objectID": "501",
+            "title": "Swift search result",
+            "author": "ana",
+            "points": 32,
+            "num_comments": 2,
+            "created_at_i": 1798501734,
+            "story_text": "This story can be found offline."
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,1460 @@
+{
+  "version": 1,
+  "unmatched": "offline",
+  "responses": {
+    "https://www.reddit.com/r/swift/t0.json?": {
+      "json": [
+        {
+          "data": {
+            "children": []
+          }
+        },
+        {
+          "data": {
+            "children": [
+              {
+                "data": {
+                  "id": "a",
+                  "author": "moon_leaf",
+                  "score": 26,
+                  "body": "I keep the last good copy on disk.",
+                  "replies": {
+                    "data": {
+                      "children": [
+                        {
+                          "data": {
+                            "id": "b",
+                            "author": "blue_pine",
+                            "score": 12,
+                            "body": "How do you handle stale entries?",
+                            "replies": {
+                              "data": {
+                                "children": [
+                                  {
+                                    "data": {
+                                      "id": "c",
+                                      "author": "moon_leaf",
+                                      "score": 5,
+                                      "body": "Show the last sync time and keep reading.",
+                                      "replies": ""
+                                    }
+                                  }
+                                ]
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "data": {
+                  "id": "d",
+                  "author": "six_steps",
+                  "score": 18,
+                  "body": "Try with airplane mode on, too.",
+                  "replies": ""
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "https://images.example/trails/1.png?": {
+      "base64": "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"
+    },
+    "https://www.reddit.com/r/swift/t1.json?": {
+      "json": [
+        {
+          "data": {
+            "children": []
+          }
+        },
+        {
+          "data": {
+            "children": [
+              {
+                "data": {
+                  "id": "a",
+                  "author": "moon_leaf",
+                  "score": 26,
+                  "body": "I keep the last good copy on disk.",
+                  "replies": {
+                    "data": {
+                      "children": [
+                        {
+                          "data": {
+                            "id": "b",
+                            "author": "trail_maker",
+                            "score": 12,
+                            "body": "How do you handle stale entries?",
+                            "replies": {
+                              "data": {
+                                "children": [
+                                  {
+                                    "data": {
+                                      "id": "c",
+                                      "author": "moon_leaf",
+                                      "score": 5,
+                                      "body": "Show the last sync time and keep reading.",
+                                      "replies": ""
+                                    }
+                                  }
+                                ]
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "data": {
+                  "id": "d",
+                  "author": "six_steps",
+                  "score": 18,
+                  "body": "Try with airplane mode on, too.",
+                  "replies": ""
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "https://images.example/trails/4.png?": {
+      "base64": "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"
+    },
+    "https://www.reddit.com/r/swift/t2.json?": {
+      "json": [
+        {
+          "data": {
+            "children": []
+          }
+        },
+        {
+          "data": {
+            "children": []
+          }
+        }
+      ]
+    },
+    "https://www.reddit.com/r/swift/t3.json?": {
+      "json": [
+        {
+          "data": {
+            "children": []
+          }
+        },
+        {
+          "data": {
+            "children": [
+              {
+                "data": {
+                  "id": "a",
+                  "author": "moon_leaf",
+                  "score": 26,
+                  "body": "I keep the last good copy on disk.",
+                  "replies": {
+                    "data": {
+                      "children": [
+                        {
+                          "data": {
+                            "id": "b",
+                            "author": "airframe",
+                            "score": 12,
+                            "body": "How do you handle stale entries?",
+                            "replies": {
+                              "data": {
+                                "children": [
+                                  {
+                                    "data": {
+                                      "id": "c",
+                                      "author": "moon_leaf",
+                                      "score": 5,
+                                      "body": "Show the last sync time and keep reading.",
+                                      "replies": ""
+                                    }
+                                  }
+                                ]
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "data": {
+                  "id": "d",
+                  "author": "six_steps",
+                  "score": 18,
+                  "body": "Try with airplane mode on, too.",
+                  "replies": ""
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "https://images.example/trails/2.png?": {
+      "base64": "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"
+    },
+    "https://www.reddit.com/r/swift/t4.json?": {
+      "json": [
+        {
+          "data": {
+            "children": []
+          }
+        },
+        {
+          "data": {
+            "children": [
+              {
+                "data": {
+                  "id": "a",
+                  "author": "moon_leaf",
+                  "score": 26,
+                  "body": "I keep the last good copy on disk.",
+                  "replies": {
+                    "data": {
+                      "children": [
+                        {
+                          "data": {
+                            "id": "b",
+                            "author": "blue_pine",
+                            "score": 12,
+                            "body": "How do you handle stale entries?",
+                            "replies": {
+                              "data": {
+                                "children": [
+                                  {
+                                    "data": {
+                                      "id": "c",
+                                      "author": "moon_leaf",
+                                      "score": 5,
+                                      "body": "Show the last sync time and keep reading.",
+                                      "replies": ""
+                                    }
+                                  }
+                                ]
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "data": {
+                  "id": "d",
+                  "author": "six_steps",
+                  "score": 18,
+                  "body": "Try with airplane mode on, too.",
+                  "replies": ""
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "https://www.reddit.com/r/swift/t5.json?": {
+      "json": [
+        {
+          "data": {
+            "children": []
+          }
+        },
+        {
+          "data": {
+            "children": [
+              {
+                "data": {
+                  "id": "a",
+                  "author": "moon_leaf",
+                  "score": 26,
+                  "body": "I keep the last good copy on disk.",
+                  "replies": {
+                    "data": {
+                      "children": [
+                        {
+                          "data": {
+                            "id": "b",
+                            "author": "trail_maker",
+                            "score": 12,
+                            "body": "How do you handle stale entries?",
+                            "replies": {
+                              "data": {
+                                "children": [
+                                  {
+                                    "data": {
+                                      "id": "c",
+                                      "author": "moon_leaf",
+                                      "score": 5,
+                                      "body": "Show the last sync time and keep reading.",
+                                      "replies": ""
+                                    }
+                                  }
+                                ]
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "data": {
+                  "id": "d",
+                  "author": "six_steps",
+                  "score": 18,
+                  "body": "Try with airplane mode on, too.",
+                  "replies": ""
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "https://images.example/trails/5.png?": {
+      "base64": "iVBORw0KGgoAAAANSUhEUgAAATAAAACrCAIAAABuT1eQAAAHLUlEQVR42u3c/U9WZRzH8e8/0S/Vcj0uV60mCoqgKCIIPuIjooIgIPicpqbT1DS1TFPTdGqamk57WK1arV/5e/gD+K2z3RsxULwfzrmuz3Wd9/ZaPzQ43OdzrvdQuslenlGFrI2ODDMCimGvVFUBEGGvzpwJQIS9NmsmABE2rXoWABH2es0sACLsjdnVAETYm3OqgfwYHRlWfnn2dm0NABH2ztwaACLs3brZAETY9PrZAETYe/PmABBh78+f48zoyLDLLwcExz5YUAtAhH24sBaACPuocS4AETZj0VwAIqyqqQ6ACJu5uA6ACKturo/e6MhwHm4TEbCalnoAImzOknkARFht63wAIqyubT4AEVa/tAGACJu3rAGACGtYvgAlGR0ZZgRkxBasXCArOfrKLw9InTWuWghAhC1qXwhAhDWtbgQgwprXNAIQYS1rFwEQYa3rFgHBGR0ZHi+a+7K29U2AvgkFvlCgt2nLNjQBskrtcLKw7teWdywG1FTe4QSh3Lit2LgYkJJ6jWP0791WdTYDIrJLcYz4Ata+qRlQ4KDGAuURbM3mFsAvZymOpzmFre1qATzyUmOB4Bq2rnsJ4IvHGgvUBrENW1sBX7wHmZAaxDp6WgEvFGpMSG1inb1tgHsiNRbozGKbtrUBjknVWCCyjG3pWwo4JhhkQmEZ6+pfCrikWWNCYRzrHlgGuCQbZCKj+y3+g61n+zLAGeUaE973sd7B5YAz4kEm/O5jfUPLATf0a0z4ncj6d6wA3AgiSL8T2cDOFYAbQQSZ8DiRDe5eCTgQSo0JjyvZ0J6VgAMBBelxJdu5dxXgQEBBelzJdu1bBTgQUJAeV7I9H7cDDgQUZMLXSrZ3fzvgQFhB+lrJ9h1YDTgQVpC+VrL9n6wGHAgrSF8r2YGDawAHwgrS10p28NAawIGwgvS1kh06vBZwIKAaPa5khz9dBzgQUJAeV7IjR9YBDgQUpMeV7OjR9YADAQXpcSU7dmw94EBAQXpcyY4f3wBkLTnlhX8GweNQduKzDYAbQdTodyI7eaIDcCOIIP1OZKdOdgDOiNfofR87fWoj4Ix4kN73sTOfbwRcUg7S+zh29nQn4JJsjQrj2LkznYBjgjWKLGPnv9gEOCYYpMgy9tXZTYB7UjXqzGIXzm0GvBCpUWoTu3h+M+CLQpBSg1j3we5LX24pVfJZ45VxBaDAb41qa9j4ri5f2DKFCRE+09RXAJ7JV42CU9jz0rrydVcxBT7vc3MroCmSEyn1YlySfShWdnVTu3qxK28YpELOalQeIasgC65dygUGSYuDGsUXyDbIxPVvtkaMTbKQUYpB3HvmQSZuXN4aH2bJWoopBnTXLoIsuHmlR0clL9LBMqHM6ECFKQZ3v+6CLLh1tWcKZX9i8Sp5qY63crBGQErqMLtzku4FJ3+Y6RyyYtz+trdsYd1p1mugknOS+qkb+3gL8SDeudZbkvhSLHsKpHtOUr+UhXsWkz+Z3L2+bWoRpzjmhSOgGCJP0yI4kfe+2zZZHlKcegEUT+dRWq4ObsTu3+hDGdSeI0HG48HNvnQlfylI/ZpSBB8iQcbm4a1+FEPz8RFkhB7d7scUlJ8dQcbp8Z0BTBDEgyPIaD35fiA/onlqBBm5p3e3xy2y50WQefHzve2RifIxESS6f/lhMDixPguCxP9+vT+oL+5HQJCY6LcHQ7KiH58g8Qy/PxwSVHht0xuaJiBI5MIfP+7QMbnDVMpUa5sgMZU/H+1wb3RkeMK/KabG4rvKImyChCN/Pd7pUTH9ZIQgoevvJ7vc85WixywJEsX65+muklRyQY/fGP02SZAowb8/7S5G5V9Ip0bHTRIkUssyreur1egyS4KEENkUnTVJkKBGoSwJEnSYSZblNUyQIEKhjAkStCeUpcX39lzQYbhZWqzvmgc1htikCb6/FqSY2ywtrLfepnhWiIcaBbO0EN8Rn+4pSeuy1IjKWUBv88v6iKR1TWqEzyA1T2GK95KHP89TY2xB6pzCfP7aDmsTZLZ/JSvjgvn8/QBqJMg0T2Eql83z7wdQI0G6+B8N5eodjKHX+NK0t8YQlWiQaf2AhCZlaxzf4WTUpRgkYirzed8VyZIgyVg9RbIkSLLM/EcyZdRIlgRJk1opkiVBkqVcigRMkGQZcIo5zJIgI29SvzSyJMj4y4ysw/w0SZB5EUGKeWiSIKmRJgkSpEiTBEmNNEmQoEaaJEhqzA2CBDXSJEFWdiJJkSwJUu5EUiNNEqTccSRFsiRIueOYyldxeS+kGH2fxneGVL4E3+UINddBxvSACYMyhYLM89OlBJoUCjLPD5gAyFIryHw+YE48TSoGyVMHTUoEycNGHrIs+zpGjUCm/6W6pAsaNQIVVpTizxeMGoHyssziqxgpAjqMGoHAgiz1z9bMCmQSJAMBEkEyDSARJKMAEkEyB+A5SCYACBIAQQLa/gMCjgavsu6LyAAAAABJRU5ErkJggg=="
+    },
+    "https://www.reddit.com/r/swift/t6.json?": {
+      "json": [
+        {
+          "data": {
+            "children": []
+          }
+        },
+        {
+          "data": {
+            "children": [
+              {
+                "data": {
+                  "id": "a",
+                  "author": "moon_leaf",
+                  "score": 26,
+                  "body": "I keep the last good copy on disk.",
+                  "replies": {
+                    "data": {
+                      "children": [
+                        {
+                          "data": {
+                            "id": "b",
+                            "author": "shore",
+                            "score": 12,
+                            "body": "How do you handle stale entries?",
+                            "replies": {
+                              "data": {
+                                "children": [
+                                  {
+                                    "data": {
+                                      "id": "c",
+                                      "author": "moon_leaf",
+                                      "score": 5,
+                                      "body": "Show the last sync time and keep reading.",
+                                      "replies": ""
+                                    }
+                                  }
+                                ]
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "data": {
+                  "id": "d",
+                  "author": "six_steps",
+                  "score": 18,
+                  "body": "Try with airplane mode on, too.",
+                  "replies": ""
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "https://www.reddit.com/r/swift/t7.json?": {
+      "json": [
+        {
+          "data": {
+            "children": []
+          }
+        },
+        {
+          "data": {
+            "children": [
+              {
+                "data": {
+                  "id": "a",
+                  "author": "moon_leaf",
+                  "score": 26,
+                  "body": "I keep the last good copy on disk.",
+                  "replies": {
+                    "data": {
+                      "children": [
+                        {
+                          "data": {
+                            "id": "b",
+                            "author": "airframe",
+                            "score": 12,
+                            "body": "How do you handle stale entries?",
+                            "replies": {
+                              "data": {
+                                "children": [
+                                  {
+                                    "data": {
+                                      "id": "c",
+                                      "author": "moon_leaf",
+                                      "score": 5,
+                                      "body": "Show the last sync time and keep reading.",
+                                      "replies": ""
+                                    }
+                                  }
+                                ]
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "data": {
+                  "id": "d",
+                  "author": "six_steps",
+                  "score": 18,
+                  "body": "Try with airplane mode on, too.",
+                  "replies": ""
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "https://images.example/trails/3.png?": {
+      "base64": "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"
+    },
+    "https://www.reddit.com/r/swift/hot.json?raw_json=1": {
+      "json": {
+        "data": {
+          "children": [
+            {
+              "data": {
+                "id": "t0",
+                "title": "Patterns for offline apps",
+                "name": "t3_t0",
+                "selftext": "How do you keep reading lists useful on a train without Wi-Fi?",
+                "thumbnail": "https://images.example/trails/1.png",
+                "url": "https://www.reddit.com/r/swift/comments/t0",
+                "author": "blue_pine",
+                "subreddit": "swift",
+                "score": 142,
+                "num_comments": 4,
+                "stickied": true,
+                "created_utc": 1762553000,
+                "link_flair_text": "Discussion",
+                "is_original_content": false,
+                "spoiler": false
+              }
+            },
+            {
+              "data": {
+                "id": "t1",
+                "title": "A map made with SwiftUI",
+                "name": "t3_t1",
+                "selftext": "Combining paths, layers and tap gestures in a trail map.",
+                "thumbnail": "https://images.example/trails/4.png",
+                "url": "https://www.reddit.com/r/swift/comments/t1",
+                "author": "trail_maker",
+                "subreddit": "swift",
+                "score": 215,
+                "num_comments": 4,
+                "stickied": false,
+                "created_utc": 1762624100,
+                "link_flair_text": "Showcase",
+                "is_original_content": true,
+                "spoiler": false
+              }
+            },
+            {
+              "data": {
+                "id": "t2",
+                "title": "Decoding a nested response",
+                "name": "t3_t2",
+                "selftext": "Using a custom key to read threaded comments.",
+                "thumbnail": "self",
+                "url": "https://www.reddit.com/r/swift/comments/t2",
+                "author": "shore",
+                "subreddit": "swift",
+                "score": 58,
+                "num_comments": 0,
+                "stickied": false,
+                "created_utc": 1762695200,
+                "link_flair_text": "Help",
+                "is_original_content": false,
+                "spoiler": false
+              }
+            },
+            {
+              "data": {
+                "id": "t3",
+                "title": "Making long lists scroll smoothly",
+                "name": "t3_t3",
+                "selftext": "Exploring stable IDs and reducing layout passes.",
+                "thumbnail": "https://images.example/trails/2.png",
+                "url": "https://www.reddit.com/r/swift/comments/t3",
+                "author": "airframe",
+                "subreddit": "swift",
+                "score": 381,
+                "num_comments": 4,
+                "stickied": false,
+                "created_utc": 1762766300,
+                "link_flair_text": "Performance",
+                "is_original_content": false,
+                "spoiler": false
+              }
+            },
+            {
+              "data": {
+                "id": "t4",
+                "title": "Accessibility at extra large sizes",
+                "name": "t3_t4",
+                "selftext": "What breaks first when you turn up the text size?",
+                "thumbnail": "self",
+                "url": "https://www.reddit.com/r/swift/comments/t4",
+                "author": "blue_pine",
+                "subreddit": "swift",
+                "score": 72,
+                "num_comments": 4,
+                "stickied": false,
+                "created_utc": 1762837400,
+                "link_flair_text": "Discussion",
+                "is_original_content": false,
+                "spoiler": false
+              }
+            },
+            {
+              "data": {
+                "id": "t5",
+                "title": "Bringing a trail journal to iPad",
+                "name": "t3_t5",
+                "selftext": "A split view for wide screens, a stack for phones.",
+                "thumbnail": "https://images.example/trails/5.png",
+                "url": "https://www.reddit.com/r/swift/comments/t5",
+                "author": "trail_maker",
+                "subreddit": "swift",
+                "score": 123,
+                "num_comments": 4,
+                "stickied": false,
+                "created_utc": 1762908500,
+                "link_flair_text": "Showcase",
+                "is_original_content": false,
+                "spoiler": false
+              }
+            },
+            {
+              "data": {
+                "id": "t6",
+                "title": "Observation or Combine?",
+                "name": "t3_t6",
+                "selftext": "Three experiments with a shared store.",
+                "thumbnail": "self",
+                "url": "https://www.reddit.com/r/swift/comments/t6",
+                "author": "shore",
+                "subreddit": "swift",
+                "score": 95,
+                "num_comments": 4,
+                "stickied": false,
+                "created_utc": 1762979600,
+                "link_flair_text": "Discussion",
+                "is_original_content": false,
+                "spoiler": false
+              }
+            },
+            {
+              "data": {
+                "id": "t7",
+                "title": "Planning a weekend build",
+                "name": "t3_t7",
+                "selftext": "Share a small app idea with the community.",
+                "thumbnail": "https://images.example/trails/3.png",
+                "url": "https://www.reddit.com/r/swift/comments/t7",
+                "author": "airframe",
+                "subreddit": "swift",
+                "score": 21,
+                "num_comments": 4,
+                "stickied": false,
+                "created_utc": 1763050700,
+                "link_flair_text": "Weekly",
+                "is_original_content": false,
+                "spoiler": false
+              }
+            }
+          ]
+        }
+      }
+    },
+    "https://www.reddit.com/r/swift/new.json?raw_json=1": {
+      "json": {
+        "data": {
+          "children": [
+            {
+              "data": {
+                "id": "t7",
+                "title": "Planning a weekend build",
+                "name": "t3_t7",
+                "selftext": "Share a small app idea with the community.",
+                "thumbnail": "https://images.example/trails/3.png",
+                "url": "https://www.reddit.com/r/swift/comments/t7",
+                "author": "airframe",
+                "subreddit": "swift",
+                "score": 21,
+                "num_comments": 4,
+                "stickied": false,
+                "created_utc": 1763050700,
+                "link_flair_text": "Weekly",
+                "is_original_content": false,
+                "spoiler": false
+              }
+            },
+            {
+              "data": {
+                "id": "t6",
+                "title": "Observation or Combine?",
+                "name": "t3_t6",
+                "selftext": "Three experiments with a shared store.",
+                "thumbnail": "self",
+                "url": "https://www.reddit.com/r/swift/comments/t6",
+                "author": "shore",
+                "subreddit": "swift",
+                "score": 95,
+                "num_comments": 4,
+                "stickied": false,
+                "created_utc": 1762979600,
+                "link_flair_text": "Discussion",
+                "is_original_content": false,
+                "spoiler": false
+              }
+            },
+            {
+              "data": {
+                "id": "t5",
+                "title": "Bringing a trail journal to iPad",
+                "name": "t3_t5",
+                "selftext": "A split view for wide screens, a stack for phones.",
+                "thumbnail": "https://images.example/trails/5.png",
+                "url": "https://www.reddit.com/r/swift/comments/t5",
+                "author": "trail_maker",
+                "subreddit": "swift",
+                "score": 123,
+                "num_comments": 4,
+                "stickied": false,
+                "created_utc": 1762908500,
+                "link_flair_text": "Showcase",
+                "is_original_content": false,
+                "spoiler": false
+              }
+            },
+            {
+              "data": {
+                "id": "t4",
+                "title": "Accessibility at extra large sizes",
+                "name": "t3_t4",
+                "selftext": "What breaks first when you turn up the text size?",
+                "thumbnail": "self",
+                "url": "https://www.reddit.com/r/swift/comments/t4",
+                "author": "blue_pine",
+                "subreddit": "swift",
+                "score": 72,
+                "num_comments": 4,
+                "stickied": false,
+                "created_utc": 1762837400,
+                "link_flair_text": "Discussion",
+                "is_original_content": false,
+                "spoiler": false
+              }
+            },
+            {
+              "data": {
+                "id": "t3",
+                "title": "Making long lists scroll smoothly",
+                "name": "t3_t3",
+                "selftext": "Exploring stable IDs and reducing layout passes.",
+                "thumbnail": "https://images.example/trails/2.png",
+                "url": "https://www.reddit.com/r/swift/comments/t3",
+                "author": "airframe",
+                "subreddit": "swift",
+                "score": 381,
+                "num_comments": 4,
+                "stickied": false,
+                "created_utc": 1762766300,
+                "link_flair_text": "Performance",
+                "is_original_content": false,
+                "spoiler": false
+              }
+            },
+            {
+              "data": {
+                "id": "t2",
+                "title": "Decoding a nested response",
+                "name": "t3_t2",
+                "selftext": "Using a custom key to read threaded comments.",
+                "thumbnail": "self",
+                "url": "https://www.reddit.com/r/swift/comments/t2",
+                "author": "shore",
+                "subreddit": "swift",
+                "score": 58,
+                "num_comments": 0,
+                "stickied": false,
+                "created_utc": 1762695200,
+                "link_flair_text": "Help",
+                "is_original_content": false,
+                "spoiler": false
+              }
+            },
+            {
+              "data": {
+                "id": "t1",
+                "title": "A map made with SwiftUI",
+                "name": "t3_t1",
+                "selftext": "Combining paths, layers and tap gestures in a trail map.",
+                "thumbnail": "https://images.example/trails/4.png",
+                "url": "https://www.reddit.com/r/swift/comments/t1",
+                "author": "trail_maker",
+                "subreddit": "swift",
+                "score": 215,
+                "num_comments": 4,
+                "stickied": false,
+                "created_utc": 1762624100,
+                "link_flair_text": "Showcase",
+                "is_original_content": true,
+                "spoiler": false
+              }
+            },
+            {
+              "data": {
+                "id": "t0",
+                "title": "Patterns for offline apps",
+                "name": "t3_t0",
+                "selftext": "How do you keep reading lists useful on a train without Wi-Fi?",
+                "thumbnail": "https://images.example/trails/1.png",
+                "url": "https://www.reddit.com/r/swift/comments/t0",
+                "author": "blue_pine",
+                "subreddit": "swift",
+                "score": 142,
+                "num_comments": 4,
+                "stickied": true,
+                "created_utc": 1762553000,
+                "link_flair_text": "Discussion",
+                "is_original_content": false,
+                "spoiler": false
+              }
+            }
+          ]
+        }
+      }
+    },
+    "https://www.reddit.com/r/swift/top.json?raw_json=1": {
+      "json": {
+        "data": {
+          "children": [
+            {
+              "data": {
+                "id": "t3",
+                "title": "Making long lists scroll smoothly",
+                "name": "t3_t3",
+                "selftext": "Exploring stable IDs and reducing layout passes.",
+                "thumbnail": "https://images.example/trails/2.png",
+                "url": "https://www.reddit.com/r/swift/comments/t3",
+                "author": "airframe",
+                "subreddit": "swift",
+                "score": 381,
+                "num_comments": 4,
+                "stickied": false,
+                "created_utc": 1762766300,
+                "link_flair_text": "Performance",
+                "is_original_content": false,
+                "spoiler": false
+              }
+            },
+            {
+              "data": {
+                "id": "t1",
+                "title": "A map made with SwiftUI",
+                "name": "t3_t1",
+                "selftext": "Combining paths, layers and tap gestures in a trail map.",
+                "thumbnail": "https://images.example/trails/4.png",
+                "url": "https://www.reddit.com/r/swift/comments/t1",
+                "author": "trail_maker",
+                "subreddit": "swift",
+                "score": 215,
+                "num_comments": 4,
+                "stickied": false,
+                "created_utc": 1762624100,
+                "link_flair_text": "Showcase",
+                "is_original_content": true,
+                "spoiler": false
+              }
+            },
+            {
+              "data": {
+                "id": "t0",
+                "title": "Patterns for offline apps",
+                "name": "t3_t0",
+                "selftext": "How do you keep reading lists useful on a train without Wi-Fi?",
+                "thumbnail": "https://images.example/trails/1.png",
+                "url": "https://www.reddit.com/r/swift/comments/t0",
+                "author": "blue_pine",
+                "subreddit": "swift",
+                "score": 142,
+                "num_comments": 4,
+                "stickied": true,
+                "created_utc": 1762553000,
+                "link_flair_text": "Discussion",
+                "is_original_content": false,
+                "spoiler": false
+              }
+            },
+            {
+              "data": {
+                "id": "t5",
+                "title": "Bringing a trail journal to iPad",
+                "name": "t3_t5",
+                "selftext": "A split view for wide screens, a stack for phones.",
+                "thumbnail": "https://images.example/trails/5.png",
+                "url": "https://www.reddit.com/r/swift/comments/t5",
+                "author": "trail_maker",
+                "subreddit": "swift",
+                "score": 123,
+                "num_comments": 4,
+                "stickied": false,
+                "created_utc": 1762908500,
+                "link_flair_text": "Showcase",
+                "is_original_content": false,
+                "spoiler": false
+              }
+            },
+            {
+              "data": {
+                "id": "t6",
+                "title": "Observation or Combine?",
+                "name": "t3_t6",
+                "selftext": "Three experiments with a shared store.",
+                "thumbnail": "self",
+                "url": "https://www.reddit.com/r/swift/comments/t6",
+                "author": "shore",
+                "subreddit": "swift",
+                "score": 95,
+                "num_comments": 4,
+                "stickied": false,
+                "created_utc": 1762979600,
+                "link_flair_text": "Discussion",
+                "is_original_content": false,
+                "spoiler": false
+              }
+            },
+            {
+              "data": {
+                "id": "t4",
+                "title": "Accessibility at extra large sizes",
+                "name": "t3_t4",
+                "selftext": "What breaks first when you turn up the text size?",
+                "thumbnail": "self",
+                "url": "https://www.reddit.com/r/swift/comments/t4",
+                "author": "blue_pine",
+                "subreddit": "swift",
+                "score": 72,
+                "num_comments": 4,
+                "stickied": false,
+                "created_utc": 1762837400,
+                "link_flair_text": "Discussion",
+                "is_original_content": false,
+                "spoiler": false
+              }
+            },
+            {
+              "data": {
+                "id": "t2",
+                "title": "Decoding a nested response",
+                "name": "t3_t2",
+                "selftext": "Using a custom key to read threaded comments.",
+                "thumbnail": "self",
+                "url": "https://www.reddit.com/r/swift/comments/t2",
+                "author": "shore",
+                "subreddit": "swift",
+                "score": 58,
+                "num_comments": 0,
+                "stickied": false,
+                "created_utc": 1762695200,
+                "link_flair_text": "Help",
+                "is_original_content": false,
+                "spoiler": false
+              }
+            },
+            {
+              "data": {
+                "id": "t7",
+                "title": "Planning a weekend build",
+                "name": "t3_t7",
+                "selftext": "Share a small app idea with the community.",
+                "thumbnail": "https://images.example/trails/3.png",
+                "url": "https://www.reddit.com/r/swift/comments/t7",
+                "author": "airframe",
+                "subreddit": "swift",
+                "score": 21,
+                "num_comments": 4,
+                "stickied": false,
+                "created_utc": 1763050700,
+                "link_flair_text": "Weekly",
+                "is_original_content": false,
+                "spoiler": false
+              }
+            }
+          ]
+        }
+      }
+    },
+    "https://www.reddit.com/r/swift/controversial.json?raw_json=1": {
+      "json": {
+        "data": {
+          "children": [
+            {
+              "data": {
+                "id": "t2",
+                "title": "Decoding a nested response",
+                "name": "t3_t2",
+                "selftext": "Using a custom key to read threaded comments.",
+                "thumbnail": "self",
+                "url": "https://www.reddit.com/r/swift/comments/t2",
+                "author": "shore",
+                "subreddit": "swift",
+                "score": 58,
+                "num_comments": 0,
+                "stickied": false,
+                "created_utc": 1762695200,
+                "link_flair_text": "Help",
+                "is_original_content": false,
+                "spoiler": false
+              }
+            },
+            {
+              "data": {
+                "id": "t3",
+                "title": "Making long lists scroll smoothly",
+                "name": "t3_t3",
+                "selftext": "Exploring stable IDs and reducing layout passes.",
+                "thumbnail": "https://images.example/trails/2.png",
+                "url": "https://www.reddit.com/r/swift/comments/t3",
+                "author": "airframe",
+                "subreddit": "swift",
+                "score": 381,
+                "num_comments": 4,
+                "stickied": false,
+                "created_utc": 1762766300,
+                "link_flair_text": "Performance",
+                "is_original_content": false,
+                "spoiler": false
+              }
+            },
+            {
+              "data": {
+                "id": "t4",
+                "title": "Accessibility at extra large sizes",
+                "name": "t3_t4",
+                "selftext": "What breaks first when you turn up the text size?",
+                "thumbnail": "self",
+                "url": "https://www.reddit.com/r/swift/comments/t4",
+                "author": "blue_pine",
+                "subreddit": "swift",
+                "score": 72,
+                "num_comments": 4,
+                "stickied": false,
+                "created_utc": 1762837400,
+                "link_flair_text": "Discussion",
+                "is_original_content": false,
+                "spoiler": false
+              }
+            }
+          ]
+        }
+      }
+    },
+    "https://www.reddit.com/r/swift/rising.json?raw_json=1": {
+      "json": {
+        "data": {
+          "children": [
+            {
+              "data": {
+                "id": "t1",
+                "title": "A map made with SwiftUI",
+                "name": "t3_t1",
+                "selftext": "Combining paths, layers and tap gestures in a trail map.",
+                "thumbnail": "https://images.example/trails/4.png",
+                "url": "https://www.reddit.com/r/swift/comments/t1",
+                "author": "trail_maker",
+                "subreddit": "swift",
+                "score": 215,
+                "num_comments": 4,
+                "stickied": false,
+                "created_utc": 1762624100,
+                "link_flair_text": "Showcase",
+                "is_original_content": true,
+                "spoiler": false
+              }
+            },
+            {
+              "data": {
+                "id": "t2",
+                "title": "Decoding a nested response",
+                "name": "t3_t2",
+                "selftext": "Using a custom key to read threaded comments.",
+                "thumbnail": "self",
+                "url": "https://www.reddit.com/r/swift/comments/t2",
+                "author": "shore",
+                "subreddit": "swift",
+                "score": 58,
+                "num_comments": 0,
+                "stickied": false,
+                "created_utc": 1762695200,
+                "link_flair_text": "Help",
+                "is_original_content": false,
+                "spoiler": false
+              }
+            }
+          ]
+        }
+      }
+    },
+    "https://www.reddit.com/r/rust/t0.json?": {
+      "json": [
+        {
+          "data": {
+            "children": []
+          }
+        },
+        {
+          "data": {
+            "children": [
+              {
+                "data": {
+                  "id": "a",
+                  "author": "moon_leaf",
+                  "score": 26,
+                  "body": "I keep the last good copy on disk.",
+                  "replies": {
+                    "data": {
+                      "children": [
+                        {
+                          "data": {
+                            "id": "b",
+                            "author": "blue_pine",
+                            "score": 12,
+                            "body": "How do you handle stale entries?",
+                            "replies": {
+                              "data": {
+                                "children": [
+                                  {
+                                    "data": {
+                                      "id": "c",
+                                      "author": "moon_leaf",
+                                      "score": 5,
+                                      "body": "Show the last sync time and keep reading.",
+                                      "replies": ""
+                                    }
+                                  }
+                                ]
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "data": {
+                  "id": "d",
+                  "author": "six_steps",
+                  "score": 18,
+                  "body": "Try with airplane mode on, too.",
+                  "replies": ""
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "https://images.example/trails/0.png?": {
+      "base64": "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"
+    },
+    "https://www.reddit.com/r/rust/t1.json?": {
+      "json": [
+        {
+          "data": {
+            "children": []
+          }
+        },
+        {
+          "data": {
+            "children": [
+              {
+                "data": {
+                  "id": "a",
+                  "author": "moon_leaf",
+                  "score": 26,
+                  "body": "I keep the last good copy on disk.",
+                  "replies": {
+                    "data": {
+                      "children": [
+                        {
+                          "data": {
+                            "id": "b",
+                            "author": "trail_maker",
+                            "score": 12,
+                            "body": "How do you handle stale entries?",
+                            "replies": {
+                              "data": {
+                                "children": [
+                                  {
+                                    "data": {
+                                      "id": "c",
+                                      "author": "moon_leaf",
+                                      "score": 5,
+                                      "body": "Show the last sync time and keep reading.",
+                                      "replies": ""
+                                    }
+                                  }
+                                ]
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "data": {
+                  "id": "d",
+                  "author": "six_steps",
+                  "score": 18,
+                  "body": "Try with airplane mode on, too.",
+                  "replies": ""
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "https://www.reddit.com/r/rust/t2.json?": {
+      "json": [
+        {
+          "data": {
+            "children": []
+          }
+        },
+        {
+          "data": {
+            "children": []
+          }
+        }
+      ]
+    },
+    "https://www.reddit.com/r/rust/hot.json?raw_json=1": {
+      "json": {
+        "data": {
+          "children": [
+            {
+              "data": {
+                "id": "t0",
+                "title": "Rendering a tiny scene in Rust",
+                "name": "t3_t0",
+                "selftext": "I wrote a compact layout engine for a WebAssembly project.",
+                "thumbnail": "https://images.example/trails/0.png",
+                "url": "https://www.reddit.com/r/rust/comments/t0",
+                "author": "blue_pine",
+                "subreddit": "rust",
+                "score": 452,
+                "num_comments": 4,
+                "stickied": true,
+                "created_utc": 1762553000,
+                "link_flair_text": "Projects",
+                "is_original_content": false,
+                "spoiler": false
+              }
+            },
+            {
+              "data": {
+                "id": "t1",
+                "title": "Profiling the first frame",
+                "name": "t3_t1",
+                "selftext": "How do you account for the time spent compiling a module?",
+                "thumbnail": "https://images.example/trails/3.png",
+                "url": "https://www.reddit.com/r/rust/comments/t1",
+                "author": "trail_maker",
+                "subreddit": "rust",
+                "score": 103,
+                "num_comments": 4,
+                "stickied": false,
+                "created_utc": 1762624100,
+                "link_flair_text": "Discussion",
+                "is_original_content": true,
+                "spoiler": false
+              }
+            },
+            {
+              "data": {
+                "id": "t2",
+                "title": "Borrowing a byte slice",
+                "name": "t3_t2",
+                "selftext": "Avoiding an allocation when reading an image.",
+                "thumbnail": "self",
+                "url": "https://www.reddit.com/r/rust/comments/t2",
+                "author": "shore",
+                "subreddit": "rust",
+                "score": 41,
+                "num_comments": 0,
+                "stickied": false,
+                "created_utc": 1762695200,
+                "link_flair_text": "Help",
+                "is_original_content": false,
+                "spoiler": false
+              }
+            }
+          ]
+        }
+      }
+    },
+    "https://www.reddit.com/r/rust/new.json?raw_json=1": {
+      "json": {
+        "data": {
+          "children": [
+            {
+              "data": {
+                "id": "t2",
+                "title": "Borrowing a byte slice",
+                "name": "t3_t2",
+                "selftext": "Avoiding an allocation when reading an image.",
+                "thumbnail": "self",
+                "url": "https://www.reddit.com/r/rust/comments/t2",
+                "author": "shore",
+                "subreddit": "rust",
+                "score": 41,
+                "num_comments": 0,
+                "stickied": false,
+                "created_utc": 1762695200,
+                "link_flair_text": "Help",
+                "is_original_content": false,
+                "spoiler": false
+              }
+            },
+            {
+              "data": {
+                "id": "t1",
+                "title": "Profiling the first frame",
+                "name": "t3_t1",
+                "selftext": "How do you account for the time spent compiling a module?",
+                "thumbnail": "https://images.example/trails/3.png",
+                "url": "https://www.reddit.com/r/rust/comments/t1",
+                "author": "trail_maker",
+                "subreddit": "rust",
+                "score": 103,
+                "num_comments": 4,
+                "stickied": false,
+                "created_utc": 1762624100,
+                "link_flair_text": "Discussion",
+                "is_original_content": true,
+                "spoiler": false
+              }
+            },
+            {
+              "data": {
+                "id": "t0",
+                "title": "Rendering a tiny scene in Rust",
+                "name": "t3_t0",
+                "selftext": "I wrote a compact layout engine for a WebAssembly project.",
+                "thumbnail": "https://images.example/trails/0.png",
+                "url": "https://www.reddit.com/r/rust/comments/t0",
+                "author": "blue_pine",
+                "subreddit": "rust",
+                "score": 452,
+                "num_comments": 4,
+                "stickied": true,
+                "created_utc": 1762553000,
+                "link_flair_text": "Projects",
+                "is_original_content": false,
+                "spoiler": false
+              }
+            }
+          ]
+        }
+      }
+    },
+    "https://www.reddit.com/r/rust/top.json?raw_json=1": {
+      "json": {
+        "data": {
+          "children": [
+            {
+              "data": {
+                "id": "t0",
+                "title": "Rendering a tiny scene in Rust",
+                "name": "t3_t0",
+                "selftext": "I wrote a compact layout engine for a WebAssembly project.",
+                "thumbnail": "https://images.example/trails/0.png",
+                "url": "https://www.reddit.com/r/rust/comments/t0",
+                "author": "blue_pine",
+                "subreddit": "rust",
+                "score": 452,
+                "num_comments": 4,
+                "stickied": true,
+                "created_utc": 1762553000,
+                "link_flair_text": "Projects",
+                "is_original_content": false,
+                "spoiler": false
+              }
+            },
+            {
+              "data": {
+                "id": "t1",
+                "title": "Profiling the first frame",
+                "name": "t3_t1",
+                "selftext": "How do you account for the time spent compiling a module?",
+                "thumbnail": "https://images.example/trails/3.png",
+                "url": "https://www.reddit.com/r/rust/comments/t1",
+                "author": "trail_maker",
+                "subreddit": "rust",
+                "score": 103,
+                "num_comments": 4,
+                "stickied": false,
+                "created_utc": 1762624100,
+                "link_flair_text": "Discussion",
+                "is_original_content": true,
+                "spoiler": false
+              }
+            },
+            {
+              "data": {
+                "id": "t2",
+                "title": "Borrowing a byte slice",
+                "name": "t3_t2",
+                "selftext": "Avoiding an allocation when reading an image.",
+                "thumbnail": "self",
+                "url": "https://www.reddit.com/r/rust/comments/t2",
+                "author": "shore",
+                "subreddit": "rust",
+                "score": 41,
+                "num_comments": 0,
+                "stickied": false,
+                "created_utc": 1762695200,
+                "link_flair_text": "Help",
+                "is_original_content": false,
+                "spoiler": false
+              }
+            }
+          ]
+        }
+      }
+    },
+    "https://www.reddit.com/r/rust/controversial.json?raw_json=1": {
+      "json": {
+        "data": {
+          "children": [
+            {
+              "data": {
+                "id": "t2",
+                "title": "Borrowing a byte slice",
+                "name": "t3_t2",
+                "selftext": "Avoiding an allocation when reading an image.",
+                "thumbnail": "self",
+                "url": "https://www.reddit.com/r/rust/comments/t2",
+                "author": "shore",
+                "subreddit": "rust",
+                "score": 41,
+                "num_comments": 0,
+                "stickied": false,
+                "created_utc": 1762695200,
+                "link_flair_text": "Help",
+                "is_original_content": false,
+                "spoiler": false
+              }
+            }
+          ]
+        }
+      }
+    },
+    "https://www.reddit.com/r/rust/rising.json?raw_json=1": {
+      "json": {
+        "data": {
+          "children": [
+            {
+              "data": {
+                "id": "t1",
+                "title": "Profiling the first frame",
+                "name": "t3_t1",
+                "selftext": "How do you account for the time spent compiling a module?",
+                "thumbnail": "https://images.example/trails/3.png",
+                "url": "https://www.reddit.com/r/rust/comments/t1",
+                "author": "trail_maker",
+                "subreddit": "rust",
+                "score": 103,
+                "num_comments": 4,
+                "stickied": false,
+                "created_utc": 1762624100,
+                "link_flair_text": "Discussion",
+                "is_original_content": true,
+                "spoiler": false
+              }
+            },
+            {
+              "data": {
+                "id": "t2",
+                "title": "Borrowing a byte slice",
+                "name": "t3_t2",
+                "selftext": "Avoiding an allocation when reading an image.",
+                "thumbnail": "self",
+                "url": "https://www.reddit.com/r/rust/comments/t2",
+                "author": "shore",
+                "subreddit": "rust",
+                "score": 41,
+                "num_comments": 0,
+                "stickied": false,
+                "created_utc": 1762695200,
+                "link_flair_text": "Help",
+                "is_original_content": false,
+                "spoiler": false
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

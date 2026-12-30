@@ -1,0 +1,7 @@
+*.zip binary
+*.webp binary
+*.png binary
+docs/Bloom-Play.zip linguist-generated=true
+docs/iOS-Compare.zip linguist-generated=true
+docs/bloom.webp linguist-generated=true
+docs/*.png linguist-generated=true

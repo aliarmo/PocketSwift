@@ -1,0 +1,152 @@
+{
+  "version": 1,
+  "unmatched": "offline",
+  "previewDefaults": {
+    "WordsAPI-Info.plist": {
+      "API_KEY": "local-preview-only",
+      "API_HOST": "offline.example"
+    }
+  },
+  "responses": {
+    "https://wordsapiv1.p.rapidapi.com/words/Lantern/definitions": {
+      "json": {
+        "word": "Lantern",
+        "definitions": [
+          {
+            "partOfSpeech": "noun",
+            "definition": "A portable light protected by a frame."
+          }
+        ]
+      }
+    },
+    "https://wordsapiv1.p.rapidapi.com/words/lantern/definitions": {
+      "json": {
+        "word": "Lantern",
+        "definitions": [
+          {
+            "partOfSpeech": "noun",
+            "definition": "A portable light protected by a frame."
+          }
+        ]
+      }
+    },
+    "https://wordsapiv1.p.rapidapi.com/words/?random=true": {
+      "json": {
+        "word": "Lantern",
+        "definitions": [
+          {
+            "partOfSpeech": "noun",
+            "definition": "A portable light protected by a frame."
+          }
+        ]
+      }
+    },
+    "https://wordsapiv1.p.rapidapi.com/words/Swift/definitions": {
+      "json": {
+        "word": "Swift",
+        "definitions": [
+          {
+            "partOfSpeech": "adjective",
+            "definition": "Moving with great speed."
+          },
+          {
+            "partOfSpeech": "noun",
+            "definition": "A bird that can spend much of its life in flight."
+          }
+        ]
+      }
+    },
+    "https://wordsapiv1.p.rapidapi.com/words/swift/definitions": {
+      "json": {
+        "word": "Swift",
+        "definitions": [
+          {
+            "partOfSpeech": "adjective",
+            "definition": "Moving with great speed."
+          },
+          {
+            "partOfSpeech": "noun",
+            "definition": "A bird that can spend much of its life in flight."
+          }
+        ]
+      }
+    },
+    "https://wordsapiv1.p.rapidapi.com/words/authentication/definitions": {
+      "json": {
+        "word": "authentication",
+        "definitions": [
+          {
+            "partOfSpeech": "noun",
+            "definition": "A check that confirms an identity."
+          }
+        ]
+      }
+    },
+    "https://wordsapiv1.p.rapidapi.com/words/authorization/definitions": {
+      "json": {
+        "word": "authorization",
+        "definitions": [
+          {
+            "partOfSpeech": "noun",
+            "definition": "Permission to perform a particular action."
+          }
+        ]
+      }
+    },
+    "https://wordsapiv1.p.rapidapi.com/words/stunning/definitions": {
+      "json": {
+        "word": "stunning",
+        "definitions": [
+          {
+            "partOfSpeech": "adjective",
+            "definition": "Striking enough to stop someone in their tracks."
+          }
+        ]
+      }
+    },
+    "https://wordsapiv1.p.rapidapi.com/words/brilliant/definitions": {
+      "json": {
+        "word": "brilliant",
+        "definitions": [
+          {
+            "partOfSpeech": "adjective",
+            "definition": "Shining vividly or showing exceptional skill."
+          }
+        ]
+      }
+    },
+    "https://wordsapiv1.p.rapidapi.com/words/marvelous/definitions": {
+      "json": {
+        "word": "marvelous",
+        "definitions": [
+          {
+            "partOfSpeech": "adjective",
+            "definition": "Unusually pleasing or delightful."
+          }
+        ]
+      }
+    },
+    "https://wordsapiv1.p.rapidapi.com/words/orbit/definitions": {
+      "json": {
+        "word": "orbit",
+        "definitions": [
+          {
+            "partOfSpeech": "noun",
+            "definition": "The curved path of a body around another."
+          }
+        ]
+      }
+    },
+    "https://wordsapiv1.p.rapidapi.com/words/light/definitions": {
+      "json": {
+        "word": "light",
+        "definitions": [
+          {
+            "partOfSpeech": "noun",
+            "definition": "Visible energy that helps us see."
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,148 @@
+{
+  "version": 1,
+  "unmatched": "offline",
+  "responses": {
+    "https://api.spaceflightnewsapi.net/v3/articles": {
+      "json": [
+        {
+          "id": 300,
+          "title": "An evening at the observatory",
+          "url": "https://observatory.example/night",
+          "imageUrl": "https://observatory.example/sky.png",
+          "newsSite": "Preview dispatch",
+          "summary": "The local astronomy club is opening its telescope dome for a night of moon watching.",
+          "publishedAt": "2025-03-12T18:30:00.000Z",
+          "updatedAt": "2025-03-12T18:30:00.000Z",
+          "featured": true
+        }
+      ]
+    },
+    "https://api.le-systeme-solaire.net/rest.php/bodies": {
+      "json": {
+        "bodies": [
+          {
+            "id": "terre",
+            "name": "Earth",
+            "englishName": "Earth",
+            "isPlanet": true,
+            "bodyType": "Planet",
+            "gravity": 9.81,
+            "density": 5.51,
+            "discoveredBy": "",
+            "discoveryDate": "",
+            "moons": [
+              {
+                "moon": "Moon"
+              }
+            ]
+          },
+          {
+            "id": "mars",
+            "name": "Mars",
+            "englishName": "Mars",
+            "isPlanet": true,
+            "bodyType": "Planet",
+            "gravity": 3.71,
+            "density": 3.93,
+            "discoveredBy": "",
+            "discoveryDate": "",
+            "moons": [
+              {
+                "moon": "Phobos"
+              },
+              {
+                "moon": "Deimos"
+              }
+            ]
+          },
+          {
+            "id": "venus",
+            "name": "Venus",
+            "englishName": "Venus",
+            "isPlanet": true,
+            "bodyType": "Planet",
+            "gravity": 8.87,
+            "density": 5.24,
+            "discoveredBy": "",
+            "discoveryDate": "",
+            "moons": []
+          },
+          {
+            "id": "mercure",
+            "name": "Mercury",
+            "englishName": "Mercury",
+            "isPlanet": true,
+            "bodyType": "Planet",
+            "gravity": 3.7,
+            "density": 5.43,
+            "discoveredBy": "",
+            "discoveryDate": "",
+            "moons": []
+          },
+          {
+            "id": "lune",
+            "name": "Moon",
+            "englishName": "Moon",
+            "isPlanet": false,
+            "bodyType": "Moon",
+            "gravity": 1.62,
+            "density": 3.34,
+            "discoveredBy": "",
+            "discoveryDate": "",
+            "aroundPlanet": {
+              "planet": "Earth"
+            }
+          },
+          {
+            "id": "phobos",
+            "name": "Phobos",
+            "englishName": "Phobos",
+            "isPlanet": false,
+            "bodyType": "Moon",
+            "gravity": 0.006,
+            "density": 1.88,
+            "discoveredBy": "",
+            "discoveryDate": "",
+            "aroundPlanet": {
+              "planet": "Mars"
+            }
+          },
+          {
+            "id": "deimos",
+            "name": "Deimos",
+            "englishName": "Deimos",
+            "isPlanet": false,
+            "bodyType": "Moon",
+            "gravity": 0.003,
+            "density": 1.47,
+            "discoveredBy": "",
+            "discoveryDate": "",
+            "aroundPlanet": {
+              "planet": "Mars"
+            }
+          }
+        ]
+      }
+    },
+    "http://api.open-notify.org/astros.json": {
+      "json": {
+        "number": 3,
+        "message": "success",
+        "people": [
+          {
+            "name": "Alex Rowan",
+            "craft": "Horizon"
+          },
+          {
+            "name": "Mei Chen",
+            "craft": "Horizon"
+          },
+          {
+            "name": "Kai West",
+            "craft": "North Star"
+          }
+        ]
+      }
+    }
+  }
+}

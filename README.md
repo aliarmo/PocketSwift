@@ -30,7 +30,7 @@ PocketSwift compiles SwiftUI to WebAssembly and runs it beside your editor. Chat
 
 ## Quick start
 
-You need Node.js 20+, a recent Chrome and about 8 GB of free disk space. Setup downloads about 1.6 GB of Swift tools into the project folder.
+You need Node.js 20+, a recent Chrome and about 8 GB of free disk space. Setup downloads about 1.6 GB of Swift tools into the project folder. It never downloads Xcode or an iOS Simulator. Without them, **iOS Simulator** and **Compare** are greyed out and everything else works.
 
 ```sh
 git clone https://github.com/aliarmo/PocketSwift.git
@@ -46,7 +46,7 @@ Open the address printed in the terminal, then describe your app in **Agent**. T
 
 | Platform | Browser preview | iOS Simulator |
 | --- | --- | --- |
-| macOS, Apple Silicon | Yes | Yes, with Xcode and an iOS 17+ runtime |
+| macOS, Apple Silicon | Yes | Optional. Turns on when Xcode and an iOS 17+ simulator are already installed |
 | Linux | Experimental. Install Swift 6.3 first or use the [Dockerfile](Dockerfile) | No |
 
 ## Compare with iOS

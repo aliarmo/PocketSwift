@@ -1050,6 +1050,14 @@ try {
 } catch {}
 if (capabilities.native)
   $('native').title = 'Build and run in a dedicated local simulator. Use trusted code only.'
+else {
+  $('nativeHint').textContent = (capabilities.nativeReason || 'The iOS Simulator is not available.') + ' Browser preview works without it.'
+  $('nativeHint').hidden = false
+  for (const id of ['native', 'compare']) {
+    $(id).removeAttribute('title')
+    $(id).setAttribute('aria-describedby', 'nativeHint')
+  }
+}
 $('offline').hidden = !capabilities.multiFile
 $('compatibilityReport').hidden = !capabilities.compatibilityReport
 $('buildModeRow').hidden = !capabilities.fastPreview

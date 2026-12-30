@@ -8,7 +8,7 @@ import { compile } from './compiler.js'
 import { packageSource,repositorySource,verifiedSources } from './package-source.js'
 import { MAX_UPLOAD } from './web/project.js'
 import { appTarget } from './web/swift.js'
-import { nativePreview } from './native/server.js'
+import { nativePreview, simulatorProblem } from './native/server.js'
 import { localAgent } from './agent/server.js'
 import {requestOrigins} from './web/requests.js'
 import {responseSamples,sampleIndex} from './response-samples.js'
@@ -141,6 +141,7 @@ const server = createServer(async (req, res) => {
           drafts: Boolean(process.env.OPENAI_API_KEY),
           agent: await agent.capability(),
           native: native.enabled,
+          nativeReason: native.reason,
           foldable: native.foldable,
         }),
       )
@@ -321,11 +322,12 @@ const server = createServer(async (req, res) => {
     res.writeHead(e.statusCode === 409 ? 409 : 400).end(diagnostic(e))
   }
 })
+const problem = await simulatorProblem()
 const { host, port, origin, moved } = await listen(server, process.env).catch((error) => {
   console.error(error.message)
   process.exit(1)
 })
-const native = nativePreview({ host, port, origin })
+const native = nativePreview({ host, port, origin, problem })
 native.attach(server)
 const agent = localAgent({ host, origin })
 if (moved) console.warn('Port 4173 is in use. PocketSwift selected a free port.')

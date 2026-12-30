@@ -748,6 +748,7 @@ header .actions {
   gap: 8px;
 }
 .switcher {
+  position: relative;
   gap: 1px;
   background: #e6e8ec;
   border-radius: 10px;
@@ -766,6 +767,25 @@ header .actions {
   color: #202227;
   font-weight: 600;
   border-radius: 8px;
+}
+#nativeHint {
+  display: none;
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 6px);
+  left: 0;
+  width: max-content;
+  max-width: 280px;
+  padding: 8px 11px;
+  border-radius: 8px;
+  background: #22252a;
+  color: white;
+  font-size: 12px;
+  line-height: 1.45;
+  pointer-events: none;
+}
+.switcher:has(:is(#native, #compare):hover) #nativeHint:not([hidden]) {
+  display: block;
 }
 #stage .bar {
   justify-content: center;

@@ -49,6 +49,21 @@ test(
   },
 )
 
+test('an unavailable simulator is greyed out and explains why on hover', { timeout: 60000 }, async (t) => {
+  const { origin, page, ready } = await playground(t)
+  await page.goto(origin)
+  await ready()
+  const hint = page.locator('#nativeHint')
+  for (const id of ['#native', '#compare']) {
+    assert.ok(await page.isDisabled(id))
+    await page.hover('#web')
+    assert.equal(await hint.isVisible(), false)
+    await page.hover(id)
+    assert.ok(await hint.isVisible())
+    assert.match(await hint.textContent(), /Turned off by POCKET_NATIVE=0\. Browser preview works without it\./)
+  }
+})
+
 test(
   'custom display dimensions, mobile export and isolated snapshot preserve the layout',
   { timeout: 120000 },

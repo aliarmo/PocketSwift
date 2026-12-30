@@ -116,8 +116,9 @@
       <div id="mode">
         <div class="switcher" role="group" aria-label="Preview engine">
           <button id="web" aria-pressed="true">Browser</button>
-          <button id="native" aria-pressed="false" disabled title="Requires Xcode on a local Apple Silicon Mac">iOS Simulator</button>
+          <button id="native" aria-pressed="false" disabled>iOS Simulator</button>
           <button id="compare" aria-pressed="false" disabled title="Browser and native iOS side by side">Compare</button>
+          <span id="nativeHint" role="tooltip" hidden></span>
         </div>
         <div id="pairTools" hidden>
           <button id="linkTouches" aria-pressed="false" title="Send Browser touches and scrolls to the same coordinates on iOS. Keyboard input stays separate.">Link touches</button>

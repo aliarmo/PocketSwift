@@ -83,6 +83,33 @@ async function launchApp(id, installation) {
   return { pid, input: await textChannel(marker) }
 }
 
+async function newestRuntime() {
+  const { runtimes } = JSON.parse(await sim('list', 'runtimes', '-j'))
+  return runtimes
+    .filter((r) => r.isAvailable && r.name.startsWith('iOS ') && parseInt(r.version) >= 17)
+    .sort((a, b) => b.version.localeCompare(a.version, 'en', { numeric: true }))[0]
+}
+
+// Explains why the simulator cannot be used, or returns undefined. This only
+// looks for existing software. It never installs or downloads anything.
+export async function simulatorProblem() {
+  if (process.env.POCKET_NATIVE === '0') return 'Turned off by POCKET_NATIVE=0.'
+  if (process.platform !== 'darwin' || process.arch !== 'arm64') return 'Needs a Mac with Apple silicon.'
+  if (!existsSync(compiler) || !supported()) return 'The simulator helper was not built. Run npm ci and npm start again.'
+  try {
+    // Without developer tools, xcrun opens an install dialog. xcode-select does not.
+    await execute('/usr/bin/xcode-select', ['-p'])
+    await execute('/usr/bin/xcrun', ['--find', 'simctl'])
+  } catch {
+    return 'Xcode was not found on this Mac.'
+  }
+  try {
+    if (!(await newestRuntime())) return 'Xcode has no iOS 17 or later simulator.'
+  } catch {
+    return 'Xcode could not list its simulators. Open Xcode once, then restart PocketSwift.'
+  }
+}
+
 // Use only a device created by this checkout. Never accept a UDID from the network,
 // use the global "booted" pseudo-device or adopt a simulator by display name.
 async function getDevice(kind) {
@@ -98,10 +125,7 @@ async function getDevice(kind) {
       .find((d) => d.udid === saved && d.name === name)
     if (match) return { id: saved, booted: match.state === 'Booted' }
   }
-  const { runtimes } = JSON.parse(await sim('list', 'runtimes', '-j'))
-  const runtime = runtimes
-    .filter((r) => r.isAvailable && r.name.startsWith('iOS ') && parseInt(r.version) >= 17)
-    .sort((a, b) => b.version.localeCompare(a.version, 'en', { numeric: true }))[0]
+  const runtime = await newestRuntime()
   const dual = kind === 'Foldable'
   const options =
     runtime?.supportedDeviceTypes?.filter((d) =>
@@ -214,15 +238,12 @@ export async function build(inputs) {
   }
 }
 
-export function nativePreview({ host, origin, port }) {
-  const enabled =
+export function nativePreview({ host, origin, port, problem }) {
+  const local =
     host === '127.0.0.1' &&
-    origin === 'http://127.0.0.1:' + port &&
-    process.env.POCKET_NATIVE !== '0' &&
-    process.platform === 'darwin' &&
-    process.arch === 'arm64' &&
-    existsSync(compiler) &&
-    supported()
+    origin === 'http://127.0.0.1:' + port
+  const reason = problem || (local ? undefined : 'Works only when PocketSwift runs on 127.0.0.1.')
+  const enabled = !reason
   const foldable = enabled && hasFoldable()
   let busy = false,
     current,
@@ -458,5 +479,5 @@ export function nativePreview({ host, origin, port }) {
     process.once('SIGTERM', exit)
     process.once('SIGINT', exit)
   }
-  return { launch, prebuild, enabled, foldable, attach }
+  return { launch, prebuild, enabled, reason, foldable, attach }
 }

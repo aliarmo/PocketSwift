@@ -18,11 +18,10 @@
 
 ![同一份 Prism 源码在浏览器和 iOS 模拟器上联动运行](compare.png)
 
-从源码启动需要 Node.js 20+、npm、bash、curl、unzip、shasum。推荐使用较新的 Chrome。只体验浏览器版时无需 Xcode、Apple ID 和模型密钥。
+从源码启动需要 Node.js 20+。推荐使用较新的 Chrome。只体验浏览器版时无需 Xcode、Apple ID 和模型密钥。
 
 ```sh
 npm ci
-npm run setup
 npm start
 ```
 
@@ -115,8 +114,8 @@ node offline.js examples/Bloom.swift dist/MyBloom.html --play --zip --xcode
 
 ## 安装与运行边界
 
-- macOS 上 `setup.sh` 下载并校验 Swift.org 6.3 工具链和 SwiftWasm SDK，解包到 `.tools/`。下载约 1.6 GB，建议预留至少 8 GB。移动项目目录后重新执行 setup。Linux 请预装含 wasm-ld 的 Swift.org Swift 6.3 RELEASE，可用 `SWIFTC=/absolute/path/to/swiftc npm run setup` 指定。
-- `npm run build` 构建两个无第三方 crate 的 Rust WASM 模块、宿主工具及 Swift 兼容层。缺少可用 Rust 目标时，`rust.sh` 会用 rustup 把 1.88.0 和 wasm32-unknown-unknown 安装在项目内，不修改 shell 配置。
+- `npm start` 会自动准备 `.tools/` 里的工具。Apple 芯片的 Mac 会下载精简过的官方 Swift 6.3 工具链（130 MB）和 SwiftWasm SDK（75 MB），并用固定的 SHA-256 校验。精简方法见 [scripts/pack-tools.sh](../scripts/pack-tools.sh)。想用 Swift.org 完整包（1.5 GB）可运行 `POCKET_SWIFT=official npm start`，也可以用 `SWIFTC` 指定自己的 Swift 6.3。Linux 请预装含 wasm-ld 的 Swift.org Swift 6.3 RELEASE。
+- Rust 模块已为 Apple 芯片预编译，源码没改过就直接使用。修改 Rust 源码或设置 `POCKET_RUST=source` 后会在本机编译，这时需要 Xcode Command Line Tools。缺少可用 Rust 目标时，`rust.sh` 会把 1.88.0 和 wasm32-unknown-unknown 安装在项目内，不修改 shell 配置。
 - [原生预览](native-preview.md) 需 Apple Silicon Mac、完整 Xcode 和可用 iOS 17+ 模拟器运行时。带 Metal 源码的应用还需要 Xcode Metal Toolchain。只在 `127.0.0.1` 的本地服务中启用。`POCKET_NATIVE=0 npm start` 可关闭。
 - 每个项目最多 128 个文件，Swift 和 Metal 源码合计 2 MiB，PNG/JPEG 合计 8 MiB，源代码 ZIP 最大 32 MiB。支持常见图片集中的分辨率和深色变体。按文件名合并一个 target，跨目录同名文件需先改名。不会执行导入工程里的构建脚本、插件或包清单。
 - 浏览器实现 SwiftUI 和若干框架的子集。系统字形、手势仲裁、布局、权限、原生转场和渲染可能不同。依赖未实现 Apple API 的代码可直接试 **iOS Simulator**。两条路径均不自动解析 SwiftPM、Pods、多 target 或签名授权配置。范围见[兼容性和基准](scene-engine.md)。

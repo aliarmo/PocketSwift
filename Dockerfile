@@ -8,6 +8,7 @@ RUN ln -s /usr/local/lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm \
 USER preview
 WORKDIR /app
 COPY --chown=preview package*.json setup.sh ./
+COPY --chown=preview scripts/tools.sh scripts/
 RUN npm ci && npm run setup
 COPY --chown=preview . .
 RUN npm run build

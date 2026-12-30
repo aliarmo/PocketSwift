@@ -13,7 +13,7 @@ Issues are public. Report security problems through [SECURITY.md](SECURITY.md). 
 
 ## Run a focused check
 
-Use `npm ci` and `npm run setup` once. Run `npm run build` after editing the runtime, Rust code or browser bundles. Restart the server when changing backend code. Set `CHROME_PATH` when Chrome is not in its usual location.
+Use `npm ci` once. Run `npm run build` after editing the runtime, Rust code or browser bundles. Restart the server when changing backend code. Set `CHROME_PATH` when Chrome is not in its usual location.
 
 | Change | Check |
 | --- | --- |
@@ -39,6 +39,7 @@ Keep the smallest failing example with the fix. Test actual visible output or ex
 - Browser UI and Swift syntax handling live in [web](web). The [Swift runtime](runtime) implements the supported view API.
 - [scene](scene) computes scene differences. [scene/host](scene/host) provides browser-side Rust helpers. [native](native) handles simulator sessions.
 - [Examples](examples) should work with regular Swift in Xcode. Keep adjustable annotations optional.
+- Editing Rust code switches your checkout to a local Rust build. Maintainers run `bash scripts/pack-tools.sh rust` before a release, upload the new archive and commit `scripts/tools.sh`.
 - Generated files belong in `dist`. When a public demo changes, see the [release checklist](docs/launch.md) for the small set of versioned assets.
 
 可用中文提交复现步骤。请说明预览模式、设备尺寸、系统版本、操作步骤和预期画面。最有帮助的是可以直接运行的最小 Swift 示例。提交前检查截图和代码，去掉隐私信息。

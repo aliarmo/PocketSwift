@@ -30,24 +30,32 @@ PocketSwift compiles SwiftUI to WebAssembly and runs it beside your editor. Chat
 
 ## Quick start
 
-You need Node.js 20+, a recent Chrome and about 8 GB of free disk space. Setup downloads about 1.6 GB of Swift tools into the project folder. It never downloads Xcode or an iOS Simulator. Without them, **iOS Simulator** and **Compare** are greyed out and everything else works.
+**Just looking?** Download the [offline playground](docs/Bloom-Play.zip?raw=true), unzip it and open `index.html`. Nothing to install.
+
+To build your own app you need:
+
+- A Mac with Apple silicon
+- [Node.js](https://nodejs.org) 20 or later, and Chrome
+- [Claude Code](https://code.claude.com/docs), signed in, to build by chatting. Skip it if you only write Swift yourself.
 
 ```sh
 git clone https://github.com/aliarmo/PocketSwift.git
 cd PocketSwift
 npm ci
-npm run setup
 npm start
 ```
 
-Open the address printed in the terminal, then describe your app in **Agent**. This uses your own Claude Code login and allowance, and sends your messages and project files to Claude. Without Claude Code, the editor opens on **Source** and everything else works.
+No Git? [Download the ZIP](https://github.com/aliarmo/PocketSwift/archive/refs/heads/main.zip) instead of cloning.
 
-**Just looking?** Download the [offline playground](docs/Bloom-Play.zip?raw=true), unzip it and open `index.html`. Nothing to install.
+The first start downloads about 200 MB of Swift tools into the project folder and uses about 1 GB of disk space. Open the address printed in the terminal and paste this into **Agent**:
 
-| Platform | Browser preview | iOS Simulator |
-| --- | --- | --- |
-| macOS, Apple Silicon | Yes | Optional. Turns on when Xcode and an iOS 17+ simulator are already installed |
-| Linux | Experimental. Install Swift 6.3 first or use the [Dockerfile](Dockerfile) | No |
+> A habit tracker with a progress ring, three habits I can check off, and a sheet to add more.
+
+Agent uses your own Claude Code login and allowance, and sends your messages and project files to Claude.
+
+**You do not need Xcode or an iOS Simulator**, and PocketSwift never downloads them. If both are already installed, **iOS Simulator** and **Compare** turn on. Otherwise those buttons are greyed out.
+
+**Linux** is experimental. Install Swift 6.3 and Rust's `wasm32-unknown-unknown` target first, or use the [Dockerfile](Dockerfile). [Setup options](docs/guide.md#setup-and-scope)
 
 ## Compare with iOS
 

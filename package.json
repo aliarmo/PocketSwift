@@ -22,7 +22,7 @@
   "scripts": {
     "demo": "node scripts/demo.mjs",
     "setup": "bash setup.sh",
-    "build": "bash rust.sh && bash compile.sh --prepare && esbuild web/app.js web/worker.js web/package-worker.js web/spec.js web/locked.js --external:./spec.js --external:./locked.js --bundle --loader:.wasm=binary --loader:.swift=text --loader:.metal=text --loader:.html=text --format=esm --outdir=dist",
+    "build": "bash setup.sh && bash rust.sh && bash compile.sh --prepare && esbuild web/app.js web/worker.js web/package-worker.js web/spec.js web/locked.js --external:./spec.js --external:./locked.js --bundle --loader:.wasm=binary --loader:.swift=text --loader:.metal=text --loader:.html=text --format=esm --outdir=dist",
     "start": "npm run build && node server.js",
     "export": "npm run build && node offline.js",
     "showcase": "npm run build && node scripts/showcase.mjs",
@@ -33,7 +33,7 @@
     "gallery": "npm run build && node scripts/gallery.mjs",
     "test:gallery": "node --test tests/gallery.mjs",
     "example:report": "node scripts/report-example.mjs",
-    "test": "npm run build && bash rust.sh test && node --test --test-concurrency=2 tests/*.test.js",
+    "test": "npm run build && node offline.js examples/Closet dist/warm-up.html && bash rust.sh test && node --test --test-concurrency=2 tests/*.test.js",
     "bench": "node bench/preview.mjs",
     "bench:packages": "npm run build && node bench/packages.mjs",
     "bench:artwork": "bash rust.sh && node bench/artwork.mjs",

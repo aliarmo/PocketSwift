@@ -30,24 +30,32 @@ PocketSwift 把 SwiftUI 编译成 WebAssembly，在编辑器旁边直接运行�
 
 ## 快速开始
 
-需要 Node.js 20+、较新的 Chrome 和约 8 GB 磁盘空间。安装时会把约 1.6 GB 的 Swift 工具下载到项目目录，不会下载 Xcode 或 iOS 模拟器。没有它们时，**iOS Simulator** 和 **Compare** 按钮会置灰，其他功能照常可用。
+**只想看看？** 下载[离线试玩包](docs/Bloom-Play.zip?raw=true)，解压后打开 `index.html`，什么都不用装。
+
+想做自己的应用，需要：
+
+- Apple 芯片的 Mac
+- [Node.js](https://nodejs.org) 20 或更高版本，以及 Chrome
+- 已登录的 [Claude Code](https://code.claude.com/docs)，用来对话生成应用。只自己写 Swift 可以不装。
 
 ```sh
 git clone https://github.com/aliarmo/PocketSwift.git
 cd PocketSwift
 npm ci
-npm run setup
 npm start
 ```
 
-打开终端里显示的地址，在 **Agent** 里描述你的应用。这会使用你自己的 Claude Code 登录和额度，消息与项目文件会发给 Claude。没装 Claude Code 时会直接进入 **Source**，其他功能照常可用。
+没有 Git？直接[下载 ZIP](https://github.com/aliarmo/PocketSwift/archive/refs/heads/main.zip)。
 
-**只想看看？** 下载[离线试玩包](docs/Bloom-Play.zip?raw=true)，解压后打开 `index.html`，什么都不用装。
+第一次启动会把约 200 MB 的 Swift 工具下载到项目目录，共占用约 1 GB 磁盘空间。打开终端里显示的地址，把这句话粘贴到 **Agent**：
 
-| 平台 | 浏览器预览 | iOS 模拟器 |
-| --- | --- | --- |
-| macOS（Apple Silicon） | 支持 | 可选。检测到已安装 Xcode 和 iOS 17+ 模拟器时自动启用 |
-| Linux | 实验性。先装 Swift 6.3，或使用 [Dockerfile](Dockerfile) | 不支持 |
+> 做一个习惯打卡应用，顶部有进度环，列出三个可以打勾的习惯，点加号能新增。
+
+Agent 使用你自己的 Claude Code 登录和额度，消息与项目文件会发给 Claude。
+
+**不需要 Xcode，也不需要 iOS 模拟器**，PocketSwift 不会下载它们。如果电脑上已经装了，**iOS Simulator** 和 **Compare** 会自动启用，否则按钮置灰。
+
+**Linux** 是实验性支持。先安装 Swift 6.3 和 Rust 的 `wasm32-unknown-unknown` 目标，或使用 [Dockerfile](Dockerfile)。[安装选项](docs/guide.zh-CN.md#安装与运行边界)
 
 ## 和 iOS 对照
 

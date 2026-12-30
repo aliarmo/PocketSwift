@@ -2,6 +2,30 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 target=wasm32-unknown-unknown
+source scripts/tools.sh
+# Use the prebuilt modules while the Rust sources are unchanged, so previews
+# need neither Rust nor Apple's Command Line Tools. POCKET_RUST=source skips this.
+if [[ ${1:-} != test && ${POCKET_RUST:-} != source && $(uname -sm) == 'Darwin arm64' && $(rust_sources) == "$rust_key" ]]; then
+  prebuilt=".tools/rust-$rust_key"
+  if [[ ! -d $prebuilt ]]; then
+    mkdir -p .tools
+    if fetch .tools/rust.tar.xz "$tools_url/rust-$rust_key.tar.xz" "$rust_sha"; then
+      unpack .tools/rust.tar.xz "$prebuilt"
+    else
+      echo 'Prebuilt Rust modules are not available. Building them here.' >&2
+    fi
+  fi
+  if [[ -d $prebuilt ]]; then
+    mkdir -p dist .tools/scene-target/release
+    # Replace files instead of writing into a program that may be running.
+    for file in "$prebuilt"/bin/* "$prebuilt"/wasm/*; do
+      case $file in */bin/*) to=.tools/scene-target/release ;; *) to=dist ;; esac
+      to+="/${file##*/}"
+      cmp -s "$file" "$to" || { cp "$file" "$to.part" && mv "$to.part" "$to"; }
+    done
+    exit 0
+  fi
+fi
 # Prefer a compatible existing installation. Never add components to the user's default toolchain.
 has_target() {
   command -v cargo >/dev/null && command -v rustc >/dev/null &&

@@ -8,7 +8,6 @@ The editor compiles Swift to WebAssembly. Rust computes scene changes and drives
 
 ```sh
 npm ci
-npm run setup
 npm start
 ```
 
@@ -103,8 +102,8 @@ Run `npm run gallery` and open `dist/Examples.html` for a bilingual gallery. The
 
 ## Setup and scope
 
-- Use Node.js 20+, npm, Bash, curl, unzip and shasum. On macOS, setup downloads Swift 6.3 and the SwiftWasm SDK into `.tools`. Allow about 1.6 GB of downloads and at least 8 GB of working space. Run setup again after moving the folder. On Linux, install Swift.org Swift 6.3 RELEASE with `wasm-ld` first. `SWIFTC` can point to the compiler.
-- The build uses an existing Rust installation with `wasm32-unknown-unknown` or provisions a project-local Rust toolchain. The Rust modules have no external crate dependencies. [Build recipe](../rust.sh) · [Dockerfile](../Dockerfile)
+- `npm start` prepares the tools in `.tools`. On Apple silicon it downloads a reduced copy of the official Swift 6.3 toolchain (130 MB) and the SwiftWasm SDK (75 MB), and checks both against fixed SHA-256 values. [scripts/pack-tools.sh](../scripts/pack-tools.sh) shows how the reduced copy is made. To use the complete Swift.org package (1.5 GB) run `POCKET_SWIFT=official npm start`. `SWIFTC` can point to your own Swift 6.3. On Linux, install Swift.org Swift 6.3 RELEASE with `wasm-ld` first.
+- The Rust modules are prebuilt for Apple silicon and used while their sources are unchanged. After an edit, or with `POCKET_RUST=source`, they are compiled locally. That needs the Xcode Command Line Tools, and uses an existing Rust installation with `wasm32-unknown-unknown` or provisions a project-local one. The modules have no external crate dependencies. [Build recipe](../rust.sh) · [Dockerfile](../Dockerfile)
 - Import one target at a time. Use at most 128 files, 2 MiB of Swift and Metal, 8 MiB of PNG/JPEG assets and 32 MiB per source ZIP. Resolve duplicate basenames first. The importer skips build scripts. SwiftPM dependencies, Pods, signing settings and multi-target builds need manual work.
 - Keep the compiler on loopback. It is a single-user development service without authentication. `POCKET_NATIVE=0 npm start` disables native execution. For public hosting use the [static demo package](launch.md). Optional draft generation is off without an API key.
 

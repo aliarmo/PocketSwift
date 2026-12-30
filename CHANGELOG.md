@@ -9,3 +9,4 @@ First public version. Alpha quality.
 - Run the same source in an iOS Simulator, mirror touches and inspect pixel differences on an Apple Silicon Mac.
 - Tune numeric Swift constants with live controls.
 - Export a single offline HTML file, a page with source and controls, or an Xcode project.
+- Start with `npm ci` and `npm start`. The first start downloads about 200 MB. Xcode, Rust and the Command Line Tools are not required on Apple silicon.

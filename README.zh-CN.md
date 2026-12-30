@@ -30,32 +30,18 @@ PocketSwift 把 SwiftUI 编译成 WebAssembly，在编辑器旁边直接运行�
 
 ## 快速开始
 
-**只想看看？** 下载[离线试玩包](docs/Bloom-Play.zip?raw=true)，解压后打开 `index.html`，什么都不用装。
-
-想做自己的应用，需要：
-
-- Apple 芯片的 Mac
-- [Node.js](https://nodejs.org) 20 或更高版本，以及 Chrome
-- 已登录的 [Claude Code](https://code.claude.com/docs)，用来对话生成应用。只自己写 Swift 可以不装。
+需要 Apple 芯片的 Mac、[Node.js](https://nodejs.org) 20+、Chrome 和 [Claude Code](https://code.claude.com/docs)，不需要 Xcode。
 
 ```sh
 git clone https://github.com/aliarmo/PocketSwift.git
 cd PocketSwift
 npm ci
-npm start
+npm start    # 首次运行会下载约 200 MB
 ```
 
-没有 Git？直接[下载 ZIP](https://github.com/aliarmo/PocketSwift/archive/refs/heads/main.zip)。
+打开终端里显示的地址，描述你想要的应用。
 
-第一次启动会把约 200 MB 的 Swift 工具下载到项目目录，共占用约 1 GB 磁盘空间。打开终端里显示的地址，把这句话粘贴到 **Agent**：
-
-> 做一个习惯打卡应用，顶部有进度环，列出三个可以打勾的习惯，点加号能新增。
-
-Agent 使用你自己的 Claude Code 登录和额度，消息与项目文件会发给 Claude。
-
-**不需要 Xcode，也不需要 iOS 模拟器**，PocketSwift 不会下载它们。如果电脑上已经装了，**iOS Simulator** 和 **Compare** 会自动启用，否则按钮置灰。
-
-**Linux** 是实验性支持。先安装 Swift 6.3 和 Rust 的 `wasm32-unknown-unknown` 目标，或使用 [Dockerfile](Dockerfile)。[安装选项](docs/guide.zh-CN.md#安装与运行边界)
+只想看看？[下载离线试玩包](docs/Bloom-Play.zip?raw=true)。Linux 和其他选项见[安装说明](docs/guide.zh-CN.md#安装与运行边界)。
 
 ## 和 iOS 对照
 
@@ -95,7 +81,7 @@ PocketSwift 还是 alpha 版。它用自己的运行时实现了 SwiftUI 的**�
 
 ## 安全
 
-服务会编译代码，而且没有登录。请只在自己的电脑上运行，只打开可信的项目。Agent 只有项目目录的文件工具，不能执行命令。详见 [SECURITY.md](SECURITY.md)。
+服务会编译代码，而且没有登录。请只在自己的电脑上运行，只打开可信的项目。Agent 会把消息和项目文件发给 Claude，它只有项目目录的文件工具，不能执行命令。详见 [SECURITY.md](SECURITY.md)。
 
 ## 文档
 

@@ -30,32 +30,18 @@ PocketSwift compiles SwiftUI to WebAssembly and runs it beside your editor. Chat
 
 ## Quick start
 
-**Just looking?** Download the [offline playground](docs/Bloom-Play.zip?raw=true), unzip it and open `index.html`. Nothing to install.
-
-To build your own app you need:
-
-- A Mac with Apple silicon
-- [Node.js](https://nodejs.org) 20 or later, and Chrome
-- [Claude Code](https://code.claude.com/docs), signed in, to build by chatting. Skip it if you only write Swift yourself.
+You need a Mac with Apple silicon, [Node.js](https://nodejs.org) 20+, Chrome and [Claude Code](https://code.claude.com/docs). No Xcode.
 
 ```sh
 git clone https://github.com/aliarmo/PocketSwift.git
 cd PocketSwift
 npm ci
-npm start
+npm start    # the first run downloads about 200 MB
 ```
 
-No Git? [Download the ZIP](https://github.com/aliarmo/PocketSwift/archive/refs/heads/main.zip) instead of cloning.
+Open the address it prints and describe your app.
 
-The first start downloads about 200 MB of Swift tools into the project folder and uses about 1 GB of disk space. Open the address printed in the terminal and paste this into **Agent**:
-
-> A habit tracker with a progress ring, three habits I can check off, and a sheet to add more.
-
-Agent uses your own Claude Code login and allowance, and sends your messages and project files to Claude.
-
-**You do not need Xcode or an iOS Simulator**, and PocketSwift never downloads them. If both are already installed, **iOS Simulator** and **Compare** turn on. Otherwise those buttons are greyed out.
-
-**Linux** is experimental. Install Swift 6.3 and Rust's `wasm32-unknown-unknown` target first, or use the [Dockerfile](Dockerfile). [Setup options](docs/guide.md#setup-and-scope)
+Just looking? [Download the offline demo](docs/Bloom-Play.zip?raw=true). For Linux and other options, see the [setup guide](docs/guide.md#setup-and-scope).
 
 ## Compare with iOS
 
@@ -95,7 +81,7 @@ Your app runs in a worker, so an endless loop does not freeze the editor. [Read 
 
 ## Security
 
-The server compiles code and has no login. Keep it on your own machine and only open projects you trust. Agent gets file tools for the project folder and no shell. See [SECURITY.md](SECURITY.md).
+The server compiles code and has no login. Keep it on your own machine and only open projects you trust. Agent sends your messages and project files to Claude. It gets file tools for the project folder and no shell. See [SECURITY.md](SECURITY.md).
 
 ## Documentation
 

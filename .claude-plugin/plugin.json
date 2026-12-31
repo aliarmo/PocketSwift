@@ -1,0 +1,16 @@
+{
+  "name": "pocketswift",
+  "description": "Describe an iPhone app and tap it in a live SwiftUI preview while Claude writes it. No Xcode.",
+  "version": "0.1.0",
+  "author": { "name": "aliarmo" },
+  "homepage": "https://github.com/aliarmo/PocketSwift",
+  "repository": "https://github.com/aliarmo/PocketSwift",
+  "license": "MIT",
+  "keywords": ["swiftui", "swift", "ios", "preview"],
+  "mcpServers": {
+    "pocketswift": {
+      "command": "node",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/mcp/server.js"]
+    }
+  }
+}

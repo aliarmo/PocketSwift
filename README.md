@@ -34,6 +34,27 @@ You need a Mac with Apple silicon, [Node.js](https://nodejs.org) 22+ and Chrome.
 2. **Make an app.** Open the address it prints and describe your app in **Agent**. You can switch agents below the message. No agent? Pick an example or open your own Swift files.
 3. **Use it.** Tap, type and scroll in the preview. Send another message to change it.
 
+### Use it from Claude Code or Codex
+
+To stay in your terminal, let your own agent open the preview and keep changing the app in the same conversation. Build errors and crashes go back to it. You need the same Apple silicon Mac, Node.js 22+ and Chrome.
+
+In Claude Code, install the plugin, which contains a skill and an MCP server:
+
+```text
+/plugin marketplace add aliarmo/PocketSwift
+/plugin install pocketswift@pocketswift
+```
+
+Restart Claude Code and say "Use PocketSwift to build a habit tracker". The first use downloads about 200 MB and takes a few minutes.
+
+For Codex, clone the repository and add the MCP server:
+
+```sh
+codex mcp add pocketswift -- node /your/path/PocketSwift/mcp/server.js
+```
+
+See the [guide](docs/guide.md#preview-from-your-own-agent).
+
 Just looking? [Download the offline demo](docs/Bloom-Play.zip?raw=true). For other options, see the [setup guide](docs/guide.md#setup-and-scope).
 
 ## How it works

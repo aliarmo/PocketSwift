@@ -20,6 +20,7 @@ Use `npm ci` once. Run `npm run build` after editing the runtime, Rust code or b
 | Rust algorithms | `bash rust.sh test` |
 | A browser control or layout | `npm run build && node --test tests/forms.test.js` or a neighboring test |
 | Live values, recipes and image sharing | `npm run build && node --test tests/tuning.test.js tests/play.test.js` |
+| MCP server and live updates | `npm run build && node --test tests/mcp.test.js` |
 | Standard regression run | `npm test` |
 | Native streaming and input | `npm run test:native` |
 | Offline HTML on iOS WebKit | `npm run showcase && npm run test:ios-web` |

@@ -1,0 +1,12 @@
+{
+  "name": "pocketswift",
+  "description": "Live SwiftUI previews for coding agents",
+  "owner": { "name": "aliarmo" },
+  "plugins": [
+    {
+      "name": "pocketswift",
+      "source": "./",
+      "description": "Describe an iPhone app and tap it in a live SwiftUI preview while Claude writes it. No Xcode."
+    }
+  ]
+}

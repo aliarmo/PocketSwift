@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url'
 import { claudeArgs, claudeEvents } from '../agent/claude.js'
 import { codexArgs, codexEvents } from '../agent/codex.js'
 import { agentGuide } from '../agent/guide.js'
+import { openProject } from '../agent/projects.js'
 import { playground } from './playground.js'
 
 async function agentHome(t, commands = {}) {
@@ -79,6 +80,21 @@ test('Codex output becomes the same events and its shell stays confined', async 
 })
 
 const fakeCodex = fileURLToPath(new URL('fixtures/fake-codex.mjs', import.meta.url))
+test('replacing the only file across agent steps preserves the editor and build settings', async (t) => {
+  await agentHome(t)
+  const project = await openProject('20261231-1234abcd')
+  const original = { name: 'App.swift', source: 'import SwiftUI', minimumIOS: '18.0' }
+  await project.save([original])
+  await rm(join(project.dir, original.name))
+  assert.deepEqual(await project.collect({ intermediate: true }), { write: [], remove: [] })
+  await assert.rejects(project.collect(), /no project files/)
+  assert.deepEqual(project.files, [original])
+  await writeFile(join(project.dir, 'Demo.swift'), 'import SwiftUI')
+  assert.deepEqual(await project.collect(), {
+    write: [{ ...original, name: 'Demo.swift' }], remove: ['App.swift'],
+  })
+})
+
 test('a project can move between Claude Code and Codex', { timeout: 120000 }, async (t) => {
   const { home, calls } = await agentHome(t, { POCKET_CODEX: fakeCodex })
   const codexCalls = async () => (await readFile(join(home, 'codex.jsonl'), 'utf8')).trim().split('\n').map(JSON.parse)

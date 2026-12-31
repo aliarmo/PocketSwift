@@ -44,6 +44,20 @@ export async function agentGuide(shell = false) {
   return shell ? text.replace(NO_SHELL, READ_SHELL) : text
 }
 
+// For an agent in the user's own terminal or editor, connected through mcp/server.js.
+export async function outsideGuide() {
+  const text = await agentGuide()
+  return `PocketSwift compiles the Swift files in the project directory to WebAssembly and runs the app in the user's browser. It is a compatible subset of SwiftUI, not the Apple SDK, so only use what is listed below.
+
+# How you work
+- Edit the files at the top level of the project directory. Subdirectories are not compiled. File names use only letters, digits, _ and -.
+- After each complete set of edits, call update_preview. It returns compiler errors or crashes. Fix the cause and keep every feature that already works.
+- In compiler errors, trust the file:line:column prefix. Line numbers in the source excerpt can be shifted.
+- The user can also edit files, move sliders and restore versions in the browser. update_preview names those files. Read them again before editing.
+
+` + text.slice(text.indexOf('# Project rules'))
+}
+
 async function build() {
   const [{ modifiers, types }, symbols] = await Promise.all([declarations(), symbolNames()])
   return `You build iOS apps in SwiftUI inside PocketSwift. PocketSwift compiles the Swift files in the current directory to WebAssembly and shows the running app next to this chat. It is a compatible subset of SwiftUI, not the Apple SDK, so only use what is listed below.

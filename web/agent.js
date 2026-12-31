@@ -13,7 +13,7 @@ function report(error) {
     ' A path under Swift/ is the standard library, so find the call in this project that led there.' +
     ' Data saved by earlier versions may still be loaded. Find the cause in the code, fix it and any similar case, and keep all features. Do not hide the feature or ignore the action.'
 }
-const starter = `import SwiftUI
+export const starter = `import SwiftUI
 
 @main
 struct MyApp: App {
@@ -30,7 +30,7 @@ struct ContentView: View {
     }
 }
 `
-const newId = () =>
+export const newId = () =>
   new Date().toISOString().slice(0, 10).replaceAll('-', '') + '-' +
   Array.from(crypto.getRandomValues(new Uint8Array(4)), (n) => n.toString(16).padStart(2, '0')).join('')
 const verbs = { Write: 'Writing', Edit: 'Editing', Read: 'Reading', Glob: 'Looking through files', Grep: 'Searching', Delete: 'Deleting', Run: 'Running a command' }
@@ -48,7 +48,7 @@ async function post(body) {
 // Chat with the local Claude Code or Codex CLI. The host owns files, builds and the
 // preview. This module owns the conversation and the repair loop.
 export function agentPanel(host) {
-  const threads = new Map() // draft name → { id, title, messages, agent, started, nodes }
+  const threads = new Map() // draft name → { id, title, messages, agent, started, nodes, live, version }
   const log = $('agentLog'), prompt = $('agentPrompt')
   // Start with the conversation unless a link asks for specific source.
   const query = new URLSearchParams(location.search)
@@ -111,6 +111,7 @@ export function agentPanel(host) {
       const { files } = await response.json()
       // Hand edits made after the last turn stay reachable as a version.
       const saved = await (await post({ id, files: host.files(), commit: true })).json()
+      current.version = saved.version
       if (saved.added) versionNote(id, saved.version, 'Your edits · Version ' + saved.version)
       const kept = new Set(files.map(fileLabel))
       host.apply({ write: files, remove: host.files().map(fileLabel).filter((label) => !kept.has(label)) })
@@ -144,14 +145,17 @@ export function agentPanel(host) {
     $('agentProjects').hidden = !visible || $('agentProjects').options.length < 2
     $('agentStart').hidden = Boolean(current)
     if (shown !== current && current?.agent) picker.value = current.agent
-    $('agentNew').disabled = $('agentProjects').disabled = picker.disabled = working
+    $('agentNew').disabled = $('agentProjects').disabled = working
+    picker.disabled = working || Boolean(current?.live)
     $('agentSend').hidden = working
-    $('agentStop').hidden = !working
-    $('agentSend').disabled = prompt.disabled = !selected().ready
-    $('agentNote').textContent = selected().ready
+    $('agentStop').hidden = !working || Boolean(current?.live)
+    $('agentSend').disabled = prompt.disabled = !selected().ready || Boolean(current?.live)
+    $('agentNote').textContent = current?.live
+      ? working ? 'Updating the preview…' : 'Connected to your coding agent'
+      : selected().ready
       ? working ? short() + ' is working…' : 'Files and messages go to ' + short()
       : selected().reason
-    prompt.placeholder = current ? 'What should change?' : 'Describe the iOS app you want…'
+    prompt.placeholder = current?.live ? 'Continue in the agent where you started this app.' : current ? 'What should change?' : 'Describe the iOS app you want…'
     if (shown !== current) {
       if (shown) shown.nodes = [...log.childNodes]
       shown = current
@@ -185,9 +189,12 @@ export function agentPanel(host) {
       const response = await fetch('/agent/projects/' + encodeURIComponent(id))
       if (!response.ok) throw Error(await response.text())
       const saved = await response.json()
-      threads.set(host.open(saved.files, saved), { id, messages: saved.messages, agent: saved.agent ?? 'claude', started: true })
+      const current = { id, messages: saved.messages, agent: saved.agent ?? 'claude', started: true, live: saved.live, version: saved.version }
+      const name = host.open(saved.files, saved)
+      threads.set(name, current)
       visible = true
       show()
+      if (current.live) subscribe(name, current)
       await host.run()
     } catch (e) {
       visible = true
@@ -195,6 +202,44 @@ export function agentPanel(host) {
       add('error', e.message)
     }
   }
+
+  // An agent outside PocketSwift writes this project. Build its edits here and
+  // report the result to it.
+  function subscribe(name, current) {
+    let queue = Promise.resolve()
+    new EventSource('/agent/live/' + current.id).onmessage = ({ data }) => {
+      const event = JSON.parse(data)
+      if (event.type === 'files') queue = queue.then(() => receive(event)).catch((e) => add('error', e.message))
+      // This page missed an update while it was disconnected.
+      else if (event.version !== current.version) location.reload()
+    }
+    async function receive({ token, version, ...changes }) {
+      if (thread() !== current) await host.select(name)
+      clearTimeout(saveTimer)
+      working = true
+      host.lock()
+      show()
+      let result
+      try {
+        host.apply(changes)
+        const added = version !== current.version
+        current.version = version
+        result = await host.build()
+        if (added) versionNote(current.id, version, 'Version ' + version)
+        if (result !== true) add('error', result.message)
+      } catch (e) {
+        result = e
+      } finally {
+        working = false
+        host.lock()
+        show()
+      }
+      await tell(current, result, token)
+      await save() // Hand edits made just before the update.
+    }
+  }
+  const tell = ({ id }, result, token) =>
+    post({ id, report: result === true ? { token, ok: true } : { token, message: result.message, crash: Boolean(result.crash), action: result.action } })
 
   // Keep hand edits on disk so a reload does not lose them.
   async function save() {
@@ -373,6 +418,11 @@ export function agentPanel(host) {
     // earlier automatic fixes did not help. Then leave the decision to them.
     crashed(error) {
       const current = thread()
+      if (current?.live) {
+        add('note', 'The app crashed. Ask your coding agent to fix it.')
+        tell(current, error).catch((e) => add('error', e.message))
+        return
+      }
       if (!current?.started || !selected().ready) return
       if (working) {
         crash = error

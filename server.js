@@ -167,7 +167,7 @@ const server = createServer(async (req, res) => {
       return serveSnapshot(req, res)
     if (native.enabled && req.method === 'GET' && req.url.startsWith('/movies/'))
       return downloadMovie(req, res)
-    if (req.method === 'GET' && /^\/agent\/projects(?:\/|$)/.test(req.url)) return await agent.get(req, res, req.url)
+    if (req.method === 'GET' && /^\/agent\/(?:projects|live)(?:\/|$)/.test(req.url)) return await agent.get(req, res, req.url)
     if (req.method === 'GET' && req.url === '/favicon.ico') return res.writeHead(204).end()
     const pathname = req.url.split('?', 1)[0]
     const app = req.method === 'GET' && /^\/examples\/(\w+)\.json$/.exec(pathname)?.[1]
@@ -344,6 +344,8 @@ const { host, port, origin, moved } = await listen(server, process.env).catch((e
 const native = nativePreview({ host, port, origin, problem })
 native.attach(server)
 const agent = localAgent({ host, origin })
+// Started by mcp/server.js. Its end closes stdin, even when it is killed.
+if (process.env.POCKET_LIVE) process.stdin.on('end', () => process.kill(process.pid, 'SIGTERM')).resume()
 if (moved) console.warn('Port 4173 is in use. PocketSwift selected a free port.')
 const suffix = key ? '?key=' + encodeURIComponent(key) : ''
 console.log('PocketSwift  ' + origin + '/' + suffix + '\nTry Bloom    ' + origin + '/play' + suffix)

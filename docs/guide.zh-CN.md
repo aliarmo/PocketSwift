@@ -48,6 +48,22 @@ npm start
 - 代码和消息会发给你选的 Agent，并使用你自己账号的额度。
 - 只在本机地址启动时可用。`HOST` 或 `ORIGIN` 指向其他地址时会关闭。
 
+## 在自己的 Agent 里预览
+
+`mcp/server.js` 是一个本地 MCP 服务，让 Claude Code、Codex 等 Agent 把 PocketSwift 当作实时预览。安装方法见 [README](../README.zh-CN.md#在-claude-code-或-codex-里直接用)。
+
+| 工具 | 作用 |
+| --- | --- |
+| `open_preview` | 启动服务，在浏览器里打开应用，返回可用的 SwiftUI API。首次调用会安装依赖 |
+| `update_preview` | 编译当前文件并更新预览，返回编译错误、最近一次崩溃，以及你在网页里改过的文件 |
+| `close_preview` | 关闭服务 |
+
+- Swift 源码放在你的工作区里，每个应用一个目录，只编译目录顶层的文件。版本保存在 `~/PocketSwift`，可在网页里点 **Restore** 退回。
+- 对话在原来的 Agent 里进行，网页里的输入框会停用。你仍可以在网页里改代码、拖滑块，下次更新时 Agent 会收到通知。
+- 应用崩溃后告诉 Agent 一声，它会取到错误和崩溃前的操作。
+- 服务随 Agent 会话结束而关闭。下次用同一个目录打开，会接着原来的版本。
+- 写文件的是你自己的 Agent，权限由它的设置决定，不受 PocketSwift 内置 Agent 的限制。
+
 ## 给 Swift 常量加滑块
 
 在本地数值常量的行尾加一条注释，浏览器会生成控件。拖动时复用已编译的程序，保留应用状态。切换到模拟器、导出源码时会写入普通的 Swift 数值。在 Xcode 里可以直接运行这份代码。

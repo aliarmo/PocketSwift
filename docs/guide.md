@@ -45,6 +45,22 @@ Install and sign in to [Claude Code](https://code.claude.com/docs) or [Codex](ht
 - Code and messages go to the agent you select and use your own account's allowance.
 - This is available only on a loopback address. A different `HOST` or `ORIGIN` turns it off.
 
+## Preview from your own agent
+
+`mcp/server.js` is a local MCP server that lets Claude Code, Codex and other agents use PocketSwift as their live preview. The [README](../README.md#use-it-from-claude-code-or-codex) shows how to install it.
+
+| Tool | What it does |
+| --- | --- |
+| `open_preview` | Starts the server, opens the app in the browser and returns the supported SwiftUI APIs. The first call installs the dependencies |
+| `update_preview` | Builds the current files and updates the preview. Returns build errors, the latest crash and files you changed in the page |
+| `close_preview` | Stops the server |
+
+- The Swift source stays in your workspace, one directory per app. Only files at its top level are compiled. Versions are kept in `~/PocketSwift`, and **Restore** in the page returns to one.
+- The conversation stays in your agent, so the message box in the page is disabled. You can still edit code and move sliders there. The agent is told at its next update.
+- After a crash, tell your agent. It receives the error and the action before it.
+- The server stops with the agent's session. Opening the same directory later continues from its versions.
+- Your own agent writes the files, so its permission settings apply instead of the limits on the built-in Agent.
+
 ## Check against iOS
 
 ![One Swift app running in the browser and on the iOS simulator with linked input](compare.png)

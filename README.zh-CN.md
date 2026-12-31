@@ -35,6 +35,27 @@ PocketSwift 把 SwiftUI 变成能在浏览器里操作的 iPhone 应用，在你
 2. **做一个应用。** 打开终端里显示的地址，在 **Agent** 里描述你想要的应用。可以在输入框下方切换 Agent。没有 Agent？选一个示例，或者打开自己的 Swift 文件。
 3. **直接用。** 在预览里点击、输入、滚动。想改哪里，再发一条消息。
 
+### 在 Claude Code 或 Codex 里直接用
+
+不想离开终端，可以让自己的 Agent 打开预览，然后在原来的对话里继续改。编译错误和崩溃会回到这个对话。同样需要 Apple 芯片的 Mac、Node.js 22+ 和 Chrome。
+
+Claude Code 安装插件，内含 skill 和 MCP：
+
+```text
+/plugin marketplace add aliarmo/PocketSwift
+/plugin install pocketswift@pocketswift
+```
+
+重启 Claude Code，然后说“用 PocketSwift 做一个习惯打卡应用”。首次使用会下载约 200 MB，需要几分钟。
+
+Codex 先克隆仓库，再添加 MCP：
+
+```sh
+codex mcp add pocketswift -- node /你的路径/PocketSwift/mcp/server.js
+```
+
+详见[使用指南](docs/guide.zh-CN.md#在自己的-agent-里预览)。
+
 只想看看？[下载离线试玩包](docs/Bloom-Play.zip?raw=true)。其他选项见[安装说明](docs/guide.zh-CN.md#安装与运行边界)。
 
 ## 工作原理

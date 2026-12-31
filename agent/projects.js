@@ -4,7 +4,8 @@ import { join } from 'node:path'
 import { fileLabel, validate } from '../web/project.js'
 
 // <home>/<id>/App holds the plain files the agent can edit. The conversation,
-// the complete project and its versions stay outside that directory.
+// the complete project and its versions stay outside that directory. A project
+// written by an agent outside PocketSwift keeps its files in state.dir instead.
 const home = () => process.env.POCKET_AGENT_HOME || join(homedir(), 'PocketSwift')
 const editable = /^(?!\.)[^/]+\.(?:swift|metal|json|csv|txt|md|markdown|plist|xcstrings)$/
 const plain = (file) => !file.module && !file.namespace && editable.test(file.name)
@@ -25,15 +26,21 @@ export async function listProjects() {
   return projects.filter(Boolean).sort((a, b) => b.updated - a.updated)
 }
 
-export async function openProject(id) {
+export async function findProject(dir) {
+  for (const { id } of await listProjects())
+    if ((await readJSON(join(home(), id, 'state.json'))).dir === dir) return id
+}
+
+export async function openProject(id, external) {
   if (!validId(id)) throw Error('Unknown project.')
-  const root = join(home(), id), dir = join(root, 'App')
+  const root = join(home(), id)
   let state = await readJSON(join(root, 'state.json')).catch((error) => {
     if (error.code === 'ENOENT') return null
     throw error
   })
   const exists = Boolean(state)
-  state ??= { title: 'New app', updated: Date.now(), messages: [], versions: 0 }
+  state ??= { title: 'New app', updated: Date.now(), messages: [], versions: 0, ...(external ? { dir: external } : {}) }
+  const dir = state.dir ?? join(root, 'App')
   let files = exists ? await readJSON(join(root, 'project.json')) : []
   const version = (n) => readJSON(join(root, 'versions', n + '.json'))
 
@@ -44,26 +51,36 @@ export async function openProject(id) {
     // differ from what the agent last saw.
     async save(next) {
       validate(next)
-      await mkdir(join(root, 'versions'), { recursive: true })
-      await mkdir(dir, { recursive: true })
+      await this.prepare()
       const previous = files
+      const known = new Map(previous.map((file) => [fileLabel(file), file.source]))
       const wanted = new Map(next.filter(plain).map((file) => [file.name, file.source]))
       for (const file of previous)
         if (plain(file) && !wanted.has(file.name)) await rm(join(dir, file.name), { force: true })
       for (const [name, source] of wanted) {
+        // An outside agent may have edited this file since the page last saw it.
+        if (state.dir && known.get(name) === source) continue
         const path = join(dir, name)
         if (await readFile(path, 'utf8').catch(() => null) !== source) await writeFile(path, source)
       }
       files = next
       await this.store()
+      return this.edited()
+    },
+    async prepare() {
+      await mkdir(join(root, 'versions'), { recursive: true })
+      await mkdir(dir, { recursive: true })
+    },
+    // Names that differ from the last version.
+    async edited() {
       if (!state.versions) return []
       const seen = new Map((await version(state.versions)).map((file) => [fileLabel(file), file.source]))
-      const names = next.filter((file) => seen.get(fileLabel(file)) !== file.source).map(fileLabel)
-      const current = new Set(next.map(fileLabel))
+      const names = files.filter((file) => seen.get(fileLabel(file)) !== file.source).map(fileLabel)
+      const current = new Set(files.map(fileLabel))
       return [...names, ...[...seen.keys()].filter((name) => !current.has(name))]
     },
     // Merge the agent's edits into the project and report what the editor needs.
-    async collect() {
+    async collect({ intermediate = false } = {}) {
       const entries = await readdir(dir, { withFileTypes: true })
       const sources = new Map()
       for (const entry of entries) {
@@ -97,6 +114,12 @@ export async function openProject(id) {
         }
         next.push({ name, source })
         write.push(next.at(-1))
+      }
+      // A CLI may delete the only file in one step and add its replacement
+      // in the next. Keep the editor and its build settings until then.
+      if (!next.length) {
+        if (intermediate) return { write: [], remove: [] }
+        throw Error('The app directory has no project files to preview.')
       }
       // Build settings stay with the app when the file carrying them is gone.
       const heir = settings && next.find((file) => plain(file) && file.name.endsWith('.swift'))

@@ -13,13 +13,17 @@ test(
   { timeout: 480000 },
   async (t) => {
     assert.equal(process.platform, 'darwin')
-    for (const item of await readdir('examples', { withFileTypes: true })) {
+    const items = [
+      ...(await readdir('examples', { withFileTypes: true })).filter((item) => item.name !== 'Agent'),
+      ...(await readdir('examples/Agent', { withFileTypes: true })).filter((item) => item.isDirectory()),
+    ]
+    for (const item of items) {
       if (!item.isDirectory() && !item.name.endsWith('.swift')) continue
       await t.test(item.name, async (context) => {
         const stage = await mkdtemp(join(tmpdir(), 'pocketswift-smoke-'))
         context.after(() => rm(stage, { recursive: true, force: true }))
         await mkdir(join(stage, 'Sources'))
-        const path = item.isDirectory() ? join('examples', item.name) : 'examples'
+        const path = item.isDirectory() ? join(item.parentPath, item.name) : 'examples'
         const names = item.isDirectory() ? await readdir(path) : [item.name]
         for (const name of names.filter((n) => /\.(swift|metal)$/.test(n))) {
           await copyFile(join(path, name), join(stage, 'Sources', name))

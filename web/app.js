@@ -46,7 +46,8 @@ let active,
   selected,
   importCount = 0,
   engine = 'web',
-  building = false
+  building = false,
+  waiting // Set while a run waits for the simulator. Browser can end the wait.
 let capabilities = {}
 let agent
 let recording = false,
@@ -157,6 +158,7 @@ function busy(flag) {
     'popout',
   ])
     $(id).disabled = flag
+  if (waiting && !recording) $('web').disabled = false
   $('native').disabled = $('compare').disabled = flag || !capabilities.native
   $('device').disabled = flag && engine !== 'web'
   $('fold').disabled = flag
@@ -444,6 +446,31 @@ async function launch(body, progress) {
     }
   }
 }
+// The server finishes a launch even when nobody waits for it. Returning to the
+// same app joins that launch. Different source has to wait for its turn.
+let pendingIOS
+async function launchIOS(body, wait, progress) {
+  const key = JSON.stringify(body)
+  while (pendingIOS && pendingIOS.key !== key) {
+    progress('Finishing the previous iOS build')
+    await pendingIOS.result.catch(() => {})
+    if (wait.left) throw wait
+  }
+  if (!pendingIOS) {
+    const job = (pendingIOS = { key, stage: 'Preparing iOS', start: performance.now() })
+    job.result = launch(body, (stage) => {
+      job.stage = stage
+      job.progress(stage, job.start)
+    }).finally(() => {
+      pendingIOS = undefined
+      $('native').classList.remove('pending')
+    })
+    job.result.catch(() => {}) // Reported to whoever still waits.
+  }
+  pendingIOS.progress = progress
+  progress(pendingIOS.stage, pendingIOS.start)
+  return pendingIOS.result
+}
 // Fetch the self-contained Worker only once. Restart can launch the cached
 // module even when the local server is no longer reachable.
 let cachedWorker
@@ -490,7 +517,7 @@ async function run(restart = false, quiet = false) {
   $('error').hidden = true
   $('error').textContent = ''
   status('Building…')
-  let timer, web, ios, canvas, crash
+  let timer, web, ios, canvas, crash, wait, rerun
   const pair = engine === 'compare',
     local = engine !== 'web'
   const session = {
@@ -593,13 +620,25 @@ async function run(restart = false, quiet = false) {
       build.webMs = Math.round(performance.now() - start)
     }
     if (local) {
-      let progress = 'Preparing iOS'
+      let progress = 'Preparing iOS', since = start
       function update() {
-        const seconds = Math.floor((performance.now() - start) / 1000)
+        if (wait.left) return
+        const seconds = Math.floor((performance.now() - since) / 1000)
         status(progress + (seconds > 1 ? ' · ' + seconds + 's' : '…'))
+        $('iosStage').textContent = $('status').textContent
       }
+      wait = waiting = {}
+      const left = new Promise((_, reject) => {
+        wait.leave = () => {
+          wait.left = true
+          reject(wait)
+        }
+      })
+      busy(true)
+      $('native').classList.remove('pending')
+      $('iosLoading').hidden = false
       timer = setInterval(update, 1000)
-      const { token, buildMs, launchMs, timings, canInsert } = await launch(
+      const { token, buildMs, launchMs, timings, canInsert } = await Promise.race([left, launchIOS(
         {
           files,
           device: device === 'Duo' ? 'Foldable' : device,
@@ -610,17 +649,20 @@ async function run(restart = false, quiet = false) {
             folded: controls.parameters().get('fold') === 'closed',
           },
         },
-        (stage) => {
+        wait,
+        (stage, started = start) => {
           progress = stage
+          since = started
           update()
         },
-      )
+      )])
       clearInterval(timer)
       status('Connecting…')
+      $('iosStage').textContent = 'Connecting…'
       Object.assign(build, { buildMs, launchMs, timings, canInsert })
-      canvas = await new Promise((resolve, reject) => {
+      canvas = await Promise.race([left, new Promise((resolve, reject) => {
         ios = simulator(token, resolve, (e) => runtimeError(e, reject), recordingState)
-      })
+      })])
     }
     active?.stop()
     active = session
@@ -665,7 +707,11 @@ async function run(restart = false, quiet = false) {
       mode(last.engine)
       if (last.engine !== 'web') $('device').value = last.device
     }
-    if (quiet) status(active ? 'Previous build' : 'Error')
+    if (e === wait) {
+      rerun = !active || last.engine !== 'web'
+      if (!rerun) status(revision === last.revision ? 'Live' : 'Press Run')
+      $('native').classList.toggle('pending', Boolean(pendingIOS))
+    } else if (quiet) status(active ? 'Previous build' : 'Error')
     else {
       error(e)
       if (e.crash) crash = e
@@ -673,8 +719,14 @@ async function run(restart = false, quiet = false) {
     return e
   } finally {
     clearInterval(timer)
+    waiting = undefined
+    $('iosLoading').hidden = true
     busy(false)
     if (crash) agent?.crashed(crash)
+    if (rerun) {
+      mode('web')
+      run()
+    }
   }
 }
 $('iosText').onkeydown = (e) => {
@@ -758,7 +810,8 @@ $('restart').onclick = () => {
 }
 for (const id of engines)
   $(id).onclick = () => {
-    if (engine !== id) {
+    if (waiting) waiting.leave()
+    else if (engine !== id) {
       mode(id)
       run()
     }

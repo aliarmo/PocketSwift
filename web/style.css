@@ -237,6 +237,54 @@ small {
     inset 0 0 0 2px #4a4d52;
   transform-origin: center;
 }
+/* Covers the previous preview until the simulator sends its first frame. */
+#iosLoading:not([hidden]) {
+  position: absolute;
+  inset: 9px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 28px;
+  border-radius: 46px;
+  background: #f7f8fa;
+  color: #22252a;
+  text-align: center;
+}
+#iosLoading i,
+#native.pending:after {
+  border: 3px solid #d5d8de;
+  border-top-color: #0088ff;
+  border-radius: 50%;
+  animation: ios-turn 0.9s linear infinite;
+}
+#iosLoading i {
+  width: 34px;
+  height: 34px;
+  margin-bottom: 8px;
+}
+#iosLoading span {
+  font-variant-numeric: tabular-nums;
+}
+#iosLoading small {
+  max-width: 240px;
+  color: #707681;
+  line-height: 1.45;
+}
+#native.pending:after {
+  content: '';
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-left: 6px;
+  border-width: 2px;
+}
+@keyframes ios-turn {
+  to {
+    transform: rotate(1turn);
+  }
+}
 #screen {
   display: flex;
   flex-direction: column;

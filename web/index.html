@@ -177,7 +177,15 @@
         <button id="restart" title="Restart app">Restart</button>
       </div>
       <div id="canvas">
-        <div id="shell"><div id="screen"></div></div>
+        <div id="shell">
+          <div id="screen"></div>
+          <div id="iosLoading" hidden aria-hidden="true">
+            <i></i>
+            <strong>Starting iOS Simulator</strong>
+            <span id="iosStage"></span>
+            <small>The first launch takes longer. You can go back to Browser while it continues.</small>
+          </div>
+        </div>
         <div id="mirror" hidden><div id="glass" class="simulator"></div></div>
       </div>
       <div id="performanceReadout" hidden aria-label="Last measured performance sample"></div>

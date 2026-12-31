@@ -102,10 +102,19 @@ Run `npm run gallery` and open `dist/Examples.html` for a bilingual gallery. The
 
 ## Setup and scope
 
-- `npm start` prepares the tools in `.tools`. On Apple silicon it downloads a reduced copy of the official Swift 6.3 toolchain (130 MB) and the SwiftWasm SDK (75 MB), and checks both against fixed SHA-256 values. [scripts/pack-tools.sh](../scripts/pack-tools.sh) shows how the reduced copy is made. To use the complete Swift.org package (1.5 GB) run `POCKET_SWIFT=official npm start`. `SWIFTC` can point to your own Swift 6.3. On Linux, install Swift.org Swift 6.3 RELEASE with `wasm-ld` first.
+- `npm start` prepares the tools in `.tools`. On Apple silicon it downloads a reduced copy of the official Swift 6.3 toolchain (130 MB) and the SwiftWasm SDK (75 MB), and checks both against fixed SHA-256 values. [scripts/pack-tools.sh](../scripts/pack-tools.sh) shows how the reduced copy is made. To use the complete Swift.org package (1.5 GB) run `POCKET_SWIFT=official npm start`. `SWIFTC` can point to your own Swift 6.3. On Linux, use Docker or first install exactly [Swift 6.3](https://www.swift.org/install/linux/), not 6.3.1 or later, together with `gcc`, `curl`, `unzip` and `shasum`.
 - The Rust modules are prebuilt for Apple silicon and used while their sources are unchanged. After an edit, or with `POCKET_RUST=source`, they are compiled locally. That needs the Xcode Command Line Tools, and uses an existing Rust installation with `wasm32-unknown-unknown` or provisions a project-local one. The modules have no external crate dependencies. [Build recipe](../rust.sh) · [Dockerfile](../Dockerfile)
 - Import one target at a time. Use at most 128 files, 2 MiB of Swift and Metal, 8 MiB of PNG/JPEG assets and 32 MiB per source ZIP. Resolve duplicate basenames first. The importer skips build scripts. SwiftPM dependencies, Pods, signing settings and multi-target builds need manual work.
-- Keep the compiler on loopback. It is a single-user development service without authentication. `POCKET_NATIVE=0 npm start` disables native execution. For public hosting use the [static demo package](launch.md). Optional draft generation is off without an API key.
+- Keep the compiler on loopback. It is a single-user development service. With any other `HOST` the printed link contains a key that every request needs. It changes on each start unless you set `POCKET_KEY`. `POCKET_NATIVE=0 npm start` disables native execution. For public hosting use the [static demo package](launch.md). Optional draft generation is off without an API key.
+
+### Docker
+
+```sh
+docker build -t pocketswift .
+docker run --rm --init -p 127.0.0.1:4173:4173 pocketswift
+```
+
+Open the printed link, including `?key=`. Keep `127.0.0.1` in `-p`, otherwise Docker publishes the port to your network. Agent and the iOS Simulator are not available in the container.
 
 ## Test and measure
 

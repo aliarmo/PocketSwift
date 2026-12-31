@@ -119,8 +119,8 @@ node offline.js examples/Bloom.swift dist/MyBloom.html --play --zip --xcode
 - [原生预览](native-preview.md) 需 Apple Silicon Mac、完整 Xcode 和可用 iOS 17+ 模拟器运行时。带 Metal 源码的应用还需要 Xcode Metal Toolchain。只在 `127.0.0.1` 的本地服务中启用。`POCKET_NATIVE=0 npm start` 可关闭。
 - 每个项目最多 128 个文件，Swift 和 Metal 源码合计 2 MiB，PNG/JPEG 合计 8 MiB，源代码 ZIP 最大 32 MiB。支持常见图片集中的分辨率和深色变体。按文件名合并一个 target，跨目录同名文件需先改名。不会执行导入工程里的构建脚本、插件或包清单。
 - 浏览器实现 SwiftUI 和若干框架的子集。系统字形、手势仲裁、布局、权限、原生转场和渲染可能不同。依赖未实现 Apple API 的代码可直接试 **iOS Simulator**。两条路径均不自动解析 SwiftPM、Pods、多 target 或签名授权配置。范围见[兼容性和基准](scene-engine.md)。
-- 只编译和运行可信代码。服务面向单用户，没有账户鉴权。编译器可以访问服务进程可读的文件，原生应用可以使用模拟器获准访问的资源。沙箱快照和已有离线包的运行环境更受限。不要把编译端口暴露到公网，不能把摘要匹配当成作者身份验证。
-- 浏览器模式可通过可信私网访问。例如 `HOST=192.168.1.25 ORIGIN=http://192.168.1.25:4173 npm start`。相机、定位和部分摘要校验需要本机回环地址或 HTTPS。镜像构建可用 `docker build -t pocketswift .`，运行用 `docker run --rm -p 127.0.0.1:4173:4173 pocketswift`。
+- 只编译和运行可信代码。服务面向单用户，没有账户。`HOST` 不是本机地址时，每个请求都需要启动时打印的链接里的密钥。密钥每次启动都会更换，可用 `POCKET_KEY` 固定。编译器可以访问服务进程可读的文件，原生应用可以使用模拟器获准访问的资源。沙箱快照和已有离线包的运行环境更受限。不要把编译端口暴露到公网，不能把摘要匹配当成作者身份验证。
+- 浏览器模式可通过可信私网访问。例如 `HOST=192.168.1.25 ORIGIN=http://192.168.1.25:4173 npm start`。相机、定位和部分摘要校验需要本机回环地址或 HTTPS。镜像构建可用 `docker build -t pocketswift .`，运行用 `docker run --rm --init -p 127.0.0.1:4173:4173 pocketswift`，然后打开打印出的完整链接（含 `?key=`）。`-p` 里要保留 `127.0.0.1`，否则 Docker 会把端口开放到局域网。容器里不能使用 Agent 和 iOS 模拟器。
 - 单文件里的 **Draft** 是可选功能。仅在主动配置 `OPENAI_API_KEY` 并提交草稿请求后才会把当前源码、要求和兼容层定义发给选定模型服务。可用 `OPENAI_MODEL` 和 `OPENAI_BASE_URL` 修改模型与服务地址。
 
 ## 复核

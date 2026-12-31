@@ -28,3 +28,17 @@ jobs:
           key: tools-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('setup.sh', 'rust.sh', 'compile.sh', 'scripts/tools.sh') }}
       - run: npm ci
       - run: npm test
+
+  linux:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t pocketswift .
+      - name: Compile an example
+        run: docker run --rm pocketswift node offline.js examples/Bloom.swift /tmp/Bloom.html
+      - name: Refuse requests without the key
+        run: |
+          docker run -d --init --name app -p 127.0.0.1:4173:4173 -e POCKET_KEY=ci pocketswift
+          curl --retry 20 --retry-all-errors --retry-delay 1 -fsSL -c jar -b jar -o /dev/null 'http://127.0.0.1:4173/?key=ci'
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:4173/)" = 403

@@ -2,7 +2,8 @@ import { serveSnapshot, snapshot } from './snapshots.js'
 import { downloadMovie } from './native/recording.js'
 import { createServer } from 'node:http'
 import { listen } from './listen.js'
-import { readFile,stat } from 'node:fs/promises'
+import { accessKey, refuse } from './access.js'
+import { readFile,readdir,stat } from 'node:fs/promises'
 import { createHash } from 'node:crypto'
 import { compile } from './compiler.js'
 import { packageSource,repositorySource,verifiedSources } from './package-source.js'
@@ -104,6 +105,7 @@ async function edit(source, prompt) {
   )
 }
 
+const key = accessKey(process.env)
 const server = createServer(async (req, res) => {
   res.setHeader(
     'Content-Security-Policy',
@@ -112,6 +114,7 @@ const server = createServer(async (req, res) => {
   res.setHeader('Cache-Control', 'no-store')
   if (req.headers.host !== new URL(origin).host) return res.writeHead(403).end()
   try {
+    if (refuse(req, res, key)) return
     if (req.method === 'GET' && /^\/compatibility(?:\?|$)/.test(req.url)) {
       if (!await hasReport())
         return res.writeHead(404,{'Content-Type':'text/plain'}).end('Run the project suites and npm run report:compatibility first.')
@@ -331,4 +334,5 @@ const native = nativePreview({ host, port, origin, problem })
 native.attach(server)
 const agent = localAgent({ host, origin })
 if (moved) console.warn('Port 4173 is in use. PocketSwift selected a free port.')
-console.log('PocketSwift  ' + origin + '\nTry Bloom    ' + origin + '/play')
+const suffix = key ? '?key=' + encodeURIComponent(key) : ''
+console.log('PocketSwift  ' + origin + '/' + suffix + '\nTry Bloom    ' + origin + '/play' + suffix)

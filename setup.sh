@@ -44,7 +44,12 @@ else
   fi
 fi
 if [[ $(cat compiler 2>/dev/null) != "$compiler" ]]; then
-  "$compiler" --version
+  version=$("$compiler" --version 2>&1)
+  echo "$version"
+  if [[ ! $version =~ Swift\ version\ 6\.3(\.0)?[^.0-9] ]]; then
+    echo 'PocketSwift needs exactly Swift 6.3. Its WebAssembly SDK does not load in 6.3.1 or later. Set SWIFTC to a Swift 6.3 compiler.' >&2
+    exit 1
+  fi
   echo "$compiler" > compiler
 fi
 fetch sqlite-amalgamation-3550000.zip https://sqlite.org/2026/sqlite-amalgamation-3550000.zip c3408626159420e3096ff78825648787eb92e3e1250ecbae1ea096cfeb1fd782

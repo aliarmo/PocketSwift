@@ -142,7 +142,11 @@ async function bundle() {
     }
     const response = await fetch(origin + '/compile', {
       method: 'POST',
-      headers: { origin, 'Content-Type': 'application/json' },
+      headers: {
+        origin,
+        'Content-Type': 'application/json',
+        ...(process.env.POCKET_KEY ? { Cookie: 'pocketswift=' + encodeURIComponent(process.env.POCKET_KEY) } : {}),
+      },
       body: JSON.stringify({
         files,
         source: files.length === 1 ? compilerInput(files[0].source) : undefined,

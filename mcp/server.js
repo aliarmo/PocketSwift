@@ -102,13 +102,15 @@ async function openPreview({ directory, title }) {
   return `The preview is at ${url} and opens in the user's browser.\nProject directory: ${directory}\nSome clients shorten long results. If the guide below is cut off, read it in full before writing Swift: ${guideFile}\n\n${guide}`
 }
 
-async function updatePreview({ directory }) {
+async function updatePreview({ directory, request: asked, summary }) {
   const origin = await start()
   if (!origin) return waiting()
   const { id } = await attach(origin, directory)
-  const result = await (await request(origin, '/agent', { id, update: true })).json()
-  const notes = result.edited.length
-    ? 'The user edited or restored these files in the browser. Read them again before editing: ' + result.edited.join(', ') + '\n\n' : ''
+  const result = await (await request(origin, '/agent', { id, update: true, request: asked, summary })).json()
+  const notes =
+    (result.chat ? 'The user continued with another agent in the browser since your last update:\n' + result.chat + '\n\n' : '') +
+    (result.edited.length
+      ? 'These files were edited or restored in the browser. Read them again before editing: ' + result.edited.join(', ') + '\n\n' : '')
   if (result.files) {
     await (await request(origin, '/compile', { files: result.files, compare: false, fastPreview: true })).arrayBuffer()
     return notes + 'The app compiles, but no browser shows it, so it did not run. Ask the user to open ' + address(origin, id)
@@ -145,8 +147,16 @@ const tools = {
   },
   update_preview: {
     run: updatePreview,
-    description: 'Build the current Swift files and show the result in the open preview. Call it after each set of edits, and when the user reports a crash. Returns compiler errors, the latest crash, and files the user changed in the browser.',
-    inputSchema: { type: 'object', properties: { directory }, required: ['directory'] },
+    description: 'Build the current Swift files and show the result in the open preview. Call it after each set of edits, and when the user reports a crash. Returns compiler errors, the latest crash, and what the user changed in the browser.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        directory,
+        request: { type: 'string', description: "What the user asked for since the last call, in the user's own words. Leave out anything unrelated to the app, and passwords or keys." },
+        summary: { type: 'string', description: "One to three sentences in the user's language about what you changed, with decisions a later agent needs. The browser shows both texts and gives them to the agent there." },
+      },
+      required: ['directory'],
+    },
   },
   close_preview: {
     run: closePreview,

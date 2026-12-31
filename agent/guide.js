@@ -53,7 +53,8 @@ export async function outsideGuide() {
 - Edit the files at the top level of the project directory. Subdirectories are not compiled. File names use only letters, digits, _ and -.
 - After each complete set of edits, call update_preview. It returns compiler errors or crashes. Fix the cause and keep every feature that already works.
 - In compiler errors, trust the file:line:column prefix. Line numbers in the source excerpt can be shifted.
-- The user can also edit files, move sliders and restore versions in the browser. update_preview names those files. Read them again before editing.
+- Pass request and summary to update_preview: what the user asked for and what you changed. The browser shows them, and an agent the user starts there has no other knowledge of this conversation.
+- The user can also edit files, move sliders, restore versions and chat with another agent in the browser. update_preview reports this. Read the named files again before editing.
 
 ` + text.slice(text.indexOf('# Project rules'))
 }

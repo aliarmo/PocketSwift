@@ -52,15 +52,17 @@ Install and sign in to [Claude Code](https://code.claude.com/docs) or [Codex](ht
 | Tool | What it does |
 | --- | --- |
 | `open_preview` | Starts the server, opens the app in the browser and returns the supported SwiftUI APIs. The first call installs the dependencies |
-| `update_preview` | Builds the current files and updates the preview. Returns build errors, the latest crash and files you changed in the page |
+| `update_preview` | Builds the current files and updates the preview. Returns build errors, the latest crash, and the files you changed and messages you sent in the page |
 | `close_preview` | Stops the server |
 
 - For any other agent that supports MCP, clone the repository and use `node /your/path/PocketSwift/mcp/server.js` as the server command.
 - The Swift source stays in your workspace, one directory per app. Only files at its top level are compiled. Versions are kept in `~/PocketSwift`, and **Restore** in the page returns to one.
-- The conversation stays in your agent, so the message box in the page is disabled. You can still edit code and move sliders there. The agent is told at its next update.
-- After a crash, tell your agent. It receives the error and the action before it.
+- With each update, your agent passes on what you asked for and what it changed. The page shows this next to the versions. It is not a full transcript.
+- A message in the page starts a new Claude Code or Codex session with those notes, working in the same directory. At its next update, your original agent receives what you discussed and which files changed in the page. You can also edit code and move sliders there.
+- Do not let both work at once. While the agent in the page is working, `update_preview` tells your original agent to wait, but cannot stop it from writing files directly.
+- After a crash, tell your agent. It receives the error and the action before it. Or click **Fix with Claude** or **Fix with Codex** in the page.
 - The server stops with the agent's session. Opening the same directory later continues from its versions.
-- Your own agent writes the files, so its permission settings apply instead of the limits on the built-in Agent.
+- When your own agent writes files, its permission settings apply. The agent in the page keeps the limits of the built-in Agent, with this app's directory in place of `App`.
 
 ## Check against iOS
 

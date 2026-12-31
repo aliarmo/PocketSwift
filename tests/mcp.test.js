@@ -17,11 +17,11 @@ struct Home: View {
 }
 `
 
-function connect(t, home) {
+function connect(t, home, commands = {}) {
   const child = spawn(process.execPath, [fileURLToPath(new URL('../mcp/server.js', import.meta.url))], {
     cwd: home, // Clients start it in the user's workspace.
     env: { ...process.env, POCKET_AGENT_HOME: join(home, 'store'), POCKET_BROWSER: 'none', POCKET_NATIVE: '0',
-      POCKET_CLAUDE: '/nonexistent/claude', POCKET_CODEX: '/nonexistent/codex' },
+      POCKET_CLAUDE: '/nonexistent/claude', POCKET_CODEX: '/nonexistent/codex', ...commands },
     stdio: ['pipe', 'pipe', 'ignore'],
   })
   t.after(() => child.kill())
@@ -73,7 +73,7 @@ test('an outside agent edits, repairs and continues a live app over MCP', { time
   const click = (name) => ui.getByRole('button', { name, exact: true }).click()
   await page.goto(url)
   await see('New app')
-  await page.getByText('Connected to your coding agent', { exact: true }).waitFor()
+  await page.getByPlaceholder('Continue in the agent where you started this app.').waitFor()
   assert.ok(await page.locator('#agentPrompt').isDisabled())
 
   await writeFile(file, app('Badge()'))
@@ -130,7 +130,7 @@ test('an outside agent edits, repairs and continues a live app over MCP', { time
   assert.match(await readFile(join(directory, 'Badge.swift'), 'utf8'), /By hand/)
   result = await call('update_preview', { directory })
   assert.equal(result.failed, false, result.text)
-  assert.match(result.text, /edited or restored these files.*: Badge\.swift\n/)
+  assert.match(result.text, /edited or restored in the browser.*: Badge\.swift\n/)
   await see('Agent edit')
   await see('By hand')
   assert.deepEqual((await readdir(directory)).sort(), ['App.swift', 'Badge.swift'])
@@ -139,10 +139,10 @@ test('an outside agent edits, repairs and continues a live app over MCP', { time
   const post = (body) => fetch(origin + '/agent', { method: 'POST', headers: { origin, 'content-type': 'application/json' }, body: JSON.stringify(body) })
   assert.equal((await post({ attach: { directory: home } })).status, 403)
   assert.equal((await post({ id, update: true })).status, 403)
-  // The built-in agents never work in the user's own folder.
+  // Without an installed agent the page cannot continue the conversation.
   const refused = await post({ id, prompt: 'x', files: [] })
   assert.equal(refused.status, 400)
-  assert.match(await refused.text(), /Continue in the agent/)
+  assert.match(await refused.text(), /Install Claude Code/)
   await writeFile(join(home, 'package.json'), '{}')
   assert.match((await call('open_preview', { directory: home })).text, /no Swift/)
   assert.ok(!(await readdir(home)).includes('App.swift'))
@@ -158,4 +158,84 @@ test('an outside agent edits, repairs and continues a live app over MCP', { time
   await page.goto(/http:\S+/.exec(reopened.text)[0])
   await see('By hand')
   assert.match((await again.call('close_preview')).text, /closed/)
+})
+
+test('the page continues an outside project in a new session and tells the outside agent', { timeout: 180000 }, async (t) => {
+  const home = await mkdtemp(join(tmpdir(), 'pocket-mcp-'))
+  t.after(() => rm(home, { recursive: true, force: true }))
+  const directory = join(home, 'Habits'), file = join(directory, 'App.swift')
+  const { call } = connect(t, home, { POCKET_CLAUDE: fileURLToPath(new URL('fixtures/fake-claude.mjs', import.meta.url)) })
+  const calls = async () => (await readFile(join(home, 'store', 'calls.jsonl'), 'utf8')).trim().split('\n').map(JSON.parse)
+  const opened = await call('open_preview', { directory })
+  const url = /http:\S+/.exec(opened.text)[0], id = new URL(url).searchParams.get('agent')
+
+  const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : { channel: 'chrome' })
+  t.after(() => browser.close())
+  const page = await browser.newPage({ viewport: { width: 1380, height: 960 } })
+  page.setDefaultTimeout(30000)
+  const see = (text) => page.locator('#screen').getByText(text, { exact: true }).waitFor()
+  const log = page.locator('#agentLog')
+  const ask = async (text) => {
+    await page.fill('#agentPrompt', text)
+    await page.getByRole('button', { name: 'Send', exact: true }).click()
+  }
+  const idle = () => page.waitForFunction(() => !document.querySelector('#agentSend').hidden)
+  await page.goto(url)
+  await see('New app')
+
+  // The page shows what the outside agent says about the conversation, once.
+  const told = { directory, request: 'Track my habits', summary: 'Added a habit list.' }
+  await writeFile(file, app('Text("Outside")'))
+  await writeFile(join(directory, 'Badge.swift'), 'import SwiftUI\n')
+  assert.equal((await call('update_preview', told)).text, 'The preview is updated and running.')
+  assert.equal((await call('update_preview', told)).text, 'The preview is updated and running.')
+  await see('Outside')
+  assert.deepEqual(await log.locator('.user, .agent').allTextContents(), ['Track my habits', 'Added a habit list.'])
+  await page.reload()
+  await see('Outside')
+  assert.deepEqual(await log.locator('.user, .agent').allTextContents(), ['Track my habits', 'Added a habit list.'])
+
+  // A new session starts with that context, in the same folder.
+  const other = await browser.newPage()
+  await other.goto(url)
+  await other.locator('#screen').getByText('Outside', { exact: true }).waitFor()
+  await ask('Please remove badge')
+  await see('No badge')
+  await idle()
+  await other.locator('#screen').getByText('No badge', { exact: true }).waitFor({ timeout: 30000 })
+  await other.close()
+  const [first] = await calls()
+  assert.equal(first.resume, null)
+  assert.match(first.prompt, /User: Track my habits\nAgent: Added a habit list\.[^]*Please remove badge$/)
+  assert.ok(first.cwd.endsWith('/Habits'))
+  assert.match(await readFile(file, 'utf8'), /No badge/)
+  assert.ok(!(await readdir(directory)).includes('Badge.swift')) // Not left behind empty.
+  await ask('Just answer')
+  await idle()
+  assert.ok((await calls())[1].resume)
+
+  // The outside agent learns about it once, and cannot interfere with a turn.
+  let result = await call('update_preview', { directory })
+  assert.match(result.text, /User: Please remove badge\nAgent: Done[^]*User: Just answer[^]*in the browser.*: App\.swift, Badge\.swift\n/)
+  assert.equal((await call('update_preview', { directory })).text, 'The preview is updated and running.')
+  await ask('hang')
+  await page.getByText('Writing App.swift ✓', { exact: true }).last().waitFor()
+  result = await call('update_preview', { directory })
+  assert.ok(result.failed)
+  assert.match(result.text, /agent in the browser/)
+  await page.getByRole('button', { name: 'Stop', exact: true }).click()
+  await idle()
+
+  // Later outside work replaces the session in the page.
+  await writeFile(file, app('Button("Explode") { let items = [1]; taps = items[taps + 5] }'))
+  assert.match((await call('update_preview', { directory, request: 'Add a button', summary: 'Added it.' })).text, /User: hang/)
+  await page.locator('#screen').getByRole('button', { name: 'Explode', exact: true }).click()
+  await log.getByRole('button', { name: 'Fix with Claude' }).click()
+  await see('Crash fixed')
+  await idle()
+  const last = (await calls()).at(-1)
+  assert.equal(last.resume, null)
+  assert.match(last.prompt, /User: Add a button\nAgent: Added it\./)
+  assert.match((await call('update_preview', { directory })).text, /in the browser.*: App\.swift\n[^]*updated and running/)
+  assert.equal(id, new URL(page.url()).searchParams.get('agent'))
 })

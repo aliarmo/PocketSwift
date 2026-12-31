@@ -71,10 +71,10 @@ export async function openProject(id, external) {
       await mkdir(join(root, 'versions'), { recursive: true })
       await mkdir(dir, { recursive: true })
     },
-    // Names that differ from the last version.
-    async edited() {
-      if (!state.versions) return []
-      const seen = new Map((await version(state.versions)).map((file) => [fileLabel(file), file.source]))
+    // Names that differ from the last version, or from an earlier one.
+    async edited(since = state.versions) {
+      if (!since) return []
+      const seen = new Map((await version(since)).map((file) => [fileLabel(file), file.source]))
       const names = files.filter((file) => seen.get(fileLabel(file)) !== file.source).map(fileLabel)
       const current = new Set(files.map(fileLabel))
       return [...names, ...[...seen.keys()].filter((name) => !current.has(name))]

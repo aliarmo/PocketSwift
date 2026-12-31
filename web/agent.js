@@ -58,6 +58,7 @@ export function agentPanel(host) {
   const selected = () => agents[picker.value]
   const short = () => (picker.value === 'claude' ? 'Claude' : 'Codex')
   let visible = selected().ready && !query.has('example') && !query.has('repo')
+  let updating = false // An outside agent's files are being built.
   let working = false, stopped = false, shown, saveTimer
   let repairs = 0 // Automatic turns since the last message from the user.
   let crash // The newest build crashed while its turn was still running.
@@ -146,16 +147,17 @@ export function agentPanel(host) {
     $('agentStart').hidden = Boolean(current)
     if (shown !== current && current?.agent) picker.value = current.agent
     $('agentNew').disabled = $('agentProjects').disabled = working
-    picker.disabled = working || Boolean(current?.live)
+    picker.disabled = working
     $('agentSend').hidden = working
-    $('agentStop').hidden = !working || Boolean(current?.live)
-    $('agentSend').disabled = prompt.disabled = !selected().ready || Boolean(current?.live)
-    $('agentNote').textContent = current?.live
-      ? working ? 'Updating the preview…' : 'Connected to your coding agent'
+    $('agentStop').hidden = !working || updating
+    $('agentSend').disabled = prompt.disabled = !selected().ready
+    $('agentNote').textContent = updating
+      ? 'Updating the preview…'
       : selected().ready
-      ? working ? short() + ' is working…' : 'Files and messages go to ' + short()
+      ? working ? short() + ' is working…'
+        : current?.live ? 'Continues in a new ' + short() + ' session' : 'Files and messages go to ' + short()
       : selected().reason
-    prompt.placeholder = current?.live ? 'Continue in the agent where you started this app.' : current ? 'What should change?' : 'Describe the iOS app you want…'
+    prompt.placeholder = current?.live && !selected().ready ? 'Continue in the agent where you started this app.' : current ? 'What should change?' : 'Describe the iOS app you want…'
     if (shown !== current) {
       if (shown) shown.nodes = [...log.childNodes]
       shown = current
@@ -173,8 +175,10 @@ export function agentPanel(host) {
   async function refresh() {
     try {
       const projects = await (await fetch('/agent/projects')).json()
+      const label = new Option('Open a project…', '')
+      label.disabled = true // Names the menu. It is not a project.
       $('agentProjects').replaceChildren(
-        new Option('Open a project…', ''),
+        label,
         ...projects.map(({ id, title }) => new Option(title, id)),
       )
     } catch {}
@@ -189,7 +193,7 @@ export function agentPanel(host) {
       const response = await fetch('/agent/projects/' + encodeURIComponent(id))
       if (!response.ok) throw Error(await response.text())
       const saved = await response.json()
-      const current = { id, messages: saved.messages, agent: saved.agent ?? 'claude', started: true, live: saved.live, version: saved.version }
+      const current = { id, messages: saved.messages, agent: saved.agent ?? (saved.live ? picker.value : 'claude'), started: true, live: saved.live, version: saved.version }
       const name = host.open(saved.files, saved)
       threads.set(name, current)
       visible = true
@@ -210,15 +214,19 @@ export function agentPanel(host) {
     new EventSource('/agent/live/' + current.id).onmessage = ({ data }) => {
       const event = JSON.parse(data)
       if (event.type === 'files') queue = queue.then(() => receive(event)).catch((e) => add('error', e.message))
-      // This page missed an update while it was disconnected.
-      else if (event.version !== current.version) location.reload()
+      // This page missed an update. Its own turn reports the version itself.
+      else if (!(working && current.web) && event.version !== current.version) location.reload()
     }
-    async function receive({ token, version, ...changes }) {
+    async function receive({ token, version, messages, ...changes }) {
+      // The page may still be between two automatic fixes.
+      while (working) await new Promise((done) => setTimeout(done, 100))
       if (thread() !== current) await host.select(name)
       clearTimeout(saveTimer)
-      working = true
+      working = updating = true
+      current.web = false
       host.lock()
       show()
+      for (const { role, text } of messages) add(role, text)
       let result
       try {
         host.apply(changes)
@@ -230,7 +238,7 @@ export function agentPanel(host) {
       } catch (e) {
         result = e
       } finally {
-        working = false
+        working = updating = false
         host.lock()
         show()
       }
@@ -332,6 +340,7 @@ export function agentPanel(host) {
       if (!current.started) host.rename(title)
       current.started = true
       current.agent = picker.value
+      current.web = true // Later crashes belong to this conversation.
       working = true
       stopped = false
       crash = undefined
@@ -347,6 +356,7 @@ export function agentPanel(host) {
       while (true) {
         let { version, error, stopped: ended, build } = await turn({ ...body, id: current.id, agent: current.agent, files: host.files() })
         if (build === true && crash) build = crash
+        if (version) current.version = version
         if (error) {
           add('error', error)
           break
@@ -418,21 +428,19 @@ export function agentPanel(host) {
     // earlier automatic fixes did not help. Then leave the decision to them.
     crashed(error) {
       const current = thread()
-      if (current?.live) {
-        add('note', 'The app crashed. Ask your coding agent to fix it.')
-        tell(current, error).catch((e) => add('error', e.message))
-        return
-      }
+      const outside = current?.live && !current.web
+      if (outside) tell(current, error).catch((e) => add('error', e.message))
+      if (outside && !selected().ready) add('note', 'The app crashed. Ask your coding agent to fix it.')
       if (!current?.started || !selected().ready) return
-      if (working) {
+      if (working && !outside) {
         crash = error
         return
       }
-      if (!current.touched && repairs < REPAIRS) {
+      if (!outside && !current.touched && repairs < REPAIRS) {
         converse(report(error), true)
         return
       }
-      const node = add('note', 'The app crashed.'), button = document.createElement('button')
+      const node = add('note', outside ? 'The app crashed. Ask your coding agent, or fix it here.' : 'The app crashed.'), button = document.createElement('button')
       const agent = picker.value
       button.textContent = 'Fix with ' + short()
       button.onclick = () => {

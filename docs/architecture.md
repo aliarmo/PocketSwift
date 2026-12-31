@@ -16,7 +16,7 @@ PocketSwift has a local Node.js server, a Swift runtime that implements part of 
 
 ## Outside agents
 
-[`mcp/server.js`](../mcp/server.js) lets an agent in the user's terminal use the same preview. It installs the dependencies on first use, starts `server.js` as a child process and shares a random secret with it. The project's files stay in a directory the agent chooses. `update_preview` collects the changed files and sends them to the open page as a server-sent event. The page builds them and posts the result, which becomes the tool's answer. Crashes are kept until the next call.
+[`mcp/server.js`](../mcp/server.js) lets an agent in the user's terminal use the same preview. It installs the dependencies on first use, starts `server.js` as a child process and shares a random secret with it. The project's files stay in a directory the agent chooses. `update_preview` collects the changed files and sends them to the open page as a server-sent event. The page builds them and posts the result, which becomes the tool's answer. Crashes are kept until the next call. The call also carries the user's request and a summary, which become the conversation in the page. A message sent there runs the built-in agent in the same directory, in a new session that starts with that conversation. The next `update_preview` returns what was said and changed in the page.
 
 ## iOS Simulator
 

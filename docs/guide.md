@@ -89,7 +89,9 @@ Writing a tutorial? Host the [static player](launch.md) on HTTPS and choose **Sh
 
 For the videos, matching wallpapers and ready-to-copy posts, open `dist/Launch.html` after [building the release kit](launch.md).
 
-Run `npm run gallery` and open `dist/Examples.html` for a bilingual gallery. The ZIP in `dist/PocketSwift-Demos.zip` includes 12 offline apps with Xcode projects and a separate component preview.
+Run `npm run gallery` and open `dist/Examples.html` for a bilingual gallery. The ZIP in `dist/PocketSwift-Demos.zip` includes 25 offline apps with Xcode projects and a separate component preview.
+
+Under **Made with Agent**, the example menu lists nine apps that Claude Code wrote here, four of them also in English. [Read the messages that made them](../examples/Agent/README.md).
 
 | Example | Try this |
 | --- | --- |

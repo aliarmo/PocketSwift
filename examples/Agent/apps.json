@@ -1,0 +1,47 @@
+[
+  {
+    "id": "Habits", "zh": "习惯打卡", "en": "Habits", "english": true, "color": "#dcebe3", "topic": "@Observable · LazyVGrid",
+    "prompts": ["做一个习惯打卡 App：每天打卡、连续天数、本月日历热力图和统计"],
+    "translated": ["Make a habit tracker with daily check-ins, streaks, a calendar heat map for this month and statistics"]
+  },
+  {
+    "id": "Recipes", "zh": "今天吃什么", "en": "Recipes", "english": true, "color": "#f3e0d6", "topic": "Canvas · searchable",
+    "prompts": ["做一个菜谱 App：分类筛选、两列卡片、菜谱详情有食材清单和步骤"],
+    "translated": ["Make a recipe app with category filters, two columns of cards, and details with an ingredient list and steps"]
+  },
+  {
+    "id": "Workouts", "zh": "健身记录", "en": "Workouts", "english": true, "color": "#f6dfe2", "topic": "Charts · Form",
+    "prompts": ["做一个健身记录 App：首页有今日活动圆环、本周训练柱状图和最近训练列表，可以添加训练"],
+    "translated": ["Make a workout log. The home page has activity rings for today, a bar chart for this week and recent workouts, and I can add a workout"]
+  },
+  {
+    "id": "Trips", "zh": "旅行计划", "en": "Trips", "english": true, "color": "#eadde8", "topic": "NavigationStack · DatePicker",
+    "prompts": ["做一个旅行计划 App：行程列表、按天的时间线、行李清单和预算进度"],
+    "translated": ["Make a trip planner with a list of trips, a timeline for each day, a packing list and budget progress"]
+  },
+  {
+    "id": "Reading", "zh": "读书笔记", "en": "Reading notes", "color": "#efe6d5", "topic": "TabView · @AppStorage",
+    "prompts": ["做一个读书笔记 App：书架网格、阅读进度、摘录笔记和搜索"],
+    "translated": ["Make a reading journal with a bookshelf grid, reading progress, quotes and search"]
+  },
+  {
+    "id": "Water", "zh": "喝水提醒", "en": "Water", "color": "#dbecef", "topic": "Shape · animation",
+    "prompts": ["做一个喝水提醒 App：大水杯动画显示今日进度、快捷加水按钮、每周记录和设置页"],
+    "translated": ["Make a water reminder with a large animated cup for today's progress, quick add buttons, a weekly log and settings"]
+  },
+  {
+    "id": "Money", "zh": "记账", "en": "Money", "color": "#dfeadd", "topic": "SwiftData · Charts",
+    "prompts": ["做一个记账 App，可以记录支出和收入，按分类看本月汇总", "加一个统计页，用图表展示每个分类的占比", "把主色改成绿色，记账时可以写备注，其他功能都保留"],
+    "translated": ["Make a money tracker for expenses and income, with a monthly summary by category", "Add a statistics page with a chart of each category's share", "Change the main color to green and let me add a note to an entry. Keep everything else"]
+  },
+  {
+    "id": "Todo", "zh": "待办", "en": "To-do", "color": "#e3e1f5", "topic": "List · safeAreaInset",
+    "prompts": ["做一个待办 App，能添加、完成、删除待办，重启后数据还在", "给待办加上优先级和截止日期，按截止日期排序", "加一个使用 phaseAnimator 的空状态动画，再加搜索功能"],
+    "translated": ["Make a to-do app where I can add, complete and delete tasks, and keep them after a restart", "Add priorities and due dates, and sort by due date", "Add an empty state animation with phaseAnimator, then add search"]
+  },
+  {
+    "id": "Pomodoro", "zh": "番茄钟", "en": "Pomodoro", "color": "#f8dedb", "topic": "ObservableObject · Timer",
+    "prompts": ["做一个番茄钟 App，25 分钟专注、5 分钟休息，有圆环进度动画", "加一个设置页，可以改专注和休息时长", "记录每天完成了几个番茄，并显示最近 7 天"],
+    "translated": ["Make a pomodoro timer with 25 minutes of focus, 5 minutes of rest and an animated progress ring", "Add a settings page to change both durations", "Record how many pomodoros I finish each day and show the last 7 days"]
+  }
+]

@@ -85,6 +85,7 @@ PocketSwift 还是 alpha 版。它用自己的运行时实现了 SwiftUI 的**�
 
 ## 文档
 
+- [用 Agent 做的应用](examples/Agent/README.md)：9 个应用和生成它们的消息
 - [使用指南](docs/guide.zh-CN.md)：编辑器、Agent、导入限制、导出命令、示例
 - [实现与基准](docs/scene-engine.md) · [原生预览](docs/native-preview.md) · [分享](docs/sharing.md#中文说明)
 - [更新记录](CHANGELOG.md)

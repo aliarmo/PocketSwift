@@ -97,7 +97,9 @@ node offline.js examples/Bloom.swift dist/MyBloom.html --play --zip --xcode
 
 按[发布指南](launch.md)准备素材后打开 `dist/Launch.html`，选一张分享卡片就能试玩对应花型、保存壁纸、复制中英文文案或下载演示视频。
 
-运行 `npm run gallery` 后打开 `dist/Examples.html` 可浏览中英双语示例集。把 `dist/PocketSwift-Demos.zip` 发给同事，解压后就能离线操作 12 个示例、单独预览一个组件，或下载对应的 Xcode 工程。
+运行 `npm run gallery` 后打开 `dist/Examples.html` 可浏览中英双语示例集。把 `dist/PocketSwift-Demos.zip` 发给同事，解压后就能离线操作 25 个示例、单独预览一个组件，或下载对应的 Xcode 工程。
+
+示例菜单的 **Agent 生成** 分组里有 9 个由 Claude Code 在这里写出的应用，其中 4 个另有英文版。[查看生成它们的消息](../examples/Agent/README.md)。
 
 | 示例 | 适合验证的功能 |
 | --- | --- |

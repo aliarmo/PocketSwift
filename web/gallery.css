@@ -93,6 +93,10 @@ h1 {
   color: #60646a;
   font-size: 14px;
 }
+.title h2 {
+  font-size: 24px;
+  margin: 0;
+}
 main {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -153,6 +157,9 @@ article p {
   line-height: 1.6;
   color: #5e626a;
   margin: 0 16px 17px;
+}
+article p + p {
+  margin-top: -9px;
 }
 footer {
   padding: 10px 0 12px;

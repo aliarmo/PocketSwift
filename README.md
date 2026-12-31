@@ -87,6 +87,7 @@ The server compiles code and has no login. Keep it on your own machine and only 
 
 | | |
 | --- | --- |
+| [Apps made with Agent](examples/Agent/README.md) | Nine generated apps, with the messages that made them |
 | [User guide](docs/guide.md) | Editor, Agent, import limits, export commands, examples |
 | [Architecture](docs/architecture.md) | How source becomes a running preview |
 | [Sharing](docs/sharing.md) | Live controls, embeds and offline files |

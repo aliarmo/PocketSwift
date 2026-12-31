@@ -60,6 +60,7 @@ const apps = [
 ]
 apps.push(['Toolbar', '工具栏', '点 Add，在 Actions 里加两次，再试试重置。', '#e9e7f2'])
 await mkdir(folder + '/images', { recursive: true })
+const agentApps = JSON.parse(await readFile('examples/Agent/apps.json', 'utf8'))
 const archive = {}
 async function include(name, data, level = 0) {
   if (data != null) {
@@ -99,8 +100,13 @@ try {
     viewport: { width: 536, height: 1040 },
     locale: 'en-US',
   })
-  for (const [k] of apps) {
-    const source = k === 'Toolbar' ? 'tests/fixtures/Toolbar.swift' : 'examples/' + k
+  const sources = apps.map(([k]) => [
+    k,
+    k === 'Toolbar' ? 'tests/fixtures/Toolbar.swift' : 'examples/' + k,
+  ])
+  for (const { id, english } of agentApps)
+    for (const k of english ? [id, id + 'English'] : [id]) sources.push([k, 'examples/Agent/' + k])
+  for (const [k, source] of sources) {
     const editable = ['Bloom', 'Orbit'].includes(k)
     await compile(
       existsSync(source) ? source : source + '.swift',
@@ -137,6 +143,24 @@ try {
 }
 
 const pair = (en, cn) => '<span lang="en">' + en + '</span><span lang="zh-CN">' + cn + '</span>'
+// The card opens the English version when there is one and the page is in English.
+const agentCards = agentApps
+  .map(({ id, zh, en, english, color, topic, prompts, translated }) => {
+    const card = (lang, k, title, messages, note) => `<article lang="${lang}">
+  <a class="launch" href="${k}.html">
+    <div class="stage" style="background:${color}"><img alt="" src="images/${k}.png" width="402" height="874"></div>
+    <h2>${title}<i aria-hidden="true">↗</i></h2>
+    ${messages.map((text) => '<p>“' + text + '”</p>').join('')}
+  </a>
+  <footer><span>${topic}${note}</span>
+    <a download href="${k}.zip" aria-label="${title} Xcode">Xcode ↓</a></footer>
+</article>`
+    return (
+      card('en', english ? id + 'English' : id, en, translated, english ? '' : ' · in Chinese') +
+      card('zh-CN', id, zh, prompts, '')
+    )
+  })
+  .join('\n')
 const cards = apps
   .map(
     ([id, zh, description, color]) => `<article>
@@ -154,6 +178,7 @@ const template = await readFile('web/gallery.html', 'utf8')
 const parts = {
   STYLE: await readFile('web/gallery.css', 'utf8'),
   CARDS: cards,
+  AGENT: agentCards,
   LINKS:
     (values.video
       ? '<a href="Prism-iOS.mp4">▷ ' + pair('iOS recording', '模拟器录像') + '</a>'

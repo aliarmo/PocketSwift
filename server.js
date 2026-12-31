@@ -55,6 +55,8 @@ const files = {
   '/Kit.swift': 'examples/Kit.swift',
   '/project': 'web/project.pbxproj',
 }
+const agentApps = JSON.parse(await readFile('examples/Agent/apps.json', 'utf8'))
+  .flatMap(({ id, english }) => (english ? [id, id + 'English'] : [id]))
 const types = { html: 'text/html', css: 'text/css', js: 'text/javascript', json:'application/json', wasm:'application/wasm' }
 let previews = 0
 let downloads = 0
@@ -168,6 +170,15 @@ const server = createServer(async (req, res) => {
     if (req.method === 'GET' && /^\/agent\/projects(?:\/|$)/.test(req.url)) return await agent.get(req, res, req.url)
     if (req.method === 'GET' && req.url === '/favicon.ico') return res.writeHead(204).end()
     const pathname = req.url.split('?', 1)[0]
+    const app = req.method === 'GET' && /^\/examples\/(\w+)\.json$/.exec(pathname)?.[1]
+    if (app && agentApps.includes(app)) {
+      const folder = 'examples/Agent/' + app + '/'
+      const names = (await readdir(folder)).filter((name) => name.endsWith('.swift')).sort()
+      const sources = await Promise.all(
+        names.map(async (name) => ({ name, source: await readFile(folder + name, 'utf8') })),
+      )
+      return res.writeHead(200, { 'Content-Type': 'application/json' }).end(JSON.stringify(sources))
+    }
     if (req.method === 'GET' && Object.hasOwn(files, pathname)) {
       const path = files[pathname]
       if (pathname === '/isolated') {

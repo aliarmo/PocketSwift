@@ -772,9 +772,11 @@ $('example').onchange = async () => {
   current = $('example').value
   showRevision()
   if (!drafts.has(current)) {
-    const r = await fetch('/' + current + '.swift')
+    const name = current
+    const folder = $('example').selectedOptions[0].parentElement.localName === 'optgroup'
+    const r = await fetch(folder ? '/examples/' + name + '.json' : '/' + name + '.swift')
     if (!r.ok) return error(Error('Could not open example.'))
-    drafts.set(current, single(await r.text()))
+    drafts.set(name, folder ? await r.json() : single(await r.text()))
   }
   if (seq !== revision) return
   selectFile(project()[0])

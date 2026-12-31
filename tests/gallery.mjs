@@ -39,7 +39,7 @@ test(
     page.setDefaultTimeout(15000)
     await page.goto(home)
     await page.evaluate(() => Promise.all([...document.images].map((im) => im.decode())))
-    assert.equal(await page.locator('article').count(), 12)
+    assert.equal(await page.locator('article:visible').count(), 21)
     const links = await page.evaluate(() => Array.from(document.links, (a) => a.href))
     for (const link of links) {
       assert.ok(link.startsWith('file:///'))
@@ -55,7 +55,7 @@ test(
     }
     await page.setViewportSize({ width: 1120, height: 980 })
     const zip = page.waitForEvent('download')
-    await page.locator('article a[download]').first().click()
+    await page.locator('a[href="Bloom.zip"]').click()
     const saved = await zip
     const xcode = unzipSync(await readFile(await saved.path()))
     assert.equal(
@@ -76,7 +76,9 @@ test(
     }
     for (const url of links.filter((s) => s.endsWith('.html') && !s.endsWith('Compare.html'))) {
       const file = url.split('/').at(-1)
-      await page.locator('a[href="' + file + '"]').click()
+      const link = page.locator('a[href="' + file + '"]')
+      if (!(await link.locator('visible=true').count())) await page.click('#language')
+      await link.locator('visible=true').click()
       const screen = page.locator('#screen')
       await screen.locator('[data-view]').first().waitFor()
       const checks = {

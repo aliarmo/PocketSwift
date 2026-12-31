@@ -8,6 +8,8 @@ try {
   const page = await browser.newPage()
   await page.goto(origin)
   await page.getByText('750 ml', { exact: true }).waitFor()
+  // Agent opens first when Claude Code is available. The baseline has no such switch.
+  if (!(await page.isVisible('#source'))) await page.click('#sourceMode')
   console.log('Chrome', browser.version(), origin)
   for (const rows of [10, 500, 2000]) {
     const source = String.raw`import SwiftUI

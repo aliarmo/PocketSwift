@@ -47,10 +47,11 @@ In Claude Code, install the plugin, which contains a skill and an MCP server:
 
 Restart Claude Code and say "Use PocketSwift to build a habit tracker". The first use downloads about 200 MB and takes a few minutes.
 
-For Codex, clone the repository and add the MCP server:
+For Codex, install the same plugin from your terminal, then restart Codex:
 
 ```sh
-codex mcp add pocketswift -- node /your/path/PocketSwift/mcp/server.js
+codex plugin marketplace add aliarmo/PocketSwift
+codex plugin add pocketswift@pocketswift
 ```
 
 See the [guide](docs/guide.md#preview-from-your-own-agent).

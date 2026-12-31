@@ -58,6 +58,7 @@ npm start
 | `update_preview` | 编译当前文件并更新预览，返回编译错误、最近一次崩溃，以及你在网页里改过的文件 |
 | `close_preview` | 关闭服务 |
 
+- 其他支持 MCP 的 Agent 可以克隆仓库，把启动命令设为 `node /你的路径/PocketSwift/mcp/server.js`。
 - Swift 源码放在你的工作区里，每个应用一个目录，只编译目录顶层的文件。版本保存在 `~/PocketSwift`，可在网页里点 **Restore** 退回。
 - 对话在原来的 Agent 里进行，网页里的输入框会停用。你仍可以在网页里改代码、拖滑块，下次更新时 Agent 会收到通知。
 - 应用崩溃后告诉 Agent 一声，它会取到错误和崩溃前的操作。

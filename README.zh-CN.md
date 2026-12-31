@@ -48,10 +48,11 @@ Claude Code 安装插件，内含 skill 和 MCP：
 
 重启 Claude Code，然后说“用 PocketSwift 做一个习惯打卡应用”。首次使用会下载约 200 MB，需要几分钟。
 
-Codex 先克隆仓库，再添加 MCP：
+Codex 在终端里安装同一个插件，然后重启 Codex：
 
 ```sh
-codex mcp add pocketswift -- node /你的路径/PocketSwift/mcp/server.js
+codex plugin marketplace add aliarmo/PocketSwift
+codex plugin add pocketswift@pocketswift
 ```
 
 详见[使用指南](docs/guide.zh-CN.md#在自己的-agent-里预览)。

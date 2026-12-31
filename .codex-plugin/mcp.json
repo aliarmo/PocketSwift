@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "pocketswift": {
+      "command": "node",
+      "args": ["./mcp/server.js"],
+      "cwd": "."
+    }
+  }
+}

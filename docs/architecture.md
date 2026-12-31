@@ -36,7 +36,7 @@ PocketSwift has a local Node.js server, a Swift runtime that implements part of 
 | `runtime` | Swift implementation of the supported APIs |
 | `scene` | Rust scene comparison and browser helpers |
 | `agent` | Claude Code and Codex sessions, project files and versions |
-| `mcp`, `skills`, `.claude-plugin` | MCP server, skill and Claude Code plugin |
+| `mcp`, `skills`, `.claude-plugin`, `.codex-plugin` | MCP server, skill, and the plugin manifests for Claude Code and Codex |
 | `native` | Simulator builds, streaming and input |
 | `examples` | Apps that also build in Xcode |
 | `tests`, `bench` | Browser, compiler and simulator checks |

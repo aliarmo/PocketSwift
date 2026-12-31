@@ -55,6 +55,7 @@ Install and sign in to [Claude Code](https://code.claude.com/docs) or [Codex](ht
 | `update_preview` | Builds the current files and updates the preview. Returns build errors, the latest crash and files you changed in the page |
 | `close_preview` | Stops the server |
 
+- For any other agent that supports MCP, clone the repository and use `node /your/path/PocketSwift/mcp/server.js` as the server command.
 - The Swift source stays in your workspace, one directory per app. Only files at its top level are compiled. Versions are kept in `~/PocketSwift`, and **Restore** in the page returns to one.
 - The conversation stays in your agent, so the message box in the page is disabled. You can still edit code and move sliders there. The agent is told at its next update.
 - After a crash, tell your agent. It receives the error and the action before it.

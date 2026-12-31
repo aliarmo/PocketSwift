@@ -1,7 +1,7 @@
 {
   "name": "pocketswift",
   "version": "0.1.0",
-  "description": "Describe an iOS app and use it in the browser. A local, open-source SwiftUI preview built on Swift, Rust and WebAssembly.",
+  "description": "The open-source alternative to the iPhone app preview in OpenAI's Codex Cloud. Describe it, tap it.",
   "keywords": [
     "swiftui",
     "swift",

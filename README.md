@@ -4,8 +4,6 @@
 
 **The open-source alternative to the iPhone app preview in OpenAI's Codex Cloud. Describe it, tap it.**
 
-Supported coding agents: Claude Code and Codex
-
 [![CI](https://github.com/aliarmo/PocketSwift/actions/workflows/ci.yml/badge.svg)](https://github.com/aliarmo/PocketSwift/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Status: alpha](https://img.shields.io/badge/status-alpha-orange.svg)
@@ -18,13 +16,13 @@ Supported coding agents: Claude Code and Codex
 
 </div>
 
-PocketSwift turns SwiftUI into an iPhone app you can use in the browser, on your own computer and without Xcode. Chat with your own coding agent, or bring your own Swift. It compiles to WebAssembly and runs beside the editor.
+PocketSwift turns SwiftUI into an iPhone app you can use in the browser, on your own computer and without Xcode. Let your own coding agent (Claude Code or Codex) write it, or open Swift code you already have. It compiles to WebAssembly and runs beside the editor.
 
 ## Quick start
 
 You need a Mac with Apple silicon, [Node.js](https://nodejs.org) 22+ and Chrome. On Linux, [use Docker](docs/guide.md#docker), which does not include Agent.
 
-1. **Install and start.** The first run downloads about 200 MB.
+1. **Install and start.**
 
    ```sh
    git clone https://github.com/aliarmo/PocketSwift.git
@@ -48,7 +46,7 @@ Just looking? [Download the offline demo](docs/Bloom-Play.zip?raw=true). For oth
                                              Rust scene diff ─► DOM, Canvas, WebGL
 ```
 
-Your app runs in a worker, so an endless loop does not freeze the editor. [Read the architecture](docs/architecture.md).
+Your app runs in a worker, so an endless loop does not freeze the editor. Read the [architecture](docs/architecture.md) and the [implementation and benchmarks (in Chinese)](docs/scene-engine.md).
 
 ## Features
 
@@ -93,11 +91,11 @@ Apple M3 Pro, Chrome 159, 30 December 2026. The iOS comparison is from an [earli
 
 ## What works today
 
-PocketSwift is in alpha and covers a **subset** of SwiftUI. It is best at apps written for it, and Agent knows which APIs it can use. Most existing projects need changes before they compile.
+PocketSwift is in alpha and covers a **subset** of SwiftUI. It works best for apps written from scratch, and Agent knows which APIs it can use. Most existing projects need changes before they compile.
 
 | Area | Status |
 | --- | --- |
-| Layout, text, controls, lists, forms, sheets, navigation, tabs | Supported, with some differences from iOS |
+| Layout, text, controls, lists, forms, sheets, navigation, tabs | Supported, with small differences from iOS |
 | State, Observation, Combine, SwiftData, async tasks | Common uses |
 | Shapes, Canvas, Charts, animation, gestures | Common uses |
 | UIKit, SceneKit, Metal | Small subset |
@@ -113,14 +111,10 @@ What still separates PocketSwift from its goal:
 
 ## Documentation
 
-| | |
-| --- | --- |
-| [Apps made with Agent](examples/Agent/README.md) | Nine generated apps, with the messages that made them |
-| [User guide](docs/guide.md) | Editor, Agent, import limits, export commands, examples |
-| [Architecture](docs/architecture.md) | How source becomes a running preview |
-| [Sharing](docs/sharing.md) | Live controls, embeds and offline files |
-| [Implementation and benchmarks](docs/scene-engine.md) · [Native preview](docs/native-preview.md) | Detailed notes, in Chinese |
-| [Changelog](CHANGELOG.md) | What changed |
+- [Apps made with Agent](examples/Agent/README.md): nine apps and the messages that made them
+- [User guide](docs/guide.md): editor, Agent, import limits, export commands, examples
+- [Implementation and benchmarks](docs/scene-engine.md) (in Chinese) · [Native preview](docs/native-preview.md) (in Chinese) · [Sharing](docs/sharing.md)
+- [Changelog](CHANGELOG.md)
 
 ## Contributing
 

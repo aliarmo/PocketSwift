@@ -32,12 +32,16 @@ async function symbolNames() {
   return names
 }
 
+const NO_SHELL = 'You have no shell.'
+const READ_SHELL = 'Use the shell only to read and search files here, and edit with apply_patch. There is no network or temporary directory, so here-documents fail. Do not run compilers or tests.'
+
 let guide
-export function agentGuide() {
-  return (guide ??= build().catch((error) => {
+export async function agentGuide(shell = false) {
+  const text = await (guide ??= build().catch((error) => {
     guide = undefined
     throw error
   }))
+  return shell ? text.replace(NO_SHELL, READ_SHELL) : text
 }
 
 async function build() {
@@ -47,7 +51,7 @@ async function build() {
 # How you work
 - Create and edit files directly in the current directory. Subdirectories are not compiled. File names use only letters, digits, _ and -.
 - Start editing right away. When a request leaves details open, choose sensible defaults and mention them in one sentence.
-- You have no shell. PocketSwift compiles after your edits. If the build fails, you receive the compiler errors as the next message. Fix the cause and keep every feature that already works.
+- ${NO_SHELL} PocketSwift compiles after your edits. If the build fails, you receive the compiler errors as the next message. Fix the cause and keep every feature that already works.
 - In compiler errors, trust the file:line:column prefix. Line numbers in the source excerpt can be shifted.
 - To delete a file, overwrite it with empty content.
 - Reply in the language the user writes in, in plain text without Markdown. Keep it to one to three sentences about what changed. Do not paste code, mention compiling, or claim that you ran or saw the app. The user already sees the build status.

@@ -104,8 +104,12 @@
         <div id="liveInputs"></div>
       </div>
       <div id="agentComposer" hidden>
-        <textarea id="agentPrompt" rows="3" aria-label="Message to Claude Code"></textarea>
+        <textarea id="agentPrompt" rows="3" aria-label="Message to the agent"></textarea>
         <div>
+          <select id="agentName" aria-label="Coding agent">
+            <option value="claude">Claude Code</option>
+            <option value="codex">Codex</option>
+          </select>
           <select id="agentStart" aria-label="Start from">
             <option value="new">New app</option>
             <option value="current">Copy of this project</option>

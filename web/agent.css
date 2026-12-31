@@ -94,22 +94,24 @@
 }
 #agentComposer > div {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 8px;
 }
+#agentName,
 #agentStart {
   padding: 6px 8px;
   font-size: 13px;
 }
 #agentNote {
-  flex: 1;
+  flex: 1 1 120px;
   margin: 0;
 }
 #agentSend {
   background: #22252a;
   color: white;
 }
-/* Locked while Claude is working or a build is running. */
+/* Locked while the agent is working or a build is running. */
 #livePanel[inert] {
   opacity: 0.45;
 }

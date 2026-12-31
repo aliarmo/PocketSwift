@@ -4,7 +4,7 @@
 
 First public version. Alpha quality.
 
-- Describe an app in **Agent** and use it while Claude Code writes it. Build failures and crashes go back to the same conversation for up to three automatic fixes.
+- Describe an app in **Agent** and use it while your own Claude Code or Codex writes it. Build failures and crashes go back to the same conversation for up to three automatic fixes.
 - Compile a subset of SwiftUI to WebAssembly and run it in the browser, with phone, foldable, tablet and custom sizes.
 - Run the same source in an iOS Simulator, mirror touches and inspect pixel differences on an Apple Silicon Mac.
 - Tune numeric Swift constants with live controls.

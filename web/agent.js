@@ -33,7 +33,7 @@ struct ContentView: View {
 const newId = () =>
   new Date().toISOString().slice(0, 10).replaceAll('-', '') + '-' +
   Array.from(crypto.getRandomValues(new Uint8Array(4)), (n) => n.toString(16).padStart(2, '0')).join('')
-const verbs = { Write: 'Writing', Edit: 'Editing', Read: 'Reading', Glob: 'Looking through files', Grep: 'Searching' }
+const verbs = { Write: 'Writing', Edit: 'Editing', Read: 'Reading', Glob: 'Looking through files', Grep: 'Searching', Delete: 'Deleting', Run: 'Running a command' }
 
 async function post(body) {
   const response = await fetch('/agent', {
@@ -45,14 +45,19 @@ async function post(body) {
   return response
 }
 
-// Chat with the local Claude Code CLI. The host owns files, builds and the
+// Chat with the local Claude Code or Codex CLI. The host owns files, builds and the
 // preview. This module owns the conversation and the repair loop.
 export function agentPanel(host) {
-  const threads = new Map() // draft name → { id, title, messages, started, nodes }
+  const threads = new Map() // draft name → { id, title, messages, agent, started, nodes }
   const log = $('agentLog'), prompt = $('agentPrompt')
   // Start with the conversation unless a link asks for specific source.
   const query = new URLSearchParams(location.search)
-  let visible = host.capability.ready && !query.has('example') && !query.has('repo')
+  // Claude Code is the default. Codex takes over only when it is the one installed.
+  const agents = host.capability, picker = $('agentName')
+  if (!agents.claude.ready && agents.codex.ready) picker.value = 'codex'
+  const selected = () => agents[picker.value]
+  const short = () => (picker.value === 'claude' ? 'Claude' : 'Codex')
+  let visible = selected().ready && !query.has('example') && !query.has('repo')
   let working = false, stopped = false, shown, saveTimer
   let repairs = 0 // Automatic turns since the last message from the user.
   let crash // The newest build crashed while its turn was still running.
@@ -85,7 +90,7 @@ export function agentPanel(host) {
     const crash = text.startsWith(crashReport)
     const node = document.createElement('details')
     const summary = document.createElement('summary'), errors = document.createElement('pre')
-    summary.textContent = (crash ? 'The app crashed.' : 'Build failed.') + ' Asked Claude to fix it.'
+    summary.textContent = (crash ? 'The app crashed.' : 'Build failed.') + ' Asked the agent to fix it.'
     errors.textContent = text.replace(crashReport, '').replace(buildReport, '').trim()
     node.append(summary, errors)
     scroll(() => log.append(node))
@@ -138,13 +143,14 @@ export function agentPanel(host) {
     log.hidden = $('agentComposer').hidden = $('agentNew').hidden = !visible
     $('agentProjects').hidden = !visible || $('agentProjects').options.length < 2
     $('agentStart').hidden = Boolean(current)
-    $('agentNew').disabled = $('agentProjects').disabled = working
+    if (shown !== current && current?.agent) picker.value = current.agent
+    $('agentNew').disabled = $('agentProjects').disabled = picker.disabled = working
     $('agentSend').hidden = working
     $('agentStop').hidden = !working
-    $('agentSend').disabled = prompt.disabled = !host.capability.ready
-    $('agentNote').textContent = host.capability.ready
-      ? working ? 'Claude is working…' : 'Files and messages go to Claude'
-      : host.capability.reason
+    $('agentSend').disabled = prompt.disabled = !selected().ready
+    $('agentNote').textContent = selected().ready
+      ? working ? short() + ' is working…' : 'Files and messages go to ' + short()
+      : selected().reason
     prompt.placeholder = current ? 'What should change?' : 'Describe the iOS app you want…'
     if (shown !== current) {
       if (shown) shown.nodes = [...log.childNodes]
@@ -179,7 +185,7 @@ export function agentPanel(host) {
       const response = await fetch('/agent/projects/' + encodeURIComponent(id))
       if (!response.ok) throw Error(await response.text())
       const saved = await response.json()
-      threads.set(host.open(saved.files, saved), { id, messages: saved.messages, started: true })
+      threads.set(host.open(saved.files, saved), { id, messages: saved.messages, agent: saved.agent ?? 'claude', started: true })
       visible = true
       show()
       await host.run()
@@ -261,7 +267,7 @@ export function agentPanel(host) {
 
   function send() {
     const text = prompt.value.trim()
-    if (!text || working || !host.capability.ready) return
+    if (!text || working || !selected().ready) return
     repairs = 0
     prompt.value = ''
     return converse(text)
@@ -280,6 +286,7 @@ export function agentPanel(host) {
       current = thread()
       if (!current.started) host.rename(title)
       current.started = true
+      current.agent = picker.value
       working = true
       stopped = false
       crash = undefined
@@ -293,7 +300,7 @@ export function agentPanel(host) {
         repairNote(text)
       } else add('user', text)
       while (true) {
-        let { version, error, stopped: ended, build } = await turn({ ...body, id: current.id, files: host.files() })
+        let { version, error, stopped: ended, build } = await turn({ ...body, id: current.id, agent: current.agent, files: host.files() })
         if (build === true && crash) build = crash
         if (error) {
           add('error', error)
@@ -302,10 +309,10 @@ export function agentPanel(host) {
         if (version) versionNote(current.id, version, ended ? 'Stopped' : 'Version ' + version)
         if (stopped || ended || build === true) break
         if (build === undefined) {
-          if (body.auto) add('error', 'Claude made no changes, so the problem is not fixed.')
+          if (body.auto) add('error', short() + ' made no changes, so the problem is not fixed.')
           break
         }
-        // A busy server or lost connection is not something Claude can fix.
+        // A busy server or lost connection is not something the agent can fix.
         if (build instanceof TypeError || (build.status && build.status !== 400)) {
           add('error', 'The preview could not be built: ' + build.message)
           break
@@ -344,6 +351,7 @@ export function agentPanel(host) {
       show()
       if (visible) prompt.focus()
     }
+  picker.onchange = show
   $('agentNew').onclick = () => {
     begin()
     prompt.focus()
@@ -365,7 +373,7 @@ export function agentPanel(host) {
     // earlier automatic fixes did not help. Then leave the decision to them.
     crashed(error) {
       const current = thread()
-      if (!current?.started || !host.capability.ready) return
+      if (!current?.started || !selected().ready) return
       if (working) {
         crash = error
         return
@@ -375,10 +383,12 @@ export function agentPanel(host) {
         return
       }
       const node = add('note', 'The app crashed.'), button = document.createElement('button')
-      button.textContent = 'Fix with Claude'
+      const agent = picker.value
+      button.textContent = 'Fix with ' + short()
       button.onclick = () => {
         if (working || thread() !== current) return
         button.remove()
+        picker.value = agent
         repairs = 0
         converse(report(error), true)
       }

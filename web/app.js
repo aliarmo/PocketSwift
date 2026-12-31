@@ -162,7 +162,7 @@ function busy(flag) {
   $('fold').disabled = flag
   $('restart').disabled = flag || !last
   $('launchControls').querySelector('[data-apply]').disabled=flag
-  // Claude owns the files until its turn ends.
+  // The agent owns the files until its turn ends.
   const locked = Boolean(agent?.working)
   source.readOnly = locked
   $('addFile').disabled = $('fileMenu').disabled = locked
@@ -916,7 +916,7 @@ function showRevision() {
   }
 }
 function openDraft(files, selection = '', repository, standalone = false, saved) {
-  if (agent?.working) throw Error('Stop Claude before opening another project.')
+  if (agent?.working) throw Error('Stop the agent before opening another project.')
   const name = 'Project ' + ++importCount
   drafts.set(name, files)
   scopes.set(name, saved ? 'agent:' + saved.id : 'import:' + Date.now() + ':' + importCount)
@@ -940,7 +940,7 @@ function openDraft(files, selection = '', repository, standalone = false, saved)
   tab(true)
   agent?.show()
 }
-// Replace only what Claude changed. Keep the selected file, preview target and
+// Replace only what the agent changed. Keep the selected file, preview target and
 // storage scope, so @AppStorage values survive each rebuild.
 function applyChanges({ write, remove }) {
   const files = project()

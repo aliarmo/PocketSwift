@@ -43,8 +43,9 @@ export async function playground(t, { native = false, requestOrigins='', sourceC
       POCKET_NATIVE: native ? '1' : '0',
       POCKET_SOURCE_CACHE: sourceCache?'1':'0',
       POCKET_REQUEST_ORIGINS: requestOrigins,
-      // Do not depend on a Claude Code installation on this machine.
+      // Do not depend on an agent installation on this machine.
       POCKET_CLAUDE: process.env.POCKET_CLAUDE || '/nonexistent/claude',
+      POCKET_CODEX: process.env.POCKET_CODEX || '/nonexistent/codex',
     },
     stdio: ['ignore', 'pipe', 'inherit'],
   })

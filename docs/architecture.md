@@ -12,7 +12,7 @@ PocketSwift has a local Node.js server, a Swift runtime that implements part of 
 
 ## Agent
 
-[`agent`](../agent) starts the installed Claude Code CLI in `~/PocketSwift/<project>/App`. It can read, write and search files there and has no shell. Its instructions list the APIs found in the current runtime. When a step finishes, changed files go to the browser and the preview rebuilds. A build failure or crash is sent back to the same session, up to three times per message.
+[`agent`](../agent) starts the installed Claude Code or Codex CLI in `~/PocketSwift/<project>/App`. Claude Code can read, write and search files there and has no shell. Codex uses a shell inside its own sandbox, limited to that directory and system files. The instructions list the APIs found in the current runtime. When a step finishes, changed files go to the browser and the preview rebuilds. A build failure or crash is sent back to the same session, up to three times per message.
 
 ## iOS Simulator
 
@@ -31,7 +31,7 @@ PocketSwift has a local Node.js server, a Swift runtime that implements part of 
 | `web` | Editor, player, import and rendering |
 | `runtime` | Swift implementation of the supported APIs |
 | `scene` | Rust scene comparison and browser helpers |
-| `agent` | Claude Code sessions, project files and versions |
+| `agent` | Claude Code and Codex sessions, project files and versions |
 | `native` | Simulator builds, streaming and input |
 | `examples` | Apps that also build in Xcode |
 | `tests`, `bench` | Browser, compiler and simulator checks |

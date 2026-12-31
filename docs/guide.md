@@ -33,13 +33,16 @@ struct Stamp: View {
 
 The browser build reads these constants from live slots. Moving a control updates the running view without recompiling. The editor, simulator and Xcode export get regular Swift literals. [More examples and limits](sharing.md)
 
-## Build with Claude Code
+## Build with your coding agent
 
-Install and sign in to [Claude Code](https://code.claude.com/docs), then start PocketSwift. Select **Agent** above the editor and describe the app you want. The preview updates whenever Claude finishes a group of files. If a build fails or the running app crashes, the error and the last action return to the same session, with up to three automatic fixes after each message. The last working build stays interactive while a build fails. After hand edits, a crash waits for you to select **Fix with Claude**.
+Install and sign in to [Claude Code](https://code.claude.com/docs) or [Codex](https://developers.openai.com/codex), then start PocketSwift. Select **Agent** above the editor and describe the app you want. Claude Code is the default. If only Codex is installed, it is selected instead. The preview updates whenever the agent finishes a group of files. If a build fails or the running app crashes, the error and the last action return to the same session, with up to three automatic fixes after each message. The last working build stays interactive while a build fails. After hand edits, a crash waits for you to select **Fix with Claude** or **Fix with Codex**.
 
 - Send another message to keep going. Every turn is a version you can **Restore**, and a reload returns to the conversation.
+- Switch between Claude Code and Codex below the message. The project remembers the choice. The new agent gets the end of the conversation as text and reads the current files.
 - Files and conversations are kept in `~/PocketSwift/<project>`, with the Swift sources in `App`. Set `POCKET_AGENT_HOME` to move them.
-- Claude only gets file tools confined to that `App` directory and cannot run commands. Code and messages go to Claude and use your own account's allowance.
+- Claude Code only gets file tools confined to that `App` directory and cannot run commands. Codex reads files through a shell, so its own sandbox limits commands to that directory and system files, without network access.
+- Codex runs without your `config.toml`, so it uses its default model and provider.
+- Code and messages go to the agent you select and use your own account's allowance.
 - This is available only on a loopback address. A different `HOST` or `ORIGIN` turns it off.
 
 ## Check against iOS

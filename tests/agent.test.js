@@ -5,19 +5,21 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { claudeArgs, claudeEvents } from '../agent/claude.js'
+import { codexArgs, codexEvents } from '../agent/codex.js'
 import { agentGuide } from '../agent/guide.js'
 import { playground } from './playground.js'
 
-async function agentHome(t) {
+async function agentHome(t, commands = {}) {
   const home = await mkdtemp(join(tmpdir(), 'pocket-agent-'))
   const before = { ...process.env }
   Object.assign(process.env, {
     POCKET_AGENT_HOME: home,
     POCKET_CLAUDE: fileURLToPath(new URL('fixtures/fake-claude.mjs', import.meta.url)),
     CLAUDECODE: '1',
+    ...commands,
   })
   t.after(async () => {
-    for (const name of ['POCKET_AGENT_HOME', 'POCKET_CLAUDE', 'CLAUDECODE'])
+    for (const name of ['POCKET_AGENT_HOME', 'POCKET_CLAUDE', 'POCKET_CODEX', 'CLAUDECODE'])
       if (before[name] === undefined) delete process.env[name]
       else process.env[name] = before[name]
     await rm(home, { recursive: true, force: true })
@@ -45,6 +47,106 @@ test('Claude output becomes ordered events without repeating text', () => {
   assert.ok(args.includes('--restricted'))
   assert.equal(args[args.indexOf('--tools') + 1], 'Read,Write,Edit,Glob,Grep')
   assert.deepEqual(args.slice(-2), ['--resume', 'abc'])
+})
+
+test('Codex output becomes the same events and its shell stays confined', async () => {
+  const event = (value) => codexEvents(JSON.stringify(value))
+  assert.deepEqual(codexEvents('plain diagnostics'), [])
+  assert.deepEqual(event({ type: 'error', message: 'Reconnecting' }), [])
+  assert.deepEqual(event({ type: 'item.completed', item: { id: '1', type: 'reasoning', text: 'x' } }), [])
+  assert.deepEqual(event({ type: 'item.completed', item: { id: '1', type: 'agent_message', text: 'Hi' } }), [{ type: 'text', start: true, text: 'Hi' }])
+  assert.deepEqual(
+    event({ type: 'item.completed', item: { id: '1', type: 'file_change', status: 'completed', changes: [{ path: '/a/App.swift', kind: 'update' }, { path: '/a/B.swift', kind: 'add' }] } }),
+    [
+      { type: 'tool', id: '1:0', name: 'Edit', file: 'App.swift' },
+      { type: 'tool', id: '1:1', name: 'Write', file: 'B.swift' },
+      { type: 'tool-end', id: '1:0', ok: true },
+      { type: 'tool-end', id: '1:1', ok: true },
+      { type: 'step' },
+    ],
+  )
+  assert.equal(event({ type: 'turn.failed', error: { message: 'Usage limit' } })[0].error, 'Usage limit')
+  const guide = await agentGuide(true)
+  assert.ok(!guide.includes('You have no shell') && guide.includes('apply_patch'))
+  const args = codexArgs(guide, 'abc')
+  assert.deepEqual(args.slice(0, 3), ['exec', 'resume', 'abc'])
+  // Personal settings may turn the sandbox off, and --sandbox would replace the profile.
+  for (const flag of ['--ignore-user-config', '--strict-config', 'default_permissions="pocket"', 'approval_policy="never"',
+    'permissions.pocket.network.enabled=false',
+    'permissions.pocket.filesystem={":minimal"="read",":tmpdir"="deny",":slash_tmp"="deny",":workspace_roots"={"."="write"}}'])
+    assert.ok(args.includes(flag), flag)
+  assert.ok(!args.some((arg) => /^(?:--sandbox|-s$|--dangerously)|sandbox_mode/.test(arg)))
+})
+
+const fakeCodex = fileURLToPath(new URL('fixtures/fake-codex.mjs', import.meta.url))
+test('a project can move between Claude Code and Codex', { timeout: 120000 }, async (t) => {
+  const { home, calls } = await agentHome(t, { POCKET_CODEX: fakeCodex })
+  const codexCalls = async () => (await readFile(join(home, 'codex.jsonl'), 'utf8')).trim().split('\n').map(JSON.parse)
+  const { page, see, origin, ready } = await playground(t)
+  await page.goto(origin)
+  await ready()
+  const ask = async (text) => {
+    await page.fill('#agentPrompt', text)
+    await page.getByRole('button', { name: 'Send', exact: true }).click()
+  }
+  const idle = () => page.waitForFunction(() => !document.querySelector('#agentSend').hidden)
+  assert.equal(await page.inputValue('#agentName'), 'claude')
+  // The widest composer still fits a phone.
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.getByRole('button', { name: 'Code', exact: true }).click()
+  await page.locator('#agentPrompt').waitFor()
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 390)
+  await page.setViewportSize({ width: 1380, height: 960 })
+  await ask('Please remove badge')
+  await see('No badge')
+  await idle()
+
+  await page.selectOption('#agentName', 'codex')
+  await page.getByText('Files and messages go to Codex', { exact: true }).waitFor()
+  await ask('Take over')
+  await see('Codex was here')
+  await idle()
+  await page.getByText('Editing App.swift ✓', { exact: true }).waitFor()
+  await ask('Once more')
+  await see('Codex again')
+  await idle()
+  const [first, second] = await codexCalls()
+  assert.equal(first.resume, null)
+  assert.match(first.prompt, /User: Please remove badge[^]*Take over/)
+  assert.ok(second.resume)
+  assert.equal((await calls()).length, 1)
+
+  // A reload keeps the agent of the project.
+  await page.reload()
+  await see('Codex again')
+  assert.equal(await page.inputValue('#agentName'), 'codex')
+  await ask('Go over the limit')
+  await page.locator('#agentLog .error', { hasText: 'Usage limit' }).waitFor()
+  await idle()
+
+  await page.selectOption('#agentName', 'claude')
+  await ask('Just answer')
+  await idle()
+  assert.equal((await calls()).at(-1).resume, null)
+
+  const id = new URL(page.url()).searchParams.get('agent')
+  const response = await fetch(origin + '/agent', {
+    method: 'POST', headers: { origin, 'content-type': 'application/json' },
+    body: JSON.stringify({ id, agent: 'constructor', prompt: 'x', files: [] }),
+  })
+  assert.equal(response.status, 400)
+})
+
+test('Codex is selected when Claude Code is not installed', { timeout: 60000 }, async (t) => {
+  await agentHome(t, { POCKET_CLAUDE: '/nonexistent/claude', POCKET_CODEX: fakeCodex })
+  const { page, origin, ready } = await playground(t)
+  await page.goto(origin)
+  await ready()
+  assert.equal(await page.inputValue('#agentName'), 'codex')
+  assert.ok(await page.locator('#agentPrompt').isEnabled())
+  await page.selectOption('#agentName', 'claude')
+  assert.ok(await page.locator('#agentPrompt').isDisabled())
+  await page.getByText(/^Install Claude Code/).waitFor()
 })
 
 test('the guide lists APIs from the installed runtime', async () => {

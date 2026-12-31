@@ -4,11 +4,12 @@
 
 **OpenAI Codex Cloud 的 iPhone 应用预览，开源替代。说出来，就能点。**
 
+
 [![CI](https://github.com/aliarmo/PocketSwift/actions/workflows/ci.yml/badge.svg)](https://github.com/aliarmo/PocketSwift/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Status: alpha](https://img.shields.io/badge/status-alpha-orange.svg)
 
-![用一句话让 Claude Code 写出习惯打卡应用，然后直接在浏览器里操作](docs/agent.webp)
+![用一句话让 coding agent 写出习惯打卡应用，然后直接在浏览器里操作](docs/agent.webp)
 
 <sub>一次真实会话，从发送到完成共 55 秒，等待过程已加速。</sub>
 
@@ -16,13 +17,13 @@
 
 </div>
 
-PocketSwift 把 SwiftUI 变成能在浏览器里操作的 iPhone 应用，在你自己的 Mac 上运行，不需要 Xcode。你可以让自己的 [Claude Code](https://code.claude.com/docs) 来写，也可以打开已有的 Swift 代码。代码会编译成 WebAssembly，在编辑器旁边直接运行。
+PocketSwift 把 SwiftUI 变成能在浏览器里操作的 iPhone 应用，在你自己的电脑上运行，不需要 Xcode。你可以让自己的 coding agent（claude code，codex） 来写，也可以打开已有的 Swift 代码。代码会编译成 WebAssembly，在编辑器旁边直接运行。
 
 ## 快速开始
 
-需要 Apple 芯片的 Mac、[Node.js](https://nodejs.org) 22+ 和 Chrome。
+需要 Apple 芯片的 Mac、[Node.js](https://nodejs.org) 22+ 和 Chrome。Linux 上可以[用 Docker 运行](docs/guide.zh-CN.md#安装与运行边界)，不含 Agent。
 
-1. **安装并启动。** 首次运行会下载约 200 MB。
+1. **安装并启动。** 
 
    ```sh
    git clone https://github.com/aliarmo/PocketSwift.git
@@ -31,15 +32,15 @@ PocketSwift 把 SwiftUI 变成能在浏览器里操作的 iPhone 应用，在你
    npm start
    ```
 
-2. **做一个应用。** 打开终端里显示的地址，在 **Agent** 里描述你想要的应用。没有 Claude Code？选一个示例，或者打开自己的 Swift 文件。
+2. **做一个应用。** 打开终端里显示的地址，在 **Agent** 里描述你想要的应用。可以在输入框下方切换 Agent。没有 Agent？选一个示例，或者打开自己的 Swift 文件。
 3. **直接用。** 在预览里点击、输入、滚动。想改哪里，再发一条消息。
 
-只想看看？[下载离线试玩包](docs/Bloom-Play.zip?raw=true)。Linux 和其他选项见[安装说明](docs/guide.zh-CN.md#安装与运行边界)。
+只想看看？[下载离线试玩包](docs/Bloom-Play.zip?raw=true)。其他选项见[安装说明](docs/guide.zh-CN.md#安装与运行边界)。
 
 ## 工作原理
 
 ```text
- 描述 ─► Claude Code ─► Swift 源码 ─► swiftc ─► WebAssembly ─► 浏览器 Worker
+ 描述 ─► 你的 Agent  ─► Swift 源码 ─► swiftc ─► WebAssembly ─► 浏览器 Worker
               ▲                         │                          │
               └──── 编译错误、崩溃 ─────┴──────────────────────────┤
                                                                    ▼
@@ -50,7 +51,7 @@ PocketSwift 把 SwiftUI 变成能在浏览器里操作的 iPhone 应用，在你
 
 ## 功能
 
-- **对话生成应用。** 描述想要的界面，再继续修改。编译错误和崩溃会自动交给 Claude，最多自动修 3 次。每一轮都能恢复。
+- **和自己的 coding agent 对话。** 可以随时切换。描述想要的界面，再继续修改。编译错误和崩溃会自动交给 Agent，最多自动修 3 次。每一轮都能恢复。
 - **是真的应用，不是图片。** 点击、输入、滚动、弹窗、导航和动画都由编译后的 Swift 执行。
 - **手机、平板、折叠屏。** 可以旋转、折叠，也可以自定义尺寸。
 - **打开自己的代码。** 支持 Swift 文件、文件夹和源码 ZIP。
@@ -66,14 +67,14 @@ PocketSwift 把 SwiftUI 变成能在浏览器里操作的 iPhone 应用，在你
 | | PocketSwift | Codex Cloud 的 iPhone 预览 |
 | --- | --- | --- |
 | 开源 | 是，MIT | 否 |
-| 价格 | 免费，Agent 用你自己的 Claude Code 账号 | 需要 ChatGPT Plus、Pro 或 Business，每月 20 美元起 |
-| 在哪里编译 | 你自己的 Mac | OpenAI 管理的云端电脑 |
-| 谁来写 Swift | 你自己或 Claude Code | Codex |
+| 价格 | 免费，Agent 用你自己的 coding agent 账号 | 需要 ChatGPT Plus、Pro 或 Business，每月 20 美元起 |
+| 在哪里编译 | 你自己的电脑 | OpenAI 管理的云端电脑 |
+| 谁来写 Swift | 你自己或你的 coding agent | OpenAI 的云端 Agent |
 | SwiftUI | 一个子集，编译成 WebAssembly | 一个子集，编译成 WebAssembly |
 | 手机、平板、折叠屏 | 支持 | 支持 |
 | 导出 Xcode 工程 | 支持 | 支持 |
 | 和 iOS 模拟器并排对照 | 内置 | 官方资料未提及 |
-| 在手机上打开实时预览 | [还不支持](#路线图) | 支持，通过私有链接 |
+| 在手机上打开实时预览 | 不支持 | 支持，通过私有链接 |
 
 Codex Cloud 的信息来自 [OpenAI 帮助文档](https://help.openai.com/en/articles/20001545-using-codex-cloud)和官方预览插件 0.2.25，截至 2026 年 12 月。
 
@@ -104,12 +105,10 @@ PocketSwift 还是 alpha 版，覆盖 SwiftUI 的**一个子集**，最适合从
 
 离目标还差这些：
 
-1. **在手机上打开。** 通过私有链接访问实时预览，支持扫码和一次性密钥。目前实时预览只适合在运行它的电脑上使用。
-2. **让更多已有项目不改代码就能编译。** 每个版本公布通过率。
-3. **补齐缺失的 API。** 先做 `phaseAnimator`、自定义 `AnyTransition.modifier` 和 `UITextChecker`。Core ML 和 Core Image 目前要用 iOS 模拟器。
-4. **更接近 iOS。** 继续缩小布局和控件上的差异。
-5. **支持更大的工程。** SwiftPM、CocoaPods 和多 target 目前支持有限，或需要手动处理。
-6. **在 Linux 上构建。** 验证 Linux 和 Docker 构建。
+1. **让更多已有项目不改代码就能编译。** 每个版本公布通过率。
+2. **补齐缺失的 API。** 先做 `phaseAnimator`、自定义 `AnyTransition.modifier` 和 `UITextChecker`。Core ML 和 Core Image 目前要用 iOS 模拟器。
+3. **更接近 iOS。** 继续缩小布局和控件上的差异。
+4. **支持更大的工程。** SwiftPM、CocoaPods 和多 target 目前支持有限，或需要手动处理。
 
 ## 文档
 

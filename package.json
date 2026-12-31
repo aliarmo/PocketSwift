@@ -11,6 +11,7 @@
     "rust",
     "ios-simulator",
     "claude-code",
+    "codex",
     "developer-tools"
   ],
   "type": "module",

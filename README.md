@@ -4,11 +4,13 @@
 
 **The open-source alternative to the iPhone app preview in OpenAI's Codex Cloud. Describe it, tap it.**
 
+Supported coding agents: Claude Code and Codex
+
 [![CI](https://github.com/aliarmo/PocketSwift/actions/workflows/ci.yml/badge.svg)](https://github.com/aliarmo/PocketSwift/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Status: alpha](https://img.shields.io/badge/status-alpha-orange.svg)
 
-![Claude Code writes a habit tracker from one sentence, then the app is used in the browser](docs/agent.webp)
+![A coding agent writes a habit tracker from one sentence, then the app is used in the browser](docs/agent.webp)
 
 <sub>One real session, 55 seconds from prompt to finished turn. The wait is sped up.</sub>
 
@@ -16,11 +18,11 @@
 
 </div>
 
-PocketSwift turns SwiftUI into an iPhone app you can use in the browser, on your own Mac and without Xcode. Describe the app to your own [Claude Code](https://code.claude.com/docs), or bring your own Swift. It compiles to WebAssembly and runs beside the editor.
+PocketSwift turns SwiftUI into an iPhone app you can use in the browser, on your own computer and without Xcode. Chat with your own coding agent, or bring your own Swift. It compiles to WebAssembly and runs beside the editor.
 
 ## Quick start
 
-You need a Mac with Apple silicon, [Node.js](https://nodejs.org) 22+ and Chrome.
+You need a Mac with Apple silicon, [Node.js](https://nodejs.org) 22+ and Chrome. On Linux, [use Docker](docs/guide.md#docker), which does not include Agent.
 
 1. **Install and start.** The first run downloads about 200 MB.
 
@@ -31,15 +33,15 @@ You need a Mac with Apple silicon, [Node.js](https://nodejs.org) 22+ and Chrome.
    npm start
    ```
 
-2. **Make an app.** Open the address it prints and describe your app in **Agent**. No Claude Code? Pick an example or open your own Swift files.
+2. **Make an app.** Open the address it prints and describe your app in **Agent**. You can switch agents below the message. No agent? Pick an example or open your own Swift files.
 3. **Use it.** Tap, type and scroll in the preview. Send another message to change it.
 
-Just looking? [Download the offline demo](docs/Bloom-Play.zip?raw=true). For Linux and other options, see the [setup guide](docs/guide.md#setup-and-scope).
+Just looking? [Download the offline demo](docs/Bloom-Play.zip?raw=true). For other options, see the [setup guide](docs/guide.md#setup-and-scope).
 
 ## How it works
 
 ```text
- prompt ─► Claude Code ─► Swift files ─► swiftc ─► WebAssembly ─► browser worker
+ prompt ─► your agent  ─► Swift files ─► swiftc ─► WebAssembly ─► browser worker
                 ▲                          │                          │
                 └── build errors, crashes ─┴──────────────────────────┤
                                                                       ▼
@@ -50,7 +52,7 @@ Your app runs in a worker, so an endless loop does not freeze the editor. [Read 
 
 ## Features
 
-- **Chat to app.** Describe a screen and keep refining it. Build errors and crashes go back to Claude for up to three automatic fixes. Every turn can be restored.
+- **Chat with your own coding agent.** Switch agents at any time. Describe a screen and keep refining it. Build errors and crashes go back to your agent for up to three automatic fixes. Every turn can be restored.
 - **A real app, not a picture.** Taps, typing, scrolling, sheets, navigation and animation run in compiled Swift.
 - **Phone, tablet and foldable.** Rotate, fold or set a custom size.
 - **Your own source.** Open a Swift file, a folder or a source ZIP.
@@ -66,14 +68,14 @@ Your app runs in a worker, so an endless loop does not freeze the editor. [Read 
 | | PocketSwift | iPhone preview in Codex Cloud |
 | --- | --- | --- |
 | Open source | Yes, MIT | No |
-| Price | Free. Agent uses your own Claude Code account | ChatGPT Plus, Pro or Business, from $20 a month |
-| Builds on | Your own Mac | OpenAI-managed computers |
-| Who writes the Swift | You or Claude Code | Codex |
+| Price | Free. Agent uses your own coding agent account | ChatGPT Plus, Pro or Business, from $20 a month |
+| Builds on | Your own computer | OpenAI-managed computers |
+| Who writes the Swift | You or your coding agent | OpenAI's cloud agent |
 | SwiftUI | A subset, compiled to WebAssembly | A subset, compiled to WebAssembly |
 | Phone, tablet and foldable | Yes | Yes |
 | Xcode project | Yes | Yes |
 | Side by side with the iOS Simulator | Built in | Not documented |
-| Live preview on your phone | [Not yet](#roadmap) | Yes, through a private link |
+| Live preview on your phone | No | Yes, through a private link |
 
 Codex Cloud details are from [OpenAI's help page](https://help.openai.com/en/articles/20001545-using-codex-cloud) and its preview plugin 0.2.25, December 2026.
 
@@ -104,12 +106,10 @@ PocketSwift is in alpha and covers a **subset** of SwiftUI. It is best at apps w
 
 What still separates PocketSwift from its goal:
 
-1. **Open it on your phone.** A live preview behind a private link, with a QR code and a one-time key. Today the live preview is meant for the computer it runs on.
-2. **Compile more unmodified apps.** Publish the pass rate for each release.
-3. **Fill in missing APIs.** `phaseAnimator`, custom `AnyTransition.modifier` and `UITextChecker` first. Core ML and Core Image need the iOS Simulator for now.
-4. **Match iOS more closely.** Reduce the remaining layout and control differences.
-5. **Handle larger projects.** SwiftPM packages, CocoaPods and several targets are limited or manual today.
-6. **Build on Linux.** Verify the Linux and Docker builds.
+1. **Compile more unmodified apps.** Publish the pass rate for each release.
+2. **Fill in missing APIs.** `phaseAnimator`, custom `AnyTransition.modifier` and `UITextChecker` first. Core ML and Core Image need the iOS Simulator for now.
+3. **Match iOS more closely.** Reduce the remaining layout and control differences.
+4. **Handle larger projects.** SwiftPM packages, CocoaPods and several targets are limited or manual today.
 
 ## Documentation
 

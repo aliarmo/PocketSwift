@@ -1,18 +1,8 @@
-import { spawn } from 'node:child_process'
 import { basename } from 'node:path'
+import { checkCommand, runTurn } from './run.js'
 
 // POCKET_CLAUDE replaces the command in tests and unusual installations.
 const command = () => process.env.POCKET_CLAUDE || 'claude'
-const TURN_LIMIT = 30 * 60 * 1000
-
-// Never look like a nested session when the server itself was started by
-// Claude Code. The CLI keeps using the login it already has.
-function environment() {
-  const env = { ...process.env }
-  for (const name of ['CLAUDECODE', 'CLAUDE_CODE_ENTRYPOINT', 'CLAUDE_CODE_SESSION', 'CLAUDE_CODE_PARENT_SESSION'])
-    delete env[name]
-  return env
-}
 
 // File tools only, confined to the working directory. No shell, network
 // tools, MCP servers, hooks or personal instructions.
@@ -76,57 +66,13 @@ export function claudeEvents(line) {
   return []
 }
 
-// Resolves with the final result event and never rejects.
-export function runClaude({ cwd, guide, session, prompt, onEvent, signal }) {
-  return new Promise((resolve) => {
-    let result, spawnError, buffer = '', stderr = '', force
-    const child = spawn(command(), claudeArgs(guide, session), { cwd, env: environment(), stdio: 'pipe' })
-    const stop = () => {
-      child.kill('SIGTERM')
-      force ??= setTimeout(() => child.kill('SIGKILL'), 3000)
-    }
-    const limit = setTimeout(stop, TURN_LIMIT)
-    if (signal.aborted) stop()
-    else signal.addEventListener('abort', stop, { once: true })
-    const read = (line) => {
-      for (const event of claudeEvents(line)) {
-        if (event.type === 'result') result = event
-        else onEvent(event)
-      }
-    }
-    child.stdout.setEncoding('utf8').on('data', (chunk) => {
-      const lines = (buffer + chunk).split('\n')
-      buffer = lines.pop()
-      lines.forEach(read)
-    })
-    child.stderr.setEncoding('utf8').on('data', (chunk) => (stderr = (stderr + chunk).slice(-4000)))
-    child.on('error', (error) => (spawnError = error))
-    child.stdin.on('error', () => {}) // The process may exit before reading.
-    child.stdin.end(prompt)
-    child.on('close', (code) => {
-      clearTimeout(limit)
-      clearTimeout(force)
-      signal.removeEventListener('abort', stop)
-      read(buffer)
-      resolve(result ?? {
-        type: 'result',
-        error: spawnError?.message || stderr.trim() || 'Claude Code exited with code ' + code + '.',
-      })
-    })
-  })
-}
-
-// Older versions cannot confine the file tools. Do not fall back to them.
-export function checkClaude() {
-  return new Promise((resolve) => {
-    let help = ''
-    const child = spawn(command(), ['--help'], { env: environment(), stdio: ['ignore', 'pipe', 'ignore'], timeout: 15000 })
-    child.on('error', () =>
-      resolve({ ready: false, reason: 'Install Claude Code, sign in with claude, then restart PocketSwift.' }))
-    child.stdout.setEncoding('utf8').on('data', (chunk) => (help += chunk))
-    child.on('close', () =>
-      resolve(['--restricted', '--safe-mode', '--permission-prompts'].every((flag) => help.includes(flag))
-        ? { ready: true }
-        : { ready: false, reason: 'Update Claude Code with claude update, then restart PocketSwift.' }))
-  })
+export const claude = {
+  name: 'Claude Code',
+  run: ({ guide, session, ...turn }) =>
+    runTurn({ ...turn, name: 'Claude Code', command: command(), args: claudeArgs(guide, session), events: claudeEvents }),
+  check: () => checkCommand({
+    command: command(), args: ['--help'], flags: ['--restricted', '--safe-mode', '--permission-prompts'],
+    install: 'Install Claude Code, sign in with claude, then restart PocketSwift.',
+    update: 'Update Claude Code with claude update, then restart PocketSwift.',
+  }),
 }

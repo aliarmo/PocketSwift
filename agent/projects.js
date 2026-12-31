@@ -3,7 +3,7 @@ import { homedir } from 'node:os'
 import { join } from 'node:path'
 import { fileLabel, validate } from '../web/project.js'
 
-// <home>/<id>/App holds the plain files Claude can edit. The conversation,
+// <home>/<id>/App holds the plain files the agent can edit. The conversation,
 // the complete project and its versions stay outside that directory.
 const home = () => process.env.POCKET_AGENT_HOME || join(homedir(), 'PocketSwift')
 const editable = /^(?!\.)[^/]+\.(?:swift|metal|json|csv|txt|md|markdown|plist|xcstrings)$/
@@ -41,7 +41,7 @@ export async function openProject(id) {
     root, dir, state, exists, version,
     get files() { return files },
     // The editor is the source of truth between turns. Returns the names that
-    // differ from what Claude last saw.
+    // differ from what the agent last saw.
     async save(next) {
       validate(next)
       await mkdir(join(root, 'versions'), { recursive: true })
@@ -62,7 +62,7 @@ export async function openProject(id) {
       const current = new Set(next.map(fileLabel))
       return [...names, ...[...seen.keys()].filter((name) => !current.has(name))]
     },
-    // Merge Claude's edits into the project and report what the editor needs.
+    // Merge the agent's edits into the project and report what the editor needs.
     async collect() {
       const entries = await readdir(dir, { withFileTypes: true })
       const sources = new Map()

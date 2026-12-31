@@ -36,13 +36,16 @@ npm start
 
 想看细节可以选 100% 或 125%。如果设备超出可见区域，点 **Pan** 后拖动画面，触摸不会传给应用。再点一次或按 Esc 回到操作模式。试试[折叠横屏](http://127.0.0.1:4173/?example=Closet&device=foldable&fold=folded&orientation=landscapeLeft)，展开后再旋转。Swift 代码可以用 `@Environment(\.horizontalSizeClass)`、`displayScale`、`UIScreen` 和 `UIDevice` 读取对应参数。
 
-## 用 Claude Code 对话开发
+## 和你的编程 Agent 对话开发
 
-先装好并登录 [Claude Code](https://code.claude.com/docs)，再启动 PocketSwift。点编辑器上方的 **Agent**，描述想要的应用。Claude 每写完一批文件，预览就会自动更新。编译失败、启动失败或运行中崩溃时，会把错误和崩溃前的操作发回同一会话，每条消息之后最多自动修 3 次。编译失败期间保留上一版可操作画面。如果你手动改过代码，崩溃后要点 **Fix with Claude** 才会修。
+先装好并登录 [Claude Code](https://code.claude.com/docs) 或 [Codex](https://developers.openai.com/codex)，再启动 PocketSwift。点编辑器上方的 **Agent**，描述想要的应用。默认用 Claude Code，如果只装了 Codex 就选 Codex。Agent 每写完一批文件，预览就会自动更新。编译失败、启动失败或运行中崩溃时，会把错误和崩溃前的操作发回同一会话，每条消息之后最多自动修 3 次。编译失败期间保留上一版可操作画面。如果你手动改过代码，崩溃后要点 **Fix with Claude** 或 **Fix with Codex** 才会修。
 
 - 接着发消息就能继续修改。每轮都有版本，可点 **Restore** 退回。刷新页面后对话仍可继续。
+- 在输入框下方切换 Claude Code 和 Codex，项目会记住选择。切换后，新的 Agent 会收到最近的对话文字，并重新读取当前文件。
 - 文件和对话记录保存在 `~/PocketSwift/<项目>`，其中 `App` 目录是 Swift 源码。可用 `POCKET_AGENT_HOME` 改位置。
-- Claude 只有读写文件的工具，且限于该项目的 `App` 目录，不能执行命令。代码和消息会发给 Claude，并使用你自己账号的额度。
+- Claude Code 只有读写文件的工具，且限于该项目的 `App` 目录，不能执行命令。Codex 要通过 shell 读文件，由它自带的沙箱把命令限制在该目录和系统文件内，不能联网。
+- Codex 运行时不读取你的 `config.toml`，所以用的是默认模型和服务商。
+- 代码和消息会发给你选的 Agent，并使用你自己账号的额度。
 - 只在本机地址启动时可用。`HOST` 或 `ORIGIN` 指向其他地址时会关闭。
 
 ## 给 Swift 常量加滑块

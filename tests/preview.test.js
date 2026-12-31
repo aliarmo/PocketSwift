@@ -26,8 +26,9 @@ test('Swift → WASI → interactive preview and portable exports', { timeout: 1
     PORT: String(port),
     ORIGIN: origin,
     HOST: '127.0.0.1',
-    // Do not depend on a Claude Code installation on this machine.
+    // Do not depend on an agent installation on this machine.
     POCKET_CLAUDE: process.env.POCKET_CLAUDE || '/nonexistent/claude',
+    POCKET_CODEX: process.env.POCKET_CODEX || '/nonexistent/codex',
     OPENAI_API_KEY: 'test-only',
     OPENAI_BASE_URL: 'http://127.0.0.1:' + mock.address().port,
   }

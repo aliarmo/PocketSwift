@@ -30,7 +30,7 @@ PocketSwift 把 SwiftUI 编译成 WebAssembly，在编辑器旁边直接运行�
 
 ## 快速开始
 
-需要 Apple 芯片的 Mac、[Node.js](https://nodejs.org) 20+、Chrome 和 [Claude Code](https://code.claude.com/docs)，不需要 Xcode。
+需要 Apple 芯片的 Mac、[Node.js](https://nodejs.org) 22+ 和 Chrome，不需要 Xcode。只有 Agent 需要 [Claude Code](https://code.claude.com/docs)，自己写 Swift 或运行示例都不需要它。
 
 ```sh
 git clone https://github.com/aliarmo/PocketSwift.git
@@ -39,7 +39,7 @@ npm ci
 npm start    # 首次运行会下载约 200 MB
 ```
 
-打开终端里显示的地址，描述你想要的应用。
+打开终端里显示的地址，在 **Agent** 里描述你想要的应用，或者先选一个示例。
 
 只想看看？[下载离线试玩包](docs/Bloom-Play.zip?raw=true)。Linux 和其他选项见[安装说明](docs/guide.zh-CN.md#安装与运行边界)。
 
@@ -53,7 +53,7 @@ npm start    # 首次运行会下载约 200 MB
 
 PocketSwift 还是 alpha 版。它用自己的运行时实现了 SwiftUI 的**一个子集**，最适合从零开始写的应用。Agent 会拿到支持的 API 清单，并被要求只在这个范围内写代码。
 
-已有项目往往需要修改。我们原样编译了 [Hacking with Swift](https://github.com/twostraws/HackingWithSwift) 的 17 个教程应用，**17 个里有 6 个编译通过**（2026 年 12 月 30 日）。这里只检查编译。
+多数已有项目需要修改才能编译。
 
 | 范围 | 状态 |
 | --- | --- |

@@ -30,7 +30,7 @@ PocketSwift compiles SwiftUI to WebAssembly and runs it beside your editor. Chat
 
 ## Quick start
 
-You need a Mac with Apple silicon, [Node.js](https://nodejs.org) 20+, Chrome and [Claude Code](https://code.claude.com/docs). No Xcode.
+You need a Mac with Apple silicon, [Node.js](https://nodejs.org) 22+ and Chrome. No Xcode. [Claude Code](https://code.claude.com/docs) is only needed for Agent. You can write Swift and run the examples without it.
 
 ```sh
 git clone https://github.com/aliarmo/PocketSwift.git
@@ -39,7 +39,7 @@ npm ci
 npm start    # the first run downloads about 200 MB
 ```
 
-Open the address it prints and describe your app.
+Open the address it prints. Describe your app in **Agent**, or pick an example.
 
 Just looking? [Download the offline demo](docs/Bloom-Play.zip?raw=true). For Linux and other options, see the [setup guide](docs/guide.md#setup-and-scope).
 
@@ -53,7 +53,7 @@ Choose **Compare** to run both. The [sample report](docs/iOS-Compare.zip?raw=tru
 
 PocketSwift is alpha software. It implements a **subset** of SwiftUI with its own runtime, so it is best at apps written for it. Agent is given the list of supported APIs and told to stay within it.
 
-Existing projects often need changes. We tried 17 tutorial apps from [Hacking with Swift](https://github.com/twostraws/HackingWithSwift) without editing them. **6 of 17 compiled** (30 December 2026). This checks compilation only.
+Most existing projects need changes before they compile.
 
 | Area | Status |
 | --- | --- |

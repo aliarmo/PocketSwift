@@ -1959,13 +1959,13 @@ form[hidden] + small {
   color: #babac0;
 }
 #screen [data-view='sectionHeader'] {
-  margin: min(7px,var(--section-spacing,14px)) 0 max(-7px,calc(-1 * var(--section-spacing,14px)));
+  margin-bottom: calc(-1 * max(0px, var(--section-spacing,35px) - 5px));
   font-weight: 600;
 }
 #screen :is([data-view=sectionHeader],[data-view=sectionFooter]) > [data-view=geometry] {min-height:26px}
 #screen [data-view=picker] {min-width:0;max-width:100%;text-overflow:ellipsis}
 #screen [data-view='sectionFooter'] {
-  margin-top: -7px;
+  margin-top: calc(-1 * max(0px, var(--section-spacing,35px) - 7px));
 }
 /* A modifier around the whole section puts the header and cells in the
    same wrapper, outside the List's inter-row spacing. */
@@ -2019,7 +2019,7 @@ form[hidden] + small {
   min-height: 46px;
   text-align: start;
 }
-#screen [data-view='section']:has(> [data-row-background]:only-child) {background:transparent}
+#screen [data-view='section']:has(> [data-row-background]:only-child, > [data-effect]:only-child > [data-row-background]) {background:transparent}
 #screen [data-view='section'] > [data-row-background] {
   margin-inline:-16px;
   padding:9px 16px;
@@ -2223,6 +2223,12 @@ form[hidden] + small {
 #screen [data-bar='title'] {
   order: -1;
 }
+/* A large title keeps its place below an empty navigation bar row. */
+#screen [data-view='page']:not(:has(> [data-bar='top'])) > [data-bar='title'] {
+  margin-top:56px;
+}
+#screen [data-bar='title'] [data-view='text'] {line-height:1.2}
+#screen [data-view='page']:has(> [data-bar='title']) [data-view='list'] {padding-top:0!important}
 #screen [data-effect='commands'] {
   display: none !important;
 }
@@ -2503,6 +2509,13 @@ form[hidden] + small {
    Keep the navigation controls reachable without horizontal scrolling. */
 #screen [data-view='sheet'] > [data-view='minimum']:has(> [data-view='navigation']) {
   min-width: 0 !important;
+}
+/* Navigation content in a sheet brings its own margins, as on iOS. */
+#screen [data-presentation='sheet']:has(> [data-view='navigation'],> * > [data-view='navigation'],> * > * > [data-view='navigation']) {
+  padding: 14px 0 0;
+}
+#screen [data-presentation='sheet']:has(> [data-view='navigation']):not([data-edge],:has([data-under-top])) {
+  padding-top: 14px!important;
 }
 #screen [data-view='sheet']:has([data-view='list'][data-style='form']) {
   background: var(--grouped,#f2f2f7);
@@ -2934,9 +2947,9 @@ form[hidden] + small {
 }
 #screen [data-ratio] {width:100%;flex:none!important;min-width:0;overflow:hidden}
 #screen [data-ratio] > * {width:100%;height:100%;min-height:0}
-#screen [data-effect='listStyle'] > [data-view='list'] {padding:0!important;gap:0!important}
-#screen [data-effect='listStyle'] > [data-view='list'] > [data-view='sectionHeader'] {margin-bottom:7px}
-#screen [data-effect='listStyle'] > [data-view='list'] > [data-view='sectionFooter'] {margin-top:7px}
+#screen [data-effect='listStyle']:not([data-mode='insetGrouped']) > [data-view='list'] {padding:0!important;gap:0!important}
+#screen [data-effect='listStyle']:not([data-mode='insetGrouped']) > [data-view='list'] > [data-view='sectionHeader'] {margin-bottom:7px}
+#screen [data-effect='listStyle']:not([data-mode='insetGrouped']) > [data-view='list'] > [data-view='sectionFooter'] {margin-top:7px}
 #screen [data-effect=listStyle] > [data-view=list] > button[data-view=button] {padding-inline:16px}
 #screen [data-effect='rowInsets'] {align-items:stretch!important;flex:none!important}
 #screen [data-effect='rowInsets'] > * {width:100%;flex:none!important}
@@ -3550,4 +3563,41 @@ form[hidden] + small {
 }
 #screen [data-effect='renderedImage']:is([data-ideal-size='2'],[data-ideal-size='3']):not([data-mode='cover']) {
   flex:0 0 auto!important;
+}
+
+/* The outset adds no scrollable overflow and stays below the bars. */
+#screen [data-bleed] {
+  border-image:conic-gradient(var(--bleed-color) 0 0) 1 / var(--bleed) / var(--bleed);
+}
+/* One rectangle leaves no hairline between an opaque view and its outset. */
+#screen [data-bleed='solid'] {
+  border-image:conic-gradient(var(--bleed-color) 0 0) 0 fill / 0 / var(--bleed);
+}
+/* Page backgrounds reach behind the search field, never over it. */
+#screen [data-effect='search'] {position:relative;z-index:1}
+#screen [data-effect='inset'] {position:relative;z-index:0}
+/* Content scrolls under the floating tab bar and stops above it. */
+#screen [data-under-bars] {
+  margin-bottom:calc(-1 * var(--under-bars));
+  scroll-padding-bottom:var(--under-bars);
+  isolation:isolate;
+}
+#screen [data-under-bars]::after {
+  content:'';
+  flex:0 0 var(--under-bars);
+}
+/* Explicit row insets replace the default ones, up to the card's edge. */
+#screen [data-view='section'] > :is([data-effect='rowInsets'],:is([data-row-background],[data-effect='separator']):has(> [data-effect='rowInsets'],> [data-row-background] > [data-effect='rowInsets'])) {
+  margin-inline:-16px;
+  max-width:none;
+}
+#screen [data-row-background]:has(> [data-effect='rowInsets']) {padding:0!important}
+/* List rows hug the leading edge unless their content asks for the width. */
+#screen :is([data-view='list'],[data-view='section']) > [data-view='h'],
+#screen :is([data-view='swipeRow'],[data-effect='contextMenu'],[data-effect='rowInsets'],[data-effect='separator'],[data-row-background]) > [data-view='h'] {
+  justify-content:flex-start!important;
+}
+#screen :is([data-view='section'],[data-view='swipeRow'],[data-effect='contextMenu'],[data-effect='rowInsets'],[data-effect='separator'],[data-row-background])
+  > :is(button:not([data-link]),[data-view='color'],[data-view='font'],[data-view='tint'],[data-view='weight'],[data-view='textStyle'],[data-view='opacity'],[data-view='disabled'],[data-view='accessibility'],[data-view='tap'],[data-view='contentShape'],[data-view='buttonStyle'],[data-view='lineLimit'],[data-view='padding'],[data-view='swipeRow']) {
+  align-items:flex-start!important;
 }

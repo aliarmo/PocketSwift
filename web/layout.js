@@ -204,3 +204,88 @@ export function boundedRatios(){
     },
   }
 }
+
+// iOS extends a page background behind the status, navigation, search and tab
+// bars, and scrolls content underneath a tab bar. The bars are ordinary
+// siblings here, so measure how far a view that touches them must reach.
+// Solid colors paint an outset. Drawings inside .ignoresSafeArea() really
+// grow, which keeps gradients intact. Scroll views add the same space inside.
+const pageKinds=new Set(['background','list','safeArea','page','tabPage','tabs','sheet','toolbar','scroll','decoration','decorated',
+  'material','scrollBackground','listStyle','inset','search'])
+const ownContent='[data-view=text],[data-view=page],[data-view=scroll],[data-view=list],button,input'
+const edgeNames=['--safe-top','--safe-right','--safe-bottom','--safe-side']
+export function pageBackgrounds(){
+  let dirty=false,observed
+  const extended=new Set()
+  const observer=new ResizeObserver(()=>{dirty=true;flush(observed)})
+  function measure(el,screen,scale){
+    const kind=el.dataset.view
+    if(el.parentElement.closest('[data-view=scroll],[data-view=list],[data-bar],[data-view=tabBar]'))return
+    if(kind==='safeArea'&&el.querySelector(ownContent))return
+    // A background that ignores safe areas starts from its parent's size.
+    const box=(kind==='safeArea'?el.parentElement:el).getBoundingClientRect()
+    const page=el.closest('[data-view=page]'), host=el.closest('[data-view=sheet]')??screen
+    const area=(page??el.closest('[data-view=tabPage]')??host).getBoundingClientRect()
+    if(!box.width||!area.width||box.width<area.width-2)return
+    let {top,bottom}=area
+    if(page)for(const bar of page.querySelectorAll(':scope > [data-bar],[data-effect=search],[data-effect=inset]')){
+      const r=bar.getBoundingClientRect()
+      if(!r.height||bar.contains(el)||el.contains(bar))continue
+      if(r.bottom<=box.top+1)top=Math.max(top,r.bottom)
+      else if(r.top>=box.bottom-1)bottom=Math.min(bottom,r.top)
+    }
+    const outer=host.getBoundingClientRect()
+    // Page children are 12 points apart.
+    const atTop=box.top<=top+13*scale, atBottom=box.bottom>=bottom-1
+    if(!atTop&&!atBottom)return
+    const edges=[atTop?box.top-outer.top:0,outer.right-box.right,atBottom?outer.bottom-box.bottom:0,box.left-outer.left]
+      .map(n=>Math.max(0,n/scale))
+    // Only the tab bar and home indicator float over scrolling content.
+    const under=host===screen&&atBottom&&(kind==='scroll'||kind==='list')&&bottom>=area.bottom-1?edges[2]:0
+    return {el,edges,under}
+  }
+  function flush(screen){
+    if(!dirty||!screen?.offsetWidth)return
+    dirty=false
+    for(const el of extended){
+      el.removeAttribute('data-bleed')
+      el.removeAttribute('data-under-bars')
+      for(const name of ['--bleed','--bleed-color','--under-bars',...edgeNames])el.style.removeProperty(name)
+    }
+    extended.clear()
+    const scale=screen.getBoundingClientRect().width/screen.offsetWidth
+    const views=screen.querySelectorAll('[data-view=background]:not([data-row-background]),[data-view=list],[data-view=safeArea],[data-view=scroll][data-axis="1"],[data-side=below] [data-effect=material]')
+    const plans=[...views].map(el=>measure(el,screen,scale)).filter(Boolean)
+    for(const plan of plans)if(plan.el.dataset.view!=='safeArea'){
+      const color=getComputedStyle(plan.el).backgroundColor
+      plan.solid=color.startsWith('rgb(')
+      if(color!=='rgba(0, 0, 0, 0)')plan.color=plan.el.dataset.view==='list'?plan.el.style.backgroundColor||'var(--grouped,#f2f2f7)':color
+    }
+    for(const {el,edges,under,color,solid} of plans){
+      extended.add(el)
+      if(el.dataset.view==='safeArea')edges.forEach((n,i)=>el.style.setProperty(edgeNames[i],n+'px'))
+      if(under>1){
+        el.setAttribute('data-under-bars','')
+        el.style.setProperty('--under-bars',under+'px')
+        edges[2]=0
+      }
+      if(color){
+        el.setAttribute('data-bleed',solid?'solid':'')
+        el.style.setProperty('--bleed',edges.map(n=>n+'px').join(' '))
+        el.style.setProperty('--bleed-color',color)
+      }
+    }
+  }
+  return {
+    changed(el){if(pageKinds.has(el.dataset.effect??el.dataset.view))dirty=true},
+    flush,
+    // The first scene is built off screen, where nothing can be measured.
+    attach(screen){
+      observer.disconnect()
+      observer.observe(observed=screen)
+      dirty=true
+      flush(screen)
+    },
+    stop(){observer.disconnect();extended.clear()},
+  }
+}

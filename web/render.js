@@ -9,7 +9,7 @@ import {videoPlayer} from './video.js'
 import {audioPlayback} from './audio.js'
 import { windowCapture } from './capture.js'
 import { localDrag } from './local-drag.js'
-import { layoutParents, boundedRatios } from './layout.js'
+import { layoutParents, boundedRatios, pageBackgrounds } from './layout.js'
 import { refreshControl } from './refresh.js'
 import { moveHandle } from './reorder.js'
 import { colorPicker } from './color-picker.js'
@@ -411,7 +411,7 @@ function configure(el, kind, value, flags) {
     case 'list':
       el.dataset.style = value
       style.alignItems = 'stretch'
-      style.gap = 'var(--section-spacing,14px)'
+      style.gap = 'var(--section-spacing,35px)'
       style.padding = '14px'
       style.backgroundColor = value === 'form' ? 'var(--grouped,#f2f2f7)' : value.startsWith('#') ? tint(value) : ''
       style.overflow = 'auto'
@@ -757,6 +757,7 @@ export function mount(
       }
     for (const shape of screen.querySelectorAll('[data-view=shape],[data-view=canvas]')) draw(shape, tint)
     for (const plot of screen.querySelectorAll('[data-view=chart]')) plot.repaintChart?.()
+    backgrounds.attach(screen)
   }
   function setAsset(image, {url,ratio}) {
     const surface=image.parentElement
@@ -929,6 +930,7 @@ export function mount(
   let stopDrag=localDrag(screen,send)
   const layouts = layoutParents(send)
   const ratios = boundedRatios()
+  const backgrounds = pageBackgrounds()
   const sizes = new ResizeObserver((records) => {
     coordinates.schedule()
     const measurements = []
@@ -1009,6 +1011,7 @@ export function mount(
     positions.stop()
     stopDrag()
     layouts.stop()
+    backgrounds.stop()
     cancelAnimationFrame(repaint)
     redraws.clear()
     for (const el of nodes.values()) {
@@ -1530,6 +1533,7 @@ export function mount(
             for(const child of el.querySelectorAll('[data-view=canvas],[data-view=shape]'))draw(child,tint)
           }
         }
+        backgrounds.changed(el)
         if (kind === 'candidate') clockChanged = true
         if (kind === 'fitting' && el.isConnected) (fit ??= new Set()).add(el)
         if (animate) animate()
@@ -1649,6 +1653,7 @@ export function mount(
         positions.remove(el)
         layouts.remove(el)
         ratios.remove(el)
+        backgrounds.changed(el)
         el.removeHandle?.()
         el.stopVector?.()
         el.movie?.stop()
@@ -1809,6 +1814,7 @@ export function mount(
           el.tabIndex = i === bar.selectedTab ? 0 : -1
         })
     ratios.flush()
+    backgrounds.flush(screen)
     match?.(scopes)
     positions.flush()
     layouts.flush()
@@ -1859,6 +1865,7 @@ export function mount(
         onReady()
         screen.replaceChildren(...nodes.get(0).children)
         nodes.set(0, screen)
+        backgrounds.attach(screen)
         if (modals.active) modals.sync(screen)
         ready = true
         if (!environment && navigator.mediaDevices?.getUserMedia) send({ id: 0, phase: 12, x: 1 })
@@ -1913,6 +1920,7 @@ export function mount(
       coordinates.attach(target)
       positions.flush(true)
       layouts.flush(true)
+      backgrounds.attach(target)
       nodes.set(0, target)
       if (scheme >= 0 || screen.classList.contains('dark') !== dark()) syncAppearance()
       if (modals.active) modals.sync(target)

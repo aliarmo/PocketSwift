@@ -65,7 +65,7 @@ async function build() {
 
 # Not supported. Do not use
 phaseAnimator, KeyframeTrack without a key path, draggable, dropDestination, onHover, inspector, searchScopes, deleteDisabled, moveDisabled, navigationTitle with a binding, matchedTransitionSource, ForEach(subviews:), AnyShape, AnyTransition.modifier, custom Transition types, ViewModifier.concat, CGAffineTransform.concatenating, TextRenderer, GroupBoxStyle, DisclosureGroupStyle, LabeledContentStyle, .tint as a ShapeStyle value, VStack<...> or other containers written as generic types, extensions on Text, Button or VStack (extend View instead), CoreImage, CoreML, RealityKit, ARKit, SpriteKit.
-chartXScale and chartYScale accept numeric or date ranges, not arrays of category names. Bar charts with categories on the y axis draw incorrectly, so put categories on the x axis or build rows with shapes. MapKit draws a plain grid, and custom Layout types measure text only approximately.
+chartXScale and chartYScale accept numeric or date ranges, not arrays of category names. Bar charts with categories on the y axis draw incorrectly, so put categories on the x axis or build rows with shapes. DatePicker always appears as a compact button, so build a month grid when a visible calendar matters. MapKit draws a plain grid, and custom Layout types measure text only approximately.
 
 # Supported state and structure
 @State @Binding @StateObject @ObservedObject @EnvironmentObject @Environment @Observable @Bindable @AppStorage @SceneStorage @FocusState @GestureState @Namespace @Entry, async/await, .task, Timer.publish, NavigationStack with value destinations, TabView, sheets, alerts, toolbars, animations, gestures, Canvas, Charts, #Preview.

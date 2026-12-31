@@ -93,8 +93,7 @@ func Stepper(_ title:String,onIncrement:(()->Void)?,onDecrement:(()->Void)?)->Po
 }
 func Stepper(@ViewBuilder label:()->Group,onIncrement:(()->Void)?,onDecrement:(()->Void)?)->PocketElement{
   HStack {
-    label()
-    Spacer()
+    HStack { label() }.frame(maxWidth: .infinity, alignment: .leading)
     Button("−"){onDecrement?()}.buttonStyle(.bordered).disabled(onDecrement==nil)
     Button("+"){onIncrement?()}.buttonStyle(.bordered).disabled(onIncrement==nil)
   }
@@ -128,8 +127,7 @@ func Stepper<Value: Strideable>(
   let down = current > bounds.lowerBound && current.distance(to: bounds.lowerBound) <= -step
   let up = current < bounds.upperBound && current.distance(to: bounds.upperBound) >= step
   return HStack {
-    label()
-    Spacer()
+    HStack { label() }.frame(maxWidth: .infinity, alignment: .leading)
     Button("−") { if down { value.wrappedValue = current.advanced(by: -step) } }.buttonStyle(
       .bordered
     ).disabled(!down)

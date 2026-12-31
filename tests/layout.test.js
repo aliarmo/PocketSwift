@@ -157,3 +157,97 @@ struct Screen:View{
   await ui.getByRole('button',{name:'Taller'}).click()
   await sizes({a1:153,b1:153,b3:153,c:78})
 })
+
+test('Page backgrounds, scrolling and list rows reach the same edges as iOS',{timeout:60000},async t=>{
+  const {page,ui,origin,ready}=await playground(t)
+  await page.goto(origin)
+  await ready()
+  await page.fill('#source',String.raw`import SwiftUI
+@main struct Demo:App{var body:some Scene{WindowGroup{Screen()}}}
+struct Screen:View{
+  @State private var query=""
+  var body:some View{
+    TabView{
+      NavigationStack{
+        List{
+          Section{Color.red.frame(height:80).accessibilityElement().accessibilityLabel("card")
+            .listRowInsets(EdgeInsets()).listRowBackground(Color.clear).listRowSeparator(.hidden)}
+          Section("Rows"){HStack{Text("Leading");Text("row")};Button("Action"){}}
+          ForEach(0..<12,id:\.self){Text("Item \($0)")}
+        }.listStyle(.insetGrouped).navigationTitle("Grouped")
+      }.tabItem{Label("One",systemImage:"star")}
+      NavigationStack{
+        ScrollView{VStack{ForEach(0..<30,id:\.self){Text("Line \($0)")}}.frame(maxWidth:.infinity)}
+          .background(Color(red:0,green:0,blue:1).ignoresSafeArea())
+          .navigationTitle("Blue").searchable(text:$query)
+      }.tabItem{Label("Two",systemImage:"heart")}
+      ScrollView{Text("Third")}
+        .safeAreaInset(edge:.bottom){Text("Bar").frame(maxWidth:.infinity).background(Color.red)}
+        .tabItem{Label("Three",systemImage:"star")}
+    }
+  }
+}`)
+  await page.click('#run')
+  await ui.getByText('Leading',{exact:true}).waitFor()
+  await ready()
+  // Colors at logical points of the drawn screen.
+  const colors=async points=>{
+    const box=await page.locator('#screen').boundingBox()
+    const width=await page.locator('#screen').evaluate(el=>el.offsetWidth)
+    const image=(await page.screenshot({clip:box})).toString('base64')
+    return page.evaluate(async({image,points,width})=>{
+      const bitmap=await createImageBitmap(new Blob([Uint8Array.from(atob(image),c=>c.charCodeAt(0))]))
+      const canvas=new OffscreenCanvas(bitmap.width,bitmap.height),context=canvas.getContext('2d')
+      context.drawImage(bitmap,0,0)
+      return points.map(([x,y])=>[...context.getImageData(x*bitmap.width/width,(y<0?canvas.height*width/bitmap.width+y:y)*bitmap.width/width,1,1).data].slice(0,3))
+    },{image,points,width})
+  }
+  // Status bar, navigation bar and the strip beside the tab bar.
+  const strips=[[60,56],[200,85],[12,-60]]
+  for(const color of await colors(strips))assert.deepEqual(color,[242,242,247])
+  const rows=await page.evaluate(()=>{
+    const screen=document.querySelector('#screen').getBoundingClientRect()
+    const section=[...document.querySelectorAll('#screen [data-view=section]')].filter(el=>el.offsetWidth)
+    const scale=screen.width/document.querySelector('#screen').offsetWidth
+    const left=el=>Math.round((el.getBoundingClientRect().left-screen.left)/scale)
+    const card=document.querySelector('#screen [aria-label=card]').getBoundingClientRect()
+    const text=name=>[...document.querySelectorAll('#screen [data-view=text]')].find(el=>el.textContent===name)
+    return {inset:left(section[0]),card:[Math.round((card.left-screen.left)/scale),Math.round(card.width/scale-section[0].offsetWidth)],
+      leading:left(text('Leading')),gap:(section[1].getBoundingClientRect().top-section[0].getBoundingClientRect().bottom)/scale,
+      list:document.querySelector('#screen [data-view=list]').getBoundingClientRect().bottom-screen.bottom}
+  })
+  assert.equal(rows.inset,14)
+  assert.deepEqual(rows.card,[14,0])
+  assert.equal(rows.leading,30)
+  assert.ok(rows.gap>50&&rows.gap<65,'gap '+rows.gap)
+  assert.ok(Math.abs(rows.list)<1,'content scrolls under the tab bar')
+  // The last row still stops above the tab bar.
+  const clear=await page.evaluate(()=>{
+    const list=document.querySelector('#screen [data-view=list]')
+    list.scrollTop=list.scrollHeight
+    const last=[...list.querySelectorAll('[data-view=text]')].at(-1).getBoundingClientRect()
+    return document.querySelector('#screen [data-view=tabBar]').getBoundingClientRect().top-last.bottom
+  })
+  assert.ok(clear>=0,'last row '+clear)
+  await ui.getByRole('tab',{name:'Two'}).click()
+  await ui.getByText('Line 1',{exact:true}).waitFor()
+  for(const color of await colors(strips))assert.deepEqual(color,[0,0,255])
+  // A background must not cover the search field.
+  const field=await page.locator('#screen [data-effect=search]').last().evaluate(el=>{
+    const r=el.getBoundingClientRect(),s=document.querySelector('#screen').getBoundingClientRect()
+    const scale=s.width/document.querySelector('#screen').offsetWidth
+    return [(r.right-s.left)/scale-20,(r.top-s.top+r.height/2)/scale]
+  })
+  const [fill]=await colors([field])
+  assert.notDeepEqual(fill,[0,0,255])
+  // The background of a bottom bar reaches the screen edge behind the tab bar.
+  await ui.getByRole('tab',{name:'Three'}).click()
+  await ui.getByText('Third',{exact:true}).waitFor()
+  const pill=await page.locator('#screen [data-view=tabBar]').evaluate(el=>{
+    const r=el.getBoundingClientRect(),screen=document.querySelector('#screen'),s=screen.getBoundingClientRect(),scale=s.width/screen.offsetWidth
+    return [(r.left-s.left+r.width/2)/scale,(r.top-s.top)/scale+2]
+  })
+  const [strip,bar]=await colors([[12,-60],pill])
+  assert.ok(strip[0]>200&&strip[1]<100,'strip '+strip)
+  assert.ok(Math.min(...bar)>200,'tab bar '+bar)
+})

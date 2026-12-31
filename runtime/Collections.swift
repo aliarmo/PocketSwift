@@ -45,6 +45,14 @@ struct Gradient: Hashable {
   }
   var fields: String { stops.map { "\($0.color.rawValue)@\($0.location)" }.joined(separator: " ") }
 }
+private struct UnavailableLabelStyle: LabelStyle {
+  func makeBody(configuration: Configuration) -> some View {
+    VStack(spacing: 12) {
+      configuration.icon.font(.system(size: 48)).foregroundStyle(.secondary)
+      configuration.title
+    }
+  }
+}
 struct ContentUnavailableView: View {
   let label, description, actions: Group
   static var search: Self {
@@ -71,8 +79,8 @@ struct ContentUnavailableView: View {
       description: { if let description { description } })
   }
   var body: some View {
-    VStack(spacing: 14) {
-      label.font(.title2).bold()
+    VStack(spacing: 6) {
+      label.labelStyle(UnavailableLabelStyle()).font(.title2).bold()
       description.font(.subheadline).foregroundStyle(.secondary).multilineTextAlignment(.center)
       actions
     }.padding().frame(maxWidth: .infinity, maxHeight: .infinity)

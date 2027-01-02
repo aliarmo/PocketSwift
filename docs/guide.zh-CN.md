@@ -94,6 +94,7 @@ struct Stamp: View {
 | 任务 | 操作 |
 | --- | --- |
 | 导入源代码 | **Open → Files or ZIP** 或 **Project folder**。支持单个 SwiftUI 应用、独立 View 和多个具名 `#Preview`。多文件项目用 **＋** 添加源码、Metal 或图片 |
+| 使用 3D 模型 | 导入 `.usdz` 文件，或者把它放进 Agent 的项目目录，再用 `SCNScene(named: "Rider.usdz")` 读取。支持节点层级、多边形网格、颜色贴图、法线贴图、粗糙度和金属度。颜色要放在贴图里，因为 iOS 的 SceneKit 不读 USDZ 里的顶点颜色。骨骼动画会自动循环播放，也可以用 `animationPlayer(forKey:)` 控制播放、停止、速度和混合比例。每个文件放一段动画，其他动作放在骨头名称相同的单独文件里，再用 `addAnimationPlayer` 加到同一副骨架上，写法见 [Slope](../examples/Slope)。表情变形和不带骨骼的物体动画不会播放。其他格式先在 Blender 里导出成 USDZ |
 | 打开已有离线包 | **Open → Offline preview…**，选择 PocketSwift HTML、离线 ZIP 或兼容的 Swift Preview 包。检查模块摘要后点 **Run locally**。包内的 Restart 或 Reload 保留布局，外层 **Reopen** 重置整个查看器。有内嵌源码的 Play 文件可以选择 **Edit saved source**，纯编译产物没有可编辑的 Swift 源码 |
 | 独立窗口 | **↗ Preview** 生成沙箱快照。再次点 **↻ Update** 可在相同地址更新，保留设备参数。Shift 点击打开另一份。服务进程重启或缓存淘汰后链接失效 |
 | 保存可交互预览 | **↓ HTML** 下载自包含网页，**↓ Offline ZIP** 同时附带单独的许可文件。打开 HTML 即可离线交互。它包含可执行应用和运行时，不含编辑器 |
@@ -133,6 +134,7 @@ node offline.js examples/Bloom.swift dist/MyBloom.html --play --zip --xcode
 | Swatches | 颜色、网格、标签页与状态 |
 | Relay | 弹簧、计时和交互动画 |
 | Orbit | Canvas、GeometryReader、TimelineView 与拖动 |
+| [Slope](../examples/Slope) | 游戏循环、Blender 做的 USDZ 人物和骨骼动画、SceneKit 自定义网格、阴影和雾、按住拖动转向、计分和重新开始 |
 | Queue | 输入法、列表重排和按 ID 保留子视图状态 |
 | Tide / Kit | 按钮、开关、禁用状态和条件布局 |
 

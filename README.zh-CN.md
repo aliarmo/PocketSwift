@@ -2,7 +2,7 @@
 
 # PocketSwift
 
-**OpenAI Codex Cloud 的 iPhone 应用预览，开源替代。说出来，就能点。**
+**OpenAI Codex Cloud 的 iPhone 应用预览，开源替代。**
 
 
 [![CI](https://github.com/aliarmo/PocketSwift/actions/workflows/ci.yml/badge.svg)](https://github.com/aliarmo/PocketSwift/actions/workflows/ci.yml)
@@ -13,11 +13,11 @@
 
 <sub>一次真实会话，从发送到完成共 55 秒，等待过程已加速。</sub>
 
-[快速开始](#快速开始) · [功能](#功能) · [对比](#和-codex-cloud-对比) · [路线图](#路线图) · [使用指南](docs/guide.zh-CN.md) · [English](README.md)
+[快速开始](#快速开始) · [功能](#功能) · [对比](#和-codex-cloud-对比) · [速度](#和-xcode-对比速度) · [示例](#示例) · [路线图](#路线图) · [使用指南](docs/guide.zh-CN.md) · [English](README.md)
 
 </div>
 
-PocketSwift 把 SwiftUI 变成能在浏览器里操作的 iPhone 应用，在你自己的电脑上运行，不需要 Xcode。你可以让自己的 coding agent（claude code，codex） 来写，也可以打开已有的 Swift 代码。代码会编译成 WebAssembly，在编辑器旁边直接运行。
+PocketSwift 把 SwiftUI 变成能在浏览器里操作的 iPhone 应用，在你自己的电脑上运行，不需要 Xcode。你可以让自己的 coding agent（Claude Code 或 Codex）来写，也可以打开已有的 Swift 代码，然后直接预览。目前支持 SwiftUI 的[一个子集](#目前能做到什么)。
 
 ## 快速开始
 
@@ -46,7 +46,7 @@ Claude Code 安装插件，内含 skill 和 MCP：
 /plugin install pocketswift@pocketswift
 ```
 
-重启 Claude Code，然后说“用 PocketSwift 做一个习惯打卡应用”。首次使用会下载约 200 MB，需要几分钟。
+重启 Claude Code，然后说“用 PocketSwift 做一个习惯打卡应用”。首次使用需要准备几分钟。
 
 Codex 在终端里安装同一个插件，然后重启 Codex：
 
@@ -93,44 +93,99 @@ codex plugin add pocketswift@pocketswift
 | 在哪里编译 | 你自己的电脑 | OpenAI 管理的云端电脑 |
 | 谁来写 Swift | 你自己或你的 coding agent | OpenAI 的云端 Agent |
 | SwiftUI | 一个子集，编译成 WebAssembly | 一个子集，编译成 WebAssembly |
+| 编译速度 | 见[下表](#和-xcode-对比速度) | 官方没有公布 |
 | 手机、平板、折叠屏 | 支持 | 支持 |
 | 导出 Xcode 工程 | 支持 | 支持 |
 | 和 iOS 模拟器并排对照 | 内置 | 官方资料未提及 |
-| 在手机上打开实时预览 | 不支持 | 支持，通过私有链接 |
 
 Codex Cloud 的信息来自 [OpenAI 帮助文档](https://help.openai.com/en/articles/20001545-using-codex-cloud)和官方预览插件 0.2.25，截至 2026 年 12 月。
 
-### 实测数据
+## 和 Xcode 对比速度
 
-| PocketSwift | 结果 | 命令 |
-| --- | ---: | --- |
-| 首次编译到出现画面，11 个示例 | 中位数 0.96 秒，范围 0.8–1.7 秒 | `npm run bench:start` |
-| 重启应用 | 中位数 23 ms | `npm run bench:start` |
-| 更新 2,000 行列表上方的计数器 | P50 1.9 ms | `npm run bench:regression` |
-| 离线打开 OpenAI 官方示例 Brew | 139 ms，文件 7.1 MB | `npm run bench:offline` |
-| 和 iOS 有明显差异的像素，12 个画面 | 中位数 1.2%，范围 0.8–6.0% | `npm run bench:fidelity` |
+同一台电脑、同一份源码。“更新”是改一处标题后重新运行。
 
-Apple M3 Pro，Chrome 159，2026 年 12 月 30 日。iOS 对照来自[较早的一次测试](docs/scene-engine.md)。以上都是 PocketSwift 自己的数据，没有测过 Codex Cloud 的速度。
+| 示例 | PocketSwift 初次 | Xcode 初次 | PocketSwift 更新 | Xcode 更新 |
+| --- | ---: | ---: | ---: | ---: |
+| Tide，1 个文件，59 行 | **1.4 秒** | 10.5 秒 | **1.2 秒** | 4.2 秒 |
+| Daybook，1 个文件，193 行 | **1.6 秒** | 10.4 秒 | **1.3 秒** | 4.7 秒 |
+| Closet，3 个文件，399 行 | **2.6 秒** | 11.2 秒 | **2.4 秒** | 5.8 秒 |
+
+两边都计到标题显示在屏幕上。PocketSwift 的初次包含打开页面。Xcode 一列包含 `xcodebuild` Debug 构建、安装到 iOS 模拟器和启动应用，逐帧采集模拟器画面来判断标题何时出现。启动 PocketSwift 服务和模拟器开机都不计入。每项是 3 次的中位数，用 `npm run bench:xcode` 复测。Apple M3 Pro，Xcode 27.3，低电量模式，2026 年 12 月 31 日。PocketSwift 只实现了 SwiftUI 的一个子集，上架前仍要用 Xcode 构建和检查。
+
+## 示例
+
+21 个示例的源码都在 [examples](examples) 里，启动后可以从左上角的菜单打开。下面 20 个动图由 `npm run gifs` 录制：每个示例先导出成离线页面，再断网操作，蓝色圆圈是点击的位置。
+
+### 内置示例
+
+<table>
+<tr>
+<td align="center" width="25%"><a href="examples/Slope"><img src="docs/examples/Slope.gif" width="170" alt="Slope"><br><b>Slope</b></a><br><sub>3D 单板滑雪游戏</sub></td>
+<td align="center" width="25%"><a href="examples/Bloom.swift"><img src="docs/examples/Bloom.gif" width="170" alt="Bloom"><br><b>Bloom</b></a><br><sub>生成艺术，实时调参</sub></td>
+<td align="center" width="25%"><a href="examples/Prism"><img src="docs/examples/Prism.gif" width="170" alt="Prism"><br><b>Prism</b></a><br><sub>3D 模型和材质</sub></td>
+<td align="center" width="25%"><a href="examples/Orbit.swift"><img src="docs/examples/Orbit.gif" width="170" alt="Orbit"><br><b>Orbit</b></a><br><sub>Canvas 动画和拖动</sub></td>
+</tr>
+<tr>
+<td align="center" width="25%"><a href="examples/Relay.swift"><img src="docs/examples/Relay.gif" width="170" alt="Relay"><br><b>Relay</b></a><br><sub>弹簧动画</sub></td>
+<td align="center" width="25%"><a href="examples/Closet"><img src="docs/examples/Closet.gif" width="170" alt="Closet"><br><b>Closet</b></a><br><sub>搭配手记，中文界面</sub></td>
+<td align="center" width="25%"><a href="examples/Daybook.swift"><img src="docs/examples/Daybook.gif" width="170" alt="Daybook"><br><b>Daybook</b></a><br><sub>笔记，导航和持久化</sub></td>
+<td align="center" width="25%"><a href="examples/Queue.swift"><img src="docs/examples/Queue.gif" width="170" alt="Queue"><br><b>Queue</b></a><br><sub>阅读清单，输入和重排</sub></td>
+</tr>
+<tr>
+<td align="center" width="25%"><a href="examples/Swatches.swift"><img src="docs/examples/Swatches.gif" width="170" alt="Swatches"><br><b>Swatches</b></a><br><sub>色卡，网格和标签页</sub></td>
+<td align="center" width="25%"><a href="examples/Tide.swift"><img src="docs/examples/Tide.gif" width="170" alt="Tide"><br><b>Tide</b></a><br><sub>喝水记录</sub></td>
+<td align="center" width="25%"><a href="examples/Kit.swift"><img src="docs/examples/Kit.gif" width="170" alt="Kit"><br><b>Kit</b></a><br><sub>出门清单</sub></td>
+<td align="center" width="25%"><a href="examples/FieldNotes"><img src="docs/examples/FieldNotes.gif" width="170" alt="FieldNotes"><br><b>FieldNotes</b></a><br><sub>观察笔记，照片和定位</sub></td>
+</tr>
+</table>
+
+Slope 对应 [OpenAI 演示视频](https://x.com/openaidevs/status/2137619257206976604)里唯一出现的应用：一款单板滑雪游戏，左右转向，腾空时点 Flip 做后空翻，加 500 分。视频里是 3D 画面。Slope 按同样的玩法用 SceneKit 重新写成，滑手是在 Blender 里做的 USDZ 模型文件，带骨骼动画，雪地、树和远山是代码生成的 3D 网格，云和雪面、岩石的纹理也由代码画出。名称、角色和画面都是自己的，不是那款游戏的移植，画面也不能和它相比。
+
+### 用 Agent 做的应用
+
+这些应用由 Claude Code 在 PocketSwift 里根据一到三条消息写成，源码未经手工修改。一共 9 个，这里是其中 8 个。看看[生成它们的消息](examples/Agent/README.md)。
+
+<table>
+<tr>
+<td align="center" width="25%"><a href="examples/Agent/Habits"><img src="docs/examples/Habits.gif" width="170" alt="Habits"><br><b>Habits</b></a><br><sub>习惯打卡</sub></td>
+<td align="center" width="25%"><a href="examples/Agent/Recipes"><img src="docs/examples/Recipes.gif" width="170" alt="Recipes"><br><b>Recipes</b></a><br><sub>今天吃什么</sub></td>
+<td align="center" width="25%"><a href="examples/Agent/Workouts"><img src="docs/examples/Workouts.gif" width="170" alt="Workouts"><br><b>Workouts</b></a><br><sub>健身记录</sub></td>
+<td align="center" width="25%"><a href="examples/Agent/Trips"><img src="docs/examples/Trips.gif" width="170" alt="Trips"><br><b>Trips</b></a><br><sub>旅行计划</sub></td>
+</tr>
+<tr>
+<td align="center" width="25%"><a href="examples/Agent/Reading"><img src="docs/examples/Reading.gif" width="170" alt="Reading"><br><b>Reading</b></a><br><sub>读书笔记</sub></td>
+<td align="center" width="25%"><a href="examples/Agent/Water"><img src="docs/examples/Water.gif" width="170" alt="Water"><br><b>Water</b></a><br><sub>喝水提醒</sub></td>
+<td align="center" width="25%"><a href="examples/Agent/Todo"><img src="docs/examples/Todo.gif" width="170" alt="Todo"><br><b>Todo</b></a><br><sub>待办</sub></td>
+<td align="center" width="25%"><a href="examples/Agent/Pomodoro"><img src="docs/examples/Pomodoro.gif" width="170" alt="Pomodoro"><br><b>Pomodoro</b></a><br><sub>番茄钟</sub></td>
+</tr>
+</table>
 
 ## 目前能做到什么
 
-PocketSwift 还是 alpha 版，覆盖 SwiftUI 的**一个子集**，最适合从零开始写的应用，Agent 知道哪些 API 可以用。多数已有项目需要修改才能编译。
+PocketSwift 还是 alpha 版，覆盖 SwiftUI 的**一个子集**，最适合从零开始写的应用，Agent 知道哪些 API 可以用。已有项目可能需要修改才能编译。
 
 | 范围 | 状态 |
 | --- | --- |
 | 布局、文字、控件、列表、表单、弹窗、导航、标签页 | 支持，和 iOS 有少量差异 |
 | 状态、Observation、Combine、SwiftData、异步任务 | 支持常见用法 |
 | 图形、Canvas、Charts、动画、手势 | 支持常见用法 |
-| UIKit、SceneKit、Metal | 小部分 |
+| UIKit | 基础视图、标签、按钮、输入框和部分锚点约束 |
+| SceneKit | 常见几何体、自定义网格、贴图、USDZ 模型和骨骼动画、平行光阴影、雾。没有物理和粒子效果 |
+| Metal | SwiftUI 着色器里的简单颜色效果，不能直接调用 Metal 渲染 |
+| CryptoKit | SHA-256 和 HMAC-SHA256，没有 AES 等加密 |
 
 ## 路线图
 
-离目标还差这些：
+目标是支持更多 Apple 库和 API，让更多 Swift 代码不用改就能预览。
 
-1. **让更多已有项目不改代码就能编译。** 每个版本公布通过率。
-2. **补齐缺失的 API。** 先做 `phaseAnimator`、自定义 `AnyTransition.modifier` 和 `UITextChecker`。Core ML 和 Core Image 目前要用 iOS 模拟器。
-3. **更接近 iOS。** 继续缩小布局和控件上的差异。
-4. **支持更大的工程。** SwiftPM、CocoaPods 和多 target 目前支持有限，或需要手动处理。
+1. **支持 PencilKit。** 包括手写画布、工具栏和 `PKToolPickerCustomItem`。
+2. **补上 Apple Pencil、SceneKit 和侧栏的 API。** `.inspector`、`UIPencilInteraction`、`SCNView.Option` 和 `SCNRenderingAPI`。
+3. **补上常用的 SwiftUI API。** 先做 `phaseAnimator`、`draggable`、`dropDestination` 和 `AnyTransition.modifier`。
+4. **支持更多库。** 先做 SpriteKit 和 Core Image，再做 ModelIO 和 RealityKit 的 3D 显示。
+5. **把已有的库做完整。** UIKit、SceneKit、Metal 和 CryptoKit 还缺不少 API，现状见[上表](#目前能做到什么)。
+6. **支持更大的已有项目。** 改进 SwiftPM、CocoaPods 和多 target，每个版本公布真实项目的编译通过率。
+
+ARKit 依赖真机的相机和传感器，暂不计划支持。Core ML 目前要用 iOS 模拟器。
 
 ## 文档
 

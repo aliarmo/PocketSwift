@@ -9,8 +9,17 @@ export function mediaType(name){
   if(name.includes('.')&&Object.hasOwn(types,extension))return types[extension]
 }
 export const mediaFile=name=>!!mediaType(name)
+export const modelFile=name=>/\.usdz$/i.test(name)
+// Bundle files kept as base64.
+export const binaryFile=name=>mediaFile(name)||modelFile(name)
 export function inspectMedia(image,file){
   const bytes=mediaBytes(file.source)
+  const label=file.name+' · '+Math.ceil(bytes.length/1024)+' KiB'
+  if(modelFile(file.name)){
+    image.removeAttribute('src')
+    image.alt=label
+    return ''
+  }
   const type=containerType(bytes,mediaType(file.name))
   const player=document.createElement(type?.startsWith('video/')?'video':'audio')
   const src=URL.createObjectURL(new Blob([bytes],{type}))
@@ -33,7 +42,7 @@ export function inspectMedia(image,file){
     image.clearMedia=undefined
     image.hidden=false
   }
-  return file.name+' · '+Math.ceil(bytes.length/1024)+' KiB'
+  return label
 }
 export function containerType(bytes,hint=''){
   if(!bytes || bytes.length<12)return

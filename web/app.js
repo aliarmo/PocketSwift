@@ -34,7 +34,7 @@ import { repositoryPicker } from './repository-dialog.js'
 import {dropTarget} from './drop.js'
 import { inspectArtwork } from './catalog-art.js'
 import { validate, localAsset, browserInputs, copySource, bundleFile, fileLabel } from './project.js'
-import {mediaFile,inspectMedia} from './media.js'
+import {binaryFile,inspectMedia} from './media.js'
 const $ = (id) => document.getElementById(id)
 const source = $('source'),
   screen = $('screen')
@@ -213,7 +213,7 @@ function selectFile(file) {
       $('resourceCaption').textContent =
         file.name + ' · ' + preview.naturalWidth + ' × ' + preview.naturalHeight
     }
-    if(mediaFile(file.name))$('resourceCaption').textContent=inspectMedia(preview,file)
+    if(binaryFile(file.name))$('resourceCaption').textContent=inspectMedia(preview,file)
     else inspectArtwork(preview,file,message=>{ $('resourceCaption').textContent=message })
   } else $('resourceImage').removeAttribute('src')
   source.value = asset ? '' : file.source
@@ -250,7 +250,7 @@ function editFile(adding) {
     try {
       const name = $('fileName').value.trim()
       if (localAsset(name) && (adding || !localAsset(selected.name)))
-        throw Error('Use Import files to attach an image, audio clip or video.')
+        throw Error('Use Import files to attach an image, audio clip, video or 3D model.')
       if (!adding && localAsset(selected.name) && (!localAsset(name) ||
           name.slice(name.lastIndexOf('.'))!==selected.name.slice(selected.name.lastIndexOf('.'))))
         throw Error('Keep the original asset extension.')
@@ -826,7 +826,7 @@ $('example').onchange = async () => {
   showRevision()
   if (!drafts.has(current)) {
     const name = current
-    const folder = $('example').selectedOptions[0].parentElement.localName === 'optgroup'
+    const folder = name === 'Slope' || $('example').selectedOptions[0].parentElement.localName === 'optgroup'
     const r = await fetch(folder ? '/examples/' + name + '.json' : '/' + name + '.swift')
     if (!r.ok) return error(Error('Could not open example.'))
     drafts.set(name, folder ? await r.json() : single(await r.text()))

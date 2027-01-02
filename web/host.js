@@ -8,6 +8,7 @@ export function upload(engine, values) {
   const ptr = engine.input(values.length)
   if (!ptr) throw Error('Host input exceeds 4 MiB')
   new Float32Array(engine.memory.buffer, ptr, values.length).set(values)
+  return ptr
 }
 export function dimensions(canvas, width, height) {
   const ratio = Math.min(devicePixelRatio, 2, 4096 / width, 4096 / height)

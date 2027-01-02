@@ -19,6 +19,7 @@
       <option value="Bloom">Bloom · Generative art</option>
       <option value="Kit">Kit · Checklist</option>
       <option value="Orbit">Orbit · Motion studio</option>
+      <option value="Slope">Slope · Snowboard game</option>
       <option value="Relay">Relay · Spring animation</option>
       <option value="Prism">Prism · 3D studio</option>
       <option value="Closet">搭配手记 · Closet</option>
@@ -45,7 +46,7 @@
       </optgroup>
     </select>
     <div class="actions">
-      <input type="file" id="openFiles" accept=".swift,.metal,.png,.jpg,.jpeg,.mp4,.m4v,.mov,.webm,.wav,.mp3,.m4a,.aac,.json,.csv,.txt,.plist,.xcstrings,.zip,.html,.htm" multiple hidden>
+      <input type="file" id="openFiles" accept=".swift,.metal,.png,.jpg,.jpeg,.mp4,.m4v,.mov,.webm,.wav,.mp3,.m4a,.aac,.usdz,.json,.csv,.txt,.plist,.xcstrings,.zip,.html,.htm" multiple hidden>
       <input type="file" id="openPackage" accept=".html,.htm,.zip" hidden>
       <input type="file" id="openFolder" webkitdirectory multiple hidden>
       <button id="import" title="Open a public GitHub repository, local SwiftUI folder or ZIP">Open</button>
@@ -282,7 +283,7 @@
     <p id="fileError" role="alert"></p>
     <div class="actions">
       <button id="removeFile">Remove</button>
-      <input id="attachments" type="file" hidden multiple accept=".swift,.metal,.png,.jpg,.jpeg,.mp4,.m4v,.mov,.webm,.wav,.mp3,.m4a,.aac,.json,.csv,.txt,.plist,.xcstrings,.zip">
+      <input id="attachments" type="file" hidden multiple accept=".swift,.metal,.png,.jpg,.jpeg,.mp4,.m4v,.mov,.webm,.wav,.mp3,.m4a,.aac,.usdz,.json,.csv,.txt,.plist,.xcstrings,.zip">
       <button id="attach">Import files</button>
       <button id="cancelFile">Cancel</button>
       <button id="saveFile">Save</button>

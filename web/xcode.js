@@ -229,7 +229,7 @@ function readTargets(path,source,configsByPath) {
             if(paths.has(child)) entries.add(paths.get(child))
           }
         }
-        if(/\.(?:xcassets|xcdatamodeld?)$/.test(file) || objects[ref]?.lastKnownFileType === 'folder') folders.set(file,new Set())
+        if(/\.(?:xcassets|scnassets|xcdatamodeld?)$/.test(file) || objects[ref]?.lastKnownFileType === 'folder') folders.set(file,new Set())
       }
     }
     for(const groupID of list(target.fileSystemSynchronizedGroups)){

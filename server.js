@@ -171,11 +171,11 @@ const server = createServer(async (req, res) => {
     if (req.method === 'GET' && req.url === '/favicon.ico') return res.writeHead(204).end()
     const pathname = req.url.split('?', 1)[0]
     const app = req.method === 'GET' && /^\/examples\/(\w+)\.json$/.exec(pathname)?.[1]
-    if (app && agentApps.includes(app)) {
-      const folder = 'examples/Agent/' + app + '/'
-      const names = (await readdir(folder)).filter((name) => name.endsWith('.swift')).sort()
+    if (app === 'Slope' || agentApps.includes(app)) {
+      const folder = 'examples/' + (app === 'Slope' ? '' : 'Agent/') + app + '/'
+      const names = (await readdir(folder)).filter((name) => /\.(?:swift|usdz)$/.test(name)).sort()
       const sources = await Promise.all(
-        names.map(async (name) => ({ name, source: await readFile(folder + name, 'utf8') })),
+        names.map(async (name) => ({ name, source: await readFile(folder + name, name.endsWith('.swift') ? 'utf8' : 'base64') })),
       )
       return res.writeHead(200, { 'Content-Type': 'application/json' }).end(JSON.stringify(sources))
     }

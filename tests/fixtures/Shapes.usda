@@ -1,0 +1,126 @@
+#usda 1.0
+# Source of Shapes.usdz. quarters.png is inside it:
+# usdcat Shapes.usda -o Shapes.usdc && usdzip Shapes.usdz Shapes.usdc quarters.png
+(
+    defaultPrim = "Shapes"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+def Xform "Shapes"
+{
+    def Mesh "Panel" (prepend apiSchemas = ["MaterialBindingAPI"])
+    {
+        uniform token subdivisionScheme = "none"
+        int[] faceVertexCounts = [4]
+        int[] faceVertexIndices = [0, 1, 2, 3]
+        rel material:binding = </Shapes/Looks/Picture>
+        point3f[] points = [(-1, -1, 0), (1, -1, 0), (1, 1, 0), (-1, 1, 0)]
+        normal3f[] normals = [(0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1)] (interpolation = "faceVarying")
+        texCoord2f[] primvars:st = [(0, 0), (1, 0), (1, 1), (0, 1)] (interpolation = "faceVarying")
+        int[] primvars:st:indices = [0, 1, 2, 3]
+        double3 xformOp:translate = (-1.5, 0, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+    def Xform "Pair"
+    {
+        double3 xformOp:translate = (1.5, 0, 0)
+        float3 xformOp:translate:pivot = (0, 0.5, 0)
+        float3 xformOp:rotateXYZ = (0, 0, 90)
+        float3 xformOp:scale = (1, 1, 2)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:translate:pivot", "xformOp:rotateXYZ", "xformOp:scale", "!invert!xformOp:translate:pivot"]
+        def Mesh "Halves" (prepend apiSchemas = ["MaterialBindingAPI"])
+        {
+            uniform bool doubleSided = 1
+            uniform token subdivisionScheme = "none"
+            int[] faceVertexCounts = [4, 3, 3]
+            int[] faceVertexIndices = [0, 1, 2, 3, 3, 2, 4, 3, 4, 5]
+            point3f[] points = [(-1, -1, 0), (1, -1, 0), (1, 0, 0), (-1, 0, 0), (1, 1, 0), (-1, 1, 0)]
+            uniform token subsetFamily:materialBind:familyType = "partition"
+            def GeomSubset "lower" (prepend apiSchemas = ["MaterialBindingAPI"])
+            {
+                uniform token elementType = "face"
+                uniform token familyName = "materialBind"
+                int[] indices = [0]
+                rel material:binding = </Shapes/Looks/Magenta>
+            }
+            def GeomSubset "upper" (prepend apiSchemas = ["MaterialBindingAPI"])
+            {
+                uniform token elementType = "face"
+                uniform token familyName = "materialBind"
+                int[] indices = [1, 2]
+                rel material:binding = </Shapes/Looks/Cyan>
+            }
+        }
+    }
+    def Xform "Turned"
+    {
+        quatf xformOp:orient = (0.5, 0.5, 0.5, 0.5)
+        double3 xformOp:translate = (0, 3, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        def Mesh "Hidden" (prepend apiSchemas = ["MaterialBindingAPI"])
+        {
+            token visibility = "invisible"
+            uniform token subdivisionScheme = "none"
+            int[] faceVertexCounts = [3]
+            int[] faceVertexIndices = [0, 1, 2]
+            rel material:binding = </Shapes/Looks/Cyan>
+            point3f[] points = [(-9, -9, 2), (9, -9, 2), (0, 9, 2)]
+        }
+    }
+    def Xform "Placed"
+    {
+        matrix4d xformOp:transform = ((0, 2, 0, 0), (-2, 0, 0, 0), (0, 0, 2, 0), (1, 2, 3, 1))
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+    def Scope "Looks"
+    {
+        def Material "Picture"
+        {
+            token outputs:surface.connect = </Shapes/Looks/Picture/surface.outputs:surface>
+            def Shader "surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor.connect = </Shapes/Looks/Picture/image.outputs:rgb>
+                float inputs:roughness = 0.9
+                token outputs:surface
+            }
+            def Shader "image"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @quarters.png@
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float2 inputs:st.connect = </Shapes/Looks/Picture/reader.outputs:result>
+                float3 outputs:rgb
+            }
+            def Shader "reader"
+            {
+                uniform token info:id = "UsdPrimvarReader_float2"
+                string inputs:varname = "st"
+                float2 outputs:result
+            }
+        }
+        def Material "Magenta"
+        {
+            token outputs:surface.connect = </Shapes/Looks/Magenta/surface.outputs:surface>
+            def Shader "surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (1, 0, 1)
+                float inputs:roughness = 0.9
+                token outputs:surface
+            }
+        }
+        def Material "Cyan"
+        {
+            token outputs:surface.connect = </Shapes/Looks/Cyan/surface.outputs:surface>
+            def Shader "surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0, 1, 1)
+                float inputs:roughness = 0.9
+                token outputs:surface
+            }
+        }
+    }
+}

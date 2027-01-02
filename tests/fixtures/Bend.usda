@@ -1,0 +1,57 @@
+#usda 1.0
+# Source of Bend.usdz:
+# usdcat Bend.usda -o Bend.usdc && usdzip Bend.usdz Bend.usdc
+(
+    defaultPrim = "Arm"
+    startTimeCode = 0
+    endTimeCode = 60
+    timeCodesPerSecond = 30
+    framesPerSecond = 30
+    upAxis = "Y"
+)
+def SkelRoot "Arm"
+{
+        def Mesh "Bar" (prepend apiSchemas = ["SkelBindingAPI", "MaterialBindingAPI"])
+        {
+            uniform bool doubleSided = 1
+            uniform token subdivisionScheme = "none"
+            int[] faceVertexCounts = [4, 4, 4, 4, 4, 4, 4, 4]
+            int[] faceVertexIndices = [0, 1, 3, 2, 2, 3, 5, 4, 4, 5, 7, 6, 6, 7, 9, 8, 8, 9, 11, 10, 10, 11, 13, 12, 12, 13, 15, 14, 14, 15, 17, 16]
+            point3f[] points = [(-0.2, 0.0, 0), (0.2, 0.0, 0), (-0.2, 0.25, 0), (0.2, 0.25, 0), (-0.2, 0.5, 0), (0.2, 0.5, 0), (-0.2, 0.75, 0), (0.2, 0.75, 0), (-0.2, 1.0, 0), (0.2, 1.0, 0), (-0.2, 1.25, 0), (0.2, 1.25, 0), (-0.2, 1.5, 0), (0.2, 1.5, 0), (-0.2, 1.75, 0), (0.2, 1.75, 0), (-0.2, 2.0, 0), (0.2, 2.0, 0)]
+            int[] primvars:skel:jointIndices = [0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1] (elementSize = 2
+                interpolation = "vertex")
+            float[] primvars:skel:jointWeights = [1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 0.5, 0.5, 0.5, 0.5, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1] (elementSize = 2
+                interpolation = "vertex")
+            matrix4d primvars:skel:geomBindTransform = ((1,0,0,0),(0,1,0,0),(0,0,1,0),(0,0,0,1))
+            rel skel:skeleton = </Arm/Rig>
+            rel material:binding = </Arm/Glow>
+        }
+        def Material "Glow"
+        {
+            token outputs:surface.connect = </Arm/Glow/S.outputs:surface>
+            def Shader "S"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (1, 1, 1)
+                token outputs:surface
+            }
+        }
+        def Skeleton "Rig" (prepend apiSchemas = ["SkelBindingAPI"])
+        {
+            uniform token[] joints = ["Base", "Base/Tip"]
+            uniform matrix4d[] bindTransforms = [((1,0,0,0),(0,1,0,0),(0,0,1,0),(0,0,0,1)), ((1,0,0,0),(0,1,0,0),(0,0,1,0),(0,1,0,1))]
+            uniform matrix4d[] restTransforms = [((1,0,0,0),(0,1,0,0),(0,0,1,0),(0,0,0,1)), ((1,0,0,0),(0,1,0,0),(0,0,1,0),(0,1,0,1))]
+            rel skel:animationSource = </Arm/Rig/Move>
+            def SkelAnimation "Move"
+            {
+                uniform token[] joints = ["Base", "Base/Tip"]
+                quatf[] rotations.timeSamples = {
+                    0: [(1,0,0,0), (1.0, 0, 0, 0.0)],
+                    30: [(1,0,0,0), (0.7071068, 0, 0, 0.7071068)],
+                    60: [(1,0,0,0), (0.7071068, 0, 0, 0.7071068)],
+                }
+                float3[] translations = [(0,0,0), (0,1,0)]
+                half3[] scales = [(1,1,1), (1,1,1)]
+            }
+        }
+}

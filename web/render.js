@@ -34,13 +34,15 @@ import { modifier, appearing, textTransition } from './modifiers.js'
 import { imageIndex } from './assets.js'
 import { artworkDecoder } from './catalog-art.js'
 import { bundleFile } from './project.js'
+import { mediaBytes, modelFile } from './media.js'
 import { languages } from './locales.js'
 import { appPreferences } from './preferences.js'
 import { deviceSession } from './devices.js'
 import {previewRequests} from './requests.js'
 import {documentDialogs} from './documents.js'
 import { createEffect } from './effects.js'
-import { createScene } from './scene3d.js'
+import { createScene, sceneResource } from './scene3d.js'
+import { readModel } from './usd.js'
 import { layer, layout } from './layout.js'
 import { draw } from './graphics.js'
 import {cssGradient,paintsPath} from './gradients.js'
@@ -819,7 +821,7 @@ export function mount(
           repaint??=requestAnimationFrame(()=>{
             repaint=undefined
             for(const el of redraws)if(el.isConnected && nodes.has(el.nodeID)){
-              if(el.dataset.view==='shader')el.gpu?.request()
+              if(el.dataset.view==='shader'||el.dataset.view==='scene3D')el.gpu?.request()
               else draw(el,tint)
             }
             redraws.clear()
@@ -1276,7 +1278,7 @@ export function mount(
     }
     if (kind === 'gesture') gestures(el, send)
     if (kind === 'navigation') navigationEdge(el,send)
-    if (kind === 'canvas'||kind==='shader') el.resolveImage=resolveImage
+    if (kind === 'canvas'||kind==='shader'||kind==='scene3D') el.resolveImage=resolveImage
     if (['canvas', 'shape', 'scene3D', 'shader'].includes(kind))
       el.append(document.createElement('canvas'))
     if (['geometry', 'canvas', 'shape', 'uiHost', 'scene3D', 'shader','fitting','candidate'].includes(kind))
@@ -1318,6 +1320,11 @@ export function mount(
             : utf8.decode(new Uint8Array(buffer, i * 4, len))
         i += Math.ceil(len / 4)
         const el = nodes.get(id) || create(id, kind)
+        if (kind === 'effect' && /^scene(?:Mesh|Model|Clip|Image [a-z]+)\0/.test(value)) {
+          el.sceneResource = sceneResource(value, model)
+          el.style.display = 'none'
+          continue
+        }
         if(tag>>>30 || el.explicitDirection){
           el.explicitDirection=tag>>>30
           if(el.explicitDirection)el.dir=tag>>>31?'rtl':'ltr'
@@ -1875,6 +1882,16 @@ export function mount(
     } catch (error) {
       fail(error.message)
     }
+  }
+  // A model file by its path in the app, read when a scene first shows it.
+  const models=new Map()
+  function model(path) {
+    if (!models.has(path)) {
+      const file = files.find((f) => modelFile(f.name) && '/Pocket' + (f.module ? '.' + f.module : '') + '.bundle/' + f.name === path)
+      if (!file) throw Error('Missing model ' + path)
+      models.set(path, readModel(mediaBytes(file.source)))
+    }
+    return models.get(path)
   }
   const resources=files.filter(f=>bundleFile(f.name)).map(f=>[f.name,f.source,f.module])
   for(const [name,text] of downloads.bundleDefaults){

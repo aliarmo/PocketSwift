@@ -1,0 +1,31 @@
+#usda 1.0
+# Source of Left.usdz:
+# usdcat Left.usda -o Left.usdc && usdzip Left.usdz Left.usdc
+(
+    defaultPrim = "Arm"
+    startTimeCode = 0
+    endTimeCode = 15
+    timeCodesPerSecond = 30
+    framesPerSecond = 30
+    upAxis = "Y"
+)
+def SkelRoot "Arm"
+{
+        def Skeleton "Rig" (prepend apiSchemas = ["SkelBindingAPI"])
+        {
+            uniform token[] joints = ["Base", "Base/Tip"]
+            uniform matrix4d[] bindTransforms = [((1,0,0,0),(0,1,0,0),(0,0,1,0),(0,0,0,1)), ((1,0,0,0),(0,1,0,0),(0,0,1,0),(0,1,0,1))]
+            uniform matrix4d[] restTransforms = [((1,0,0,0),(0,1,0,0),(0,0,1,0),(0,0,0,1)), ((1,0,0,0),(0,1,0,0),(0,0,1,0),(0,1,0,1))]
+            rel skel:animationSource = </Arm/Rig/Move>
+            def SkelAnimation "Move"
+            {
+                uniform token[] joints = ["Base", "Base/Tip"]
+                quatf[] rotations.timeSamples = {
+                    0: [(1,0,0,0), (0.7071068, 0, 0, -0.7071068)],
+                    15: [(1,0,0,0), (0.7071068, 0, 0, -0.7071068)],
+                }
+                float3[] translations = [(0,0,0), (0,1,0)]
+                half3[] scales = [(1,1,1), (1,1,1)]
+            }
+        }
+}

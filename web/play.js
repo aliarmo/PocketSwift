@@ -3,7 +3,7 @@ import { mount } from './render.js'
 import { deviceControls } from './device.js'
 import { download, xcodeArchive } from './files.js'
 import { localAsset } from './project.js'
-import {mediaFile,inspectMedia} from './media.js'
+import {binaryFile,inspectMedia} from './media.js'
 import { inspectArtwork } from './catalog-art.js'
 import { frames, downloadPNG } from './capture.js'
 import { vector } from './graphics.js'
@@ -419,7 +419,7 @@ function viewSource(control) {
     copyButton.hidden = pre.hidden = asset
     image.hidden = !asset
     if (asset) {
-      if(mediaFile(f.name))inspectMedia(image,f)
+      if(binaryFile(f.name))inspectMedia(image,f)
       else inspectArtwork(image,f)
       return
     }

@@ -8,7 +8,7 @@ PocketSwift 提供两个执行环境。**Browser** 在浏览器 Worker 中运行
 
 | 环节 | 实现和边界 |
 | --- | --- |
-| 输入 | 编辑和导入多文件、目录、ZIP、PNG/JPEG 图片集与 Metal。原有 App 直接导出源文件。可给独立 View 生成入口 |
+| 输入 | 编辑和导入多文件、目录、ZIP、PNG/JPEG 图片集、USDZ 模型与 Metal。原有 App 直接导出源文件。可给独立 View 生成入口 |
 | 组件预览 | 可在 App 与多个具名 `#Preview` 之间选择。支持单行 `@Previewable @State`。提取入口时跳过注释、字符串和嵌套花括号。宏参数中的设备和 traits 没有完整语义 |
 | 运行 | 本地 Swift 6.3 → WASI Preview 1。Rust 处理身份、属性、排序和布局标志 |
 | 设备与窗口 | Browser 提供手机、折叠屏、平板和全窗口预设，覆盖尺寸类别、显示倍率与安全区，另有自定义尺寸、iPhone、iPad、Duo、主题和文字大小。改变布局保留当前状态。原生换设备时要重新启动 |
@@ -28,7 +28,7 @@ PocketSwift 提供两个执行环境。**Browser** 在浏览器 Worker 中运行
 | 事件与并发 | onAppear、onDisappear、onChange、task(id:)、Swift actor、Task、计时器、延迟调用和取消 | Swift 单 Worker 执行队列，使用指定版本的实验性执行器接口。没有完整的 Combine 或多线程 GCD。[异步](../tests/async.test.js) 与[时钟](../tests/clock.test.js) |
 | 手势与动画 | 拖动、双击、长按、捏合、旋转、Option / Alt 模拟双指。TimelineView、弹簧、延迟、重复、显式动画和局部动画 | 浏览器 Pointer Events 与 Web Animations 实现。手势之间的优先级和中断语义有差异。[设备](../tests/devices.test.js) 与[动效](../tests/motion.test.js) |
 | 图片与设备 | 图片集的深浅色和倍率、PhotosPicker、选择图片后加载 Data、相机、定位 | 设备能力受浏览器权限、上下文及硬件限制。系统图标为自绘子集。隔离快照限制设备和网络访问。[Field Notes](../examples/FieldNotes/) |
-| 2D 与 3D | Shape、Path、Canvas，WebGL2 实例绘制，SceneKit 常见几何体、相机、灯光、材质和节点动画 | 简单大批量填充才使用实例绘制。3D 需要 WebGL2，缺少完整场景文件、物理与材质系统。没有通用 Lottie 接口。[Prism](../examples/Prism/) |
+| 2D 与 3D | Shape、Path、Canvas，WebGL2 实例绘制，SceneKit 常见几何体、自定义网格（顶点、法线、顶点颜色、贴图坐标）、颜色贴图和法线贴图、USDZ 模型文件和骨骼动画（多段可混合）、基于物理的材质（粗糙度和金属度）、一个平行光的投影阴影、雾、背景图、相机、灯光、材质和节点动画 | 简单大批量填充才使用实例绘制。3D 需要 WebGL2，缺少粒子、物理与环境光照。模型只读二进制 USD 内容，每个顶点最多跟随四根骨头，忽略表情变形、不带骨骼的物体动画、细分曲面、粗糙度贴图和透明贴图。贴图只用于带贴图坐标的自定义网格和模型，自定义网格只使用第一个材质。[网格、贴图、阴影和雾](../tests/mesh.test.js)，[模型文件](../tests/model.test.js)。没有通用 Lottie 接口。[Prism](../examples/Prism/) |
 | 嵌入系统视图 | UIViewRepresentable、基础 UIView、UILabel、UIButton、部分锚点约束、简单 Metal 颜色效果 | Rust 约束求解每个根最多 128 个子视图。只转换受支持的 `[[stitchable]]` 颜色运算到 GLSL。复杂 UIKit 和 Metal 代码应使用原生模式 |
 
 两种源码编译路径均以一个 target 为单位。不会自动安装 SwiftPM、Pods 或工程插件，也不执行第三方 Xcode 构建脚本。完整 UIKit、SceneKit、Metal 或其他 Apple API 的行为以对应版本的 Apple SDK 及设备为准。

@@ -1,5 +1,6 @@
 import { Directory,File,OpenFile,OpenDirectory,PreopenDirectory,wasi } from '@bjorn3/browser_wasi_shim'
-import {mediaBytes,mediaFile} from './media.js'
+import {mediaBytes,binaryFile,modelFile} from './media.js'
+import {readModel,modelOutline} from './usd.js'
 
 const utf8=new TextEncoder()
 const decoder=new TextDecoder()
@@ -104,6 +105,11 @@ function volume(path,contents,writable=false,changed){
   }
   return guard(root)
 }
+// SceneKit loads a model from its outline: nodes, materials and mesh numbers.
+// The page reads the meshes and images from the same file.
+function outline(bytes){
+  try{return modelOutline(readModel(bytes))}catch(error){return 'error\t'+error.message}
+}
 export function programFiles(memory){
   const inbox=volume('/Pocket.inbox',new Map())
   let sandbox,dirty=false
@@ -132,6 +138,7 @@ export function programFiles(memory){
       }
       roots.push(sandbox)
       const bundles=new Map()
+      const outlines=new Map()
       for(const [name,text,module] of resources??[]){
         const parts=typeof name==='string'?name.split('/'):[]
         if(!parts.length||parts.length>12||!parts.every(validDocumentName)||module!=null&&!/^[A-Za-z][A-Za-z0-9_]{0,63}$/.test(module))
@@ -147,8 +154,11 @@ export function programFiles(memory){
           contents=dir.contents
         }
         if(contents.has(filename))throw Error('Duplicate resource path.')
-        contents.set(filename,new File(mediaFile(name)?mediaBytes(text):utf8.encode(text),{readonly:true}))
+        const bytes=binaryFile(name)?mediaBytes(text):utf8.encode(text)
+        contents.set(filename,new File(bytes,{readonly:true}))
+        if(modelFile(name))outlines.set((folder+'/'+name).replaceAll('/','|'),new File(utf8.encode(outline(bytes)),{readonly:true}))
       }
+      if(outlines.size)roots.push(volume('/Pocket.models',outlines))
       for(const [folder,contents] of bundles)roots.push(volume(folder,contents))
       return roots
     },

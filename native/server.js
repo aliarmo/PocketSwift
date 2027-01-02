@@ -16,7 +16,7 @@ import { needsCSQLite, moduleDirectories } from '../web/modules.js'
 import { sqliteSystemFiles } from '../web/system-sqlite.js'
 import { languagePath,stringCatalog } from '../web/locales.js'
 import { validate, imageFile, minimumIOS, bundleFile, isolatesApp, swift6App } from '../web/project.js'
-import {mediaFile} from '../web/media.js'
+import {binaryFile} from '../web/media.js'
 import {infoPlist} from '../web/info.js'
 import {activityPlist} from '../web/live-activity.js'
 import {modelContents,legacyIdentityFiles} from '../web/data-model.js'
@@ -222,7 +222,7 @@ export async function build(inputs) {
         const dir=file.module?'Pocket.'+file.module+'.bundle':''
         const output=join(stage,'Pocket.app',dir,file.name)
         await mkdir(dirname(output),{recursive:true})
-        await writeFile(output,file.source,{flag:'wx',encoding:mediaFile(file.name)?'base64':'utf8'})
+        await writeFile(output,file.source,{flag:'wx',encoding:binaryFile(file.name)?'base64':'utf8'})
         continue
       }
       const lang=languagePath(file.name)

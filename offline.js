@@ -71,8 +71,10 @@ const notices = (play = false, files = []) =>
       'notices/ICU.txt',
       'notices/Rust.txt',
       'notices/browser-wasi-shim.txt',
+      'notices/three.txt',
+      'node_modules/fflate/LICENSE',
       'node_modules/@noble/hashes/LICENSE',
-      ...(play ? ['node_modules/fflate/LICENSE', 'node_modules/highlight.js/LICENSE'] : []),
+      ...(play ? ['node_modules/highlight.js/LICENSE'] : []),
     ].map(read),
   ).then((parts) => parts.concat(dependencyNotices(files)).join('\n'))
 

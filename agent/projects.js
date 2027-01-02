@@ -1,13 +1,15 @@
 import { mkdir, readFile, readdir, rename, rm, writeFile } from 'node:fs/promises'
 import { homedir } from 'node:os'
 import { join } from 'node:path'
+import { modelFile } from '../web/media.js'
 import { fileLabel, validate } from '../web/project.js'
 
 // <home>/<id>/App holds the plain files the agent can edit. The conversation,
 // the complete project and its versions stay outside that directory. A project
 // written by an agent outside PocketSwift keeps its files in state.dir instead.
 const home = () => process.env.POCKET_AGENT_HOME || join(homedir(), 'PocketSwift')
-const editable = /^(?!\.)[^/]+\.(?:swift|metal|json|csv|txt|md|markdown|plist|xcstrings)$/
+const editable = /^(?!\.)[^/]+\.(?:swift|metal|json|csv|txt|md|markdown|plist|xcstrings|usdz)$/
+const encoding = (name) => (modelFile(name) ? 'base64' : 'utf8')
 const plain = (file) => !file.module && !file.namespace && editable.test(file.name)
 export const validId = (id) => typeof id === 'string' && /^\d{8}-[\da-f]{8}$/.test(id)
 
@@ -61,7 +63,7 @@ export async function openProject(id, external) {
         // An outside agent may have edited this file since the page last saw it.
         if (state.dir && known.get(name) === source) continue
         const path = join(dir, name)
-        if (await readFile(path, 'utf8').catch(() => null) !== source) await writeFile(path, source)
+        if (await readFile(path, encoding(name)).catch(() => null) !== source) await writeFile(path, source, encoding(name))
       }
       files = next
       await this.store()
@@ -85,7 +87,7 @@ export async function openProject(id, external) {
       const sources = new Map()
       for (const entry of entries) {
         if (!entry.isFile() || !editable.test(entry.name)) continue
-        const source = await readFile(join(dir, entry.name), 'utf8')
+        const source = await readFile(join(dir, entry.name), encoding(entry.name))
         if (source.trim()) sources.set(entry.name, source)
       }
       const write = [], remove = [], next = []

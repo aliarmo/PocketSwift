@@ -78,6 +78,10 @@ Choose **Compare → Link touches**. In Prism, tap **Switch finish** once on the
 
 The browser covers a subset of SwiftUI, UIKit, SceneKit and Metal. Layout, system controls, text, gestures and permissions can differ. The simulator is useful for catching these gaps. A saved HTML preview runs the browser version. A saved comparison contains still frames.
 
+## Use 3D models
+
+Import a `.usdz` file, or put it in the project directory of your agent, and load it with `SCNScene(named: "Rider.usdz")`. Node hierarchies, polygon meshes, color textures, normal maps, roughness and metalness work. Keep colors in a texture, because SceneKit on iOS ignores vertex colors in USDZ files. Skeletal animations play and repeat by themselves, and `animationPlayer(forKey:)` controls playback, speed and blending. Put each further animation in a file of its own with the same bone names and add it to the same skeleton with `addAnimationPlayer`, as [Slope](../examples/Slope) does. Morph targets and animations of objects without a skeleton do not play. Export other formats to USDZ in Blender first.
+
 ## Export from the terminal
 
 ```sh
@@ -118,6 +122,7 @@ Under **Made with Agent**, the example menu lists nine apps that Claude Code wro
 | Example | Try this |
 | --- | --- |
 | [Bloom](../examples/Bloom.swift) · [Orbit](../examples/Orbit.swift) | Change a Swift value during animation. Drag to rotate or move the orbit |
+| [Slope](../examples/Slope) | Steer a snowboarder made in Blender, loaded from a USDZ file with skeletal animations, through a SceneKit scene with custom meshes, shadows and fog, tap Flip in the air and restart after a crash |
 | [Prism](../examples/Prism) | Switch a 3D material, inspect the Metal effect and compare it with iOS |
 | [Closet](../examples/Closet) | Save an outfit to a calendar, choose a photo and run a single component preview |
 | [Daybook](../examples/Daybook.swift) · [Queue](../examples/Queue.swift) | Edit notes and reorder rows while preserving per-item state |

@@ -1,7 +1,7 @@
 {
   "name": "pocketswift",
   "version": "0.1.0",
-  "description": "The open-source alternative to the iPhone app preview in OpenAI's Codex Cloud. Describe it, tap it.",
+  "description": "The open-source alternative to the iPhone app preview in OpenAI's Codex Cloud.",
   "keywords": [
     "swiftui",
     "swift",
@@ -29,6 +29,7 @@
     "showcase": "npm run build && node scripts/showcase.mjs",
     "check:showcase": "npm run build && node scripts/check-showcase.mjs",
     "media": "node scripts/media.mjs",
+    "gifs": "node scripts/gifs.mjs",
     "kit": "node scripts/launch.mjs",
     "test:kit": "node --test tests/launch.mjs",
     "gallery": "npm run build && node scripts/gallery.mjs",
@@ -43,6 +44,7 @@
     "bench:native": "npm run build && node --test bench/stream.mjs",
     "bench:interaction": "npm run build && node --test bench/interaction.mjs",
     "test:native": "npm run build && node --test --test-concurrency=1 tests/examples.mjs tests/native.mjs tests/duo.mjs tests/toolbar.mjs tests/bloom.mjs",
+    "bench:xcode": "npm run build && node bench/xcode.mjs",
     "bench:fidelity": "npm run build && node --test bench/fidelity.mjs",
     "bench:reorder": "npm run build && node --test bench/reorder.mjs",
     "bench:offline": "node bench/offline.mjs",

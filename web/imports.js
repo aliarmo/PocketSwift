@@ -9,7 +9,7 @@ import {sourceBudget,zipBudget,packageLimit,checkoutName} from './package-pins.j
 import { colorVariants } from './colors.js'
 import { languagePath,stringsFile,stringCatalog } from './locales.js'
 import { assetName, encodeImage } from './assets.js'
-import {mediaFile} from './media.js'
+import {binaryFile,modelFile} from './media.js'
 import {symbolPath} from './symbol-asset.js'
 import { validate, imageFile, colorFile, MAX_SOURCE, textBudget, MAX_IMAGES, MAX_FILES, bundleFile, plistResource, selectionLimits } from './project.js'
 
@@ -33,7 +33,7 @@ function resource(path, target) {
   if (!bundleFile(path) || /(?:^|\/)[^/]+\.xcassets\//.test(path)) return false
   if (path.endsWith('.plist')&&!plistResource(path)) return false
   if (/(?:^|\/)(?:package(?:-lock)?|Contents|tsconfig|[^/]*(?:credentials|secrets?))\.json$/i.test(path)) return false
-  return target || !path.includes('/') || /(?:^|\/)Resources?\//i.test(path)
+  return target || !path.includes('/') || modelFile(path) || /(?:^|\/)Resources?\//i.test(path)
 }
 
 // Load only resource metadata. The field names below describe files already
@@ -225,7 +225,7 @@ export function projectLoader(choose,resolvePackages) {
         if(!selectedModel(path,current))return false
         if(n>524288)throw Error('Core Data model exceeds 512 KiB.')
       }else if (!license && !languagePath(path) && !stringCatalog(path) && !resource(path,target) && !symbolPath(path) && !pdfAsset(path) && !/\.(?:swift|metal|png|jpe?g)$/i.test(path)) return false
-      if (imageFile(path)||symbolPath(path)||mediaFile(path)) {
+      if (imageFile(path)||symbolPath(path)||binaryFile(path)) {
         images+=n
         if(images>MAX_IMAGES)throw Error('Images and media exceed '+(MAX_IMAGES>>20)+' MiB. Check '+path+'.')
       }else charge(path,n,selected?.moduleFor?.(path))
@@ -292,10 +292,10 @@ export function projectLoader(choose,resolvePackages) {
       )
       if(target.endsWith('.plist')&&!plistResource(target,decoder.decode(data)))continue
       put(path,{
-        name: owner(path)?.bundlePath?.(path)??target,
+        name: owner(path)?.bundlePath?.(path)??/[^/]+\.scnassets\/.+\.usdz$/i.exec(path)?.[0]??target,
         ...namespaceInfo(path),
         ...(minimumIOS && target.endsWith('.swift') ? {minimumIOS} : {}),
-        source: imageFile(target)||mediaFile(target) ? encodeImage(data) : bundleFile(target) || stringCatalog(target) ?
+        source: imageFile(target)||binaryFile(target) ? encodeImage(data) : bundleFile(target) || stringCatalog(target) ?
           new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(data) : decoder.decode(data),
       })
     }

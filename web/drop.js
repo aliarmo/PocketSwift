@@ -1,5 +1,5 @@
 import { excluded } from './imports.js'
-import {mediaFile} from './media.js'
+import {binaryFile} from './media.js'
 import {licensePath} from './modules.js'
 import {inPods,podMetadata} from './pods.js'
 
@@ -20,7 +20,7 @@ export async function droppedFiles(transfer) {
     if(excluded(path,true))return
     if(entry.isFile){
       if(inPods(path)&&!podMetadata(path)&&!licensePath(path)&&!path.endsWith('.swift'))return
-      if(!podMetadata(path)&&!licensePath(path)&&!mediaFile(path)&&!/(?:^contents$|\.(?:swift|metal|png|jpe?g|pdf|strings|stringsdict|xcstrings|pbxproj|ya?ml|json|csv|txt|plist|resolved|xccurrentversion)$)/i.test(entry.name)) return
+      if(!podMetadata(path)&&!licensePath(path)&&!binaryFile(path)&&!/(?:^contents$|\.(?:swift|metal|png|jpe?g|pdf|strings|stringsdict|xcstrings|pbxproj|ya?ml|json|csv|txt|plist|resolved|xccurrentversion)$)/i.test(entry.name)) return
       const file=await new Promise((resolve,reject)=>entry.file(resolve,reject))
       result.push({
         name:file.name,webkitRelativePath:path,size:file.size,arrayBuffer:()=>file.arrayBuffer()

@@ -3,7 +3,7 @@ import { zipSync, strToU8 } from 'fflate'
 import {activityInfo} from './live-activity.js'
 import { projectEntries } from './assets.js'
 import { xcodeProject, imageFile } from './project.js'
-import {mediaBytes,mediaFile} from './media.js'
+import {mediaBytes,binaryFile} from './media.js'
 import { appTarget } from './swift.js'
 import { needsCSQLite, packageManifest } from './modules.js'
 import { sqliteSystemFiles } from './system-sqlite.js'
@@ -33,7 +33,7 @@ export function xcodeArchive(files, template, selection, options = {}) {
     entries['Pocket/PocketLibraries/Sources/CSQLite/'+name]=strToU8(source)
   for (const { name, source, module } of projectEntries(files)){
     const dir=module?'Pocket/PocketLibraries/Sources/'+module+'/':'Pocket/'
-    entries[dir+name] = imageFile(name)||mediaFile(name)
+    entries[dir+name] = imageFile(name)||binaryFile(name)
       ? [mediaBytes(source), { level: 0 }]
       : strToU8(source)
   }

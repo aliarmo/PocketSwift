@@ -1,6 +1,6 @@
 // One app target. Never execute imported manifests, shell phases or build settings.
 import { colorVariants } from './colors.js'
-import {containerType,mediaFile,mediaType,mediaBytes} from './media.js'
+import {containerType,mediaFile,mediaType,mediaBytes,modelFile,binaryFile} from './media.js'
 import { swiftCode } from './lex.js'
 import { numericsModule,numericsFile } from './numerics.js'
 import {symbolFile,symbolURL,symbolPaths} from './symbol-asset.js'
@@ -8,18 +8,18 @@ import {embedActivities} from './live-activity.js'
 import {validateInfo,infoSettings,appInfo} from './info.js'
 import {dataModelFile,readDataModel,legacyIdentityFiles} from './data-model.js'
 import {languageOf,languageFile,stringsTable,readStrings,readCatalog,stringCatalog} from './locales.js'
-export const allowed = /^(?![. ])(?!.*\.\.)[\p{L}\p{N}_ .@+-]+\.(swift|metal|png|jpe?g|pdf|symbolset|colorset|json|csv|txt|md|markdown|plist|xcdatamodel|mp4|m4v|mov|webm|mp3|wav|m4a|aac)$/u
+export const allowed = /^(?![. ])(?!.*\.\.)[\p{L}\p{N}_ .@+-]+\.(swift|metal|png|jpe?g|pdf|symbolset|colorset|json|csv|txt|md|markdown|plist|xcdatamodel|mp4|m4v|mov|webm|mp3|wav|m4a|aac|usdz)$/u
 // Asset set names are catalog keys, not Swift identifiers. Keep source
 // filenames constrained while preserving punctuation in designer labels.
 const catalogName=/^(?![. ])(?!.*\.\.)[\p{L}\p{M}\p{N}_ .@+·,&()'!-]+\.(?:png|jpe?g|pdf|symbolset|colorset)$/u
-export const bundleFile = name => /\.(json|csv|txt|md|markdown|plist)$/.test(name)||mediaFile(name)
+export const bundleFile = name => /\.(json|csv|txt|md|markdown|plist)$/.test(name)||binaryFile(name)
 function copiedResource(name){
   if(!bundleFile(name)||!name.includes('/'))return false
   const parts=name.split('/')
   // Resource directories never contain source, build products or metadata.
   // Restrict every component before using it as a native or Xcode path.
   return parts.length<=12 && allowed.test(parts.pop()) &&
-    parts.every(part=>/^(?! )[\p{L}\p{M}\p{N}_ @+-]+(?<! )$/u.test(part))
+    parts.every(part=>/^(?! )[\p{L}\p{M}\p{N}_ @+-]+(?<! )(?:\.scnassets)?$/u.test(part))
 }
 // Data resources only. Xcode settings, service configurations and signing
 // metadata don't belong in the preview or its downloadable project.
@@ -93,7 +93,7 @@ const reserved=/^(?:Swift|SwiftUI|Foundation|FoundationEssentials|FoundationNetw
 export const validModule=name=>name===numericsModule||name==='Charts'||name==='App'||typeof name==='string'&&/^[A-Za-z][A-Za-z0-9_]{0,63}$/.test(name)&&!reserved.test(name)&&!/^PocketFrameworks$/i.test(name)
 export const imageFile = (name) => /\.(png|jpe?g|pdf)$/i.test(name)
 export const artworkFile=name=>imageFile(name)||symbolFile(name)
-export const localAsset=name=>artworkFile(name)||mediaFile(name)
+export const localAsset=name=>artworkFile(name)||binaryFile(name)
 // Compiling the browser preview needs asset identifiers, never their pixels.
 // The validated originals remain in the editor for rendering and export.
 export function browserInputs(files) {
@@ -162,7 +162,7 @@ export function validate(files,{artworkReferences=false}={}) {
       (file.artworkReference===undefined ? typeof file.source !== 'string' :
         !artworkReferences || file.artworkReference!==true || file.source!==undefined || !localAsset(file.name))
     )
-      throw Error('Use simple Swift, Metal, catalog, image, audio, video, JSON, CSV, XML plist or TXT filenames.')
+      throw Error('Use simple Swift, Metal, catalog, image, audio, video, USDZ, JSON, CSV, XML plist or TXT filenames.')
     if(file.activity!==undefined && (
       !['widget','shared'].includes(file.activity)||file.module!==undefined||!file.name.endsWith('.swift')
     ))throw Error('Expected a Swift file shared with or owned by a Live Activity widget.')
@@ -198,14 +198,16 @@ export function validate(files,{artworkReferences=false}={}) {
       throw Error('Expected a numeric iOS deployment version.')
     if (names.has(key)) throw Error('Duplicate filename: ' + file.name)
     names.add(key)
-    if(mediaFile(file.name)){
+    if(binaryFile(file.name)){
       if(file.artworkReference)continue
       const text=file.source
       const expected=mediaType(file.name)
       if(text.length%4 || !/^[a-zA-Z0-9+/]+={0,2}$/.test(text))
         throw Error('Invalid media data in '+file.name)
       const type=containerType(mediaBytes(text.slice(0,32)),expected)
-      if(!type || type.split('/')[0]!==expected.split('/')[0])
+      if(modelFile(file.name)){
+        if(!text.startsWith('UEsDB'))throw Error('Expected a USDZ model in '+file.name)
+      }else if(!type || type.split('/')[0]!==expected.split('/')[0])
         throw Error('Expected a supported audio or video file in '+file.name)
       images+=text.length*.75-(text.endsWith('==')?2:text.endsWith('=')?1:0)
       continue
@@ -328,7 +330,7 @@ export function xcodeProject(template, files) {
       return
     }
     const image = name === 'Assets.xcassets'
-    const type = folder?'folder':mediaFile(name)?'file':dataModelFile(name)?'wrapper.xcdatamodel':stringCatalog(name)?'text.json.xcstrings':name.endsWith('.plist')?'text.plist.xml':bundleFile(name) ? (name.endsWith('.json') ? 'text.json' : 'text') : image
+    const type = folder?'folder':binaryFile(name)?'file':dataModelFile(name)?'wrapper.xcdatamodel':stringCatalog(name)?'text.json.xcstrings':name.endsWith('.plist')?'text.plist.xml':bundleFile(name) ? (name.endsWith('.json') ? 'text.json' : 'text') : image
       ? 'folder.assetcatalog'
       : name.endsWith('.metal')
         ? 'sourcecode.metal'

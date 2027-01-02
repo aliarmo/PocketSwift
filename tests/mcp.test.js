@@ -44,7 +44,7 @@ function connect(t, home, commands = {}) {
 
 test('an outside agent edits, repairs and continues a live app over MCP', { timeout: 180000 }, async (t) => {
   const home = await mkdtemp(join(tmpdir(), 'pocket-mcp-'))
-  t.after(() => rm(home, { recursive: true, force: true }))
+  t.after(() => rm(home, { recursive: true, force: true, maxRetries: 5 }))
   const directory = join(home, 'Habit Tracker'), file = join(directory, 'App.swift')
   const { child, rpc, call } = connect(t, home)
 
@@ -162,7 +162,7 @@ test('an outside agent edits, repairs and continues a live app over MCP', { time
 
 test('the page continues an outside project in a new session and tells the outside agent', { timeout: 180000 }, async (t) => {
   const home = await mkdtemp(join(tmpdir(), 'pocket-mcp-'))
-  t.after(() => rm(home, { recursive: true, force: true }))
+  t.after(() => rm(home, { recursive: true, force: true, maxRetries: 5 }))
   const directory = join(home, 'Habits'), file = join(directory, 'App.swift')
   const { call } = connect(t, home, { POCKET_CLAUDE: fileURLToPath(new URL('fixtures/fake-claude.mjs', import.meta.url)) })
   const calls = async () => (await readFile(join(home, 'store', 'calls.jsonl'), 'utf8')).trim().split('\n').map(JSON.parse)

@@ -1213,6 +1213,8 @@ test('A clipped canvas copy leaves its origin and siblings intact',{timeout:9000
 }`})
   const c=ui.locator('[data-view=canvas] canvas')
   await c.waitFor()
+  // The first drawing precedes the measured size, so its clip is too wide.
+  for(let i=0;i<50&&await c.evaluate(c=>c.getContext('2d').getImageData(c.width*.56,c.height*.65,1,1).data[3]);i++)await c.page().waitForTimeout(20)
   const pixels=await c.evaluate(c=>[[5,5],[15,15],[35,15],[45,65],[56,65],[70,40],[80,82]].map(([x,y])=>
     [...c.getContext('2d').getImageData(c.width*x/100,c.height*y/100,1,1).data]))
   const white=[255,255,255,255],black=[0,0,0,255]

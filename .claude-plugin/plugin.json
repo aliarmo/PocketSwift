@@ -1,7 +1,7 @@
 {
   "name": "pocketswift",
   "description": "Describe an iPhone app and tap it in a live SwiftUI preview while Claude writes it. No Xcode.",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "author": { "name": "aliarmo" },
   "homepage": "https://github.com/aliarmo/PocketSwift",
   "repository": "https://github.com/aliarmo/PocketSwift",

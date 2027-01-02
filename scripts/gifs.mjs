@@ -1,4 +1,5 @@
-// Record a short GIF of every example for the README. Each example is
+// Record a short animated WebP of every example for the README. GitHub hides
+// linked GIFs in a README until its own player loads. Each example is
 // exported to an offline page, opened with the network off and operated
 // through its own controls. The ring marks where the pointer pressed.
 // Usage: node scripts/gifs.mjs [Name ...]   Needs Chrome and FFmpeg.
@@ -15,9 +16,9 @@ import assert from 'node:assert/strict'
 const tap = (name, role = 'button') => ['tap', role, name]
 const type = (name, text) => ['type', name, text]
 const wait = (ms) => ['wait', ms]
-// [source under examples/, steps, palette when the default shows bands, frames per second]
+// [source under examples/, steps, frames per second]
 const examples = {
-  Slope: ['Slope', [['steer', -1, 380, 1, 380], ['flip'], wait(1000), ['steer', 1, 420, 0, 450]], 'max_colors=224:stats_mode=full', 20],
+  Slope: ['Slope', [['steer', -1, 380, 1, 380], ['flip'], wait(1000), ['steer', 1, 420, 0, 450]], 20],
   Bloom: ['Bloom.swift', [wait(900), tap('Flip colors'), wait(1200), tap('Flip colors'), wait(900)]],
   Prism: ['Prism', [wait(1200), tap('Switch finish'), wait(1800)]],
   Orbit: ['Orbit.swift', [wait(600), ['drag', 0.5, 0.42, 0.3, 0.34], wait(700), tap('Orbit paths', 'switch'), wait(900)]],
@@ -47,7 +48,7 @@ const browser = await chromium.launch(
   process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : { channel: 'chrome' },
 )
 try {
-  for (const [name, [source, steps, palette = 'max_colors=96:stats_mode=diff', fps = 10]] of Object.entries(examples)) {
+  for (const [name, [source, steps, fps = 10]] of Object.entries(examples)) {
     if (names.length && !names.includes(name)) continue
     const html = join(work, name + '.html')
     await promisify(execFile)(process.execPath, ['offline.js', 'examples/' + source, html])
@@ -148,12 +149,12 @@ try {
     // Show each picture until the next one came.
     await writeFile(join(folder, 'list.txt'), frames.map(([time], i) =>
       `file '${i}.jpg'\nduration ${Math.max(0, (frames[i + 1]?.[0] ?? ended) - (i ? time : Math.min(time, began)))}\n`).join(''))
-    const output = 'docs/examples/' + name + '.gif'
+    const output = 'docs/examples/' + name + '.webp'
     const ffmpeg = spawn(
       process.env.FFMPEG || 'ffmpeg',
       ['-hide_banner', '-loglevel', 'error', '-y', '-f', 'concat', '-i', join(folder, 'list.txt'),
-        '-vf', `crop=${clip.width}:${clip.height}:${clip.x}:${clip.y},fps=${fps},scale=260:-1:flags=lanczos,split[a][b];[a]palettegen=${palette}[p];[b][p]paletteuse=dither=bayer:bayer_scale=4:diff_mode=rectangle`,
-        output],
+        '-vf', `crop=${clip.width}:${clip.height}:${clip.x}:${clip.y},fps=${fps},scale=260:-1:flags=lanczos`,
+        '-c:v', 'libwebp_anim', '-quality', '80', '-loop', '0', output],
       { stdio: ['ignore', 'ignore', 'inherit'] },
     )
     const [code] = await once(ffmpeg, 'close')

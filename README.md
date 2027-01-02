@@ -119,22 +119,22 @@ The source of all 21 examples is in [examples](examples). After starting, open t
 
 <table>
 <tr>
-<td align="center" width="25%"><a href="examples/Slope"><img src="docs/examples/Slope.gif" width="170" alt="Slope"><br><b>Slope</b></a><br><sub>3D snowboard game</sub></td>
-<td align="center" width="25%"><a href="examples/Bloom.swift"><img src="docs/examples/Bloom.gif" width="170" alt="Bloom"><br><b>Bloom</b></a><br><sub>Generative art with live controls</sub></td>
-<td align="center" width="25%"><a href="examples/Prism"><img src="docs/examples/Prism.gif" width="170" alt="Prism"><br><b>Prism</b></a><br><sub>3D model and finishes</sub></td>
-<td align="center" width="25%"><a href="examples/Orbit.swift"><img src="docs/examples/Orbit.gif" width="170" alt="Orbit"><br><b>Orbit</b></a><br><sub>Canvas animation and dragging</sub></td>
+<td align="center" width="25%"><a href="examples/Slope"><img src="docs/examples/Slope.webp" width="170" alt="Slope"><br><b>Slope</b></a><br><sub>3D snowboard game</sub></td>
+<td align="center" width="25%"><a href="examples/Bloom.swift"><img src="docs/examples/Bloom.webp" width="170" alt="Bloom"><br><b>Bloom</b></a><br><sub>Generative art with live controls</sub></td>
+<td align="center" width="25%"><a href="examples/Prism"><img src="docs/examples/Prism.webp" width="170" alt="Prism"><br><b>Prism</b></a><br><sub>3D model and finishes</sub></td>
+<td align="center" width="25%"><a href="examples/Orbit.swift"><img src="docs/examples/Orbit.webp" width="170" alt="Orbit"><br><b>Orbit</b></a><br><sub>Canvas animation and dragging</sub></td>
 </tr>
 <tr>
-<td align="center" width="25%"><a href="examples/Relay.swift"><img src="docs/examples/Relay.gif" width="170" alt="Relay"><br><b>Relay</b></a><br><sub>Spring animation</sub></td>
-<td align="center" width="25%"><a href="examples/Closet"><img src="docs/examples/Closet.gif" width="170" alt="Closet"><br><b>Closet</b></a><br><sub>Outfit planner, in Chinese</sub></td>
-<td align="center" width="25%"><a href="examples/Daybook.swift"><img src="docs/examples/Daybook.gif" width="170" alt="Daybook"><br><b>Daybook</b></a><br><sub>Notes with navigation and storage</sub></td>
-<td align="center" width="25%"><a href="examples/Queue.swift"><img src="docs/examples/Queue.gif" width="170" alt="Queue"><br><b>Queue</b></a><br><sub>Reading list with input and reordering</sub></td>
+<td align="center" width="25%"><a href="examples/Relay.swift"><img src="docs/examples/Relay.webp" width="170" alt="Relay"><br><b>Relay</b></a><br><sub>Spring animation</sub></td>
+<td align="center" width="25%"><a href="examples/Closet"><img src="docs/examples/Closet.webp" width="170" alt="Closet"><br><b>Closet</b></a><br><sub>Outfit planner, in Chinese</sub></td>
+<td align="center" width="25%"><a href="examples/Daybook.swift"><img src="docs/examples/Daybook.webp" width="170" alt="Daybook"><br><b>Daybook</b></a><br><sub>Notes with navigation and storage</sub></td>
+<td align="center" width="25%"><a href="examples/Queue.swift"><img src="docs/examples/Queue.webp" width="170" alt="Queue"><br><b>Queue</b></a><br><sub>Reading list with input and reordering</sub></td>
 </tr>
 <tr>
-<td align="center" width="25%"><a href="examples/Swatches.swift"><img src="docs/examples/Swatches.gif" width="170" alt="Swatches"><br><b>Swatches</b></a><br><sub>Color library with a grid and tabs</sub></td>
-<td align="center" width="25%"><a href="examples/Tide.swift"><img src="docs/examples/Tide.gif" width="170" alt="Tide"><br><b>Tide</b></a><br><sub>Water tracker</sub></td>
-<td align="center" width="25%"><a href="examples/Kit.swift"><img src="docs/examples/Kit.gif" width="170" alt="Kit"><br><b>Kit</b></a><br><sub>Checklist</sub></td>
-<td align="center" width="25%"><a href="examples/FieldNotes"><img src="docs/examples/FieldNotes.gif" width="170" alt="FieldNotes"><br><b>FieldNotes</b></a><br><sub>Field notes with photos and location</sub></td>
+<td align="center" width="25%"><a href="examples/Swatches.swift"><img src="docs/examples/Swatches.webp" width="170" alt="Swatches"><br><b>Swatches</b></a><br><sub>Color library with a grid and tabs</sub></td>
+<td align="center" width="25%"><a href="examples/Tide.swift"><img src="docs/examples/Tide.webp" width="170" alt="Tide"><br><b>Tide</b></a><br><sub>Water tracker</sub></td>
+<td align="center" width="25%"><a href="examples/Kit.swift"><img src="docs/examples/Kit.webp" width="170" alt="Kit"><br><b>Kit</b></a><br><sub>Checklist</sub></td>
+<td align="center" width="25%"><a href="examples/FieldNotes"><img src="docs/examples/FieldNotes.webp" width="170" alt="FieldNotes"><br><b>FieldNotes</b></a><br><sub>Field notes with photos and location</sub></td>
 </tr>
 </table>
 
@@ -146,16 +146,16 @@ Claude Code wrote these apps in PocketSwift from one to three messages each. The
 
 <table>
 <tr>
-<td align="center" width="25%"><a href="examples/Agent/Habits"><img src="docs/examples/Habits.gif" width="170" alt="Habits"><br><b>Habits</b></a><br><sub>Habit tracker</sub></td>
-<td align="center" width="25%"><a href="examples/Agent/Recipes"><img src="docs/examples/Recipes.gif" width="170" alt="Recipes"><br><b>Recipes</b></a><br><sub>Recipes</sub></td>
-<td align="center" width="25%"><a href="examples/Agent/Workouts"><img src="docs/examples/Workouts.gif" width="170" alt="Workouts"><br><b>Workouts</b></a><br><sub>Workout log</sub></td>
-<td align="center" width="25%"><a href="examples/Agent/Trips"><img src="docs/examples/Trips.gif" width="170" alt="Trips"><br><b>Trips</b></a><br><sub>Trip planner</sub></td>
+<td align="center" width="25%"><a href="examples/Agent/Habits"><img src="docs/examples/Habits.webp" width="170" alt="Habits"><br><b>Habits</b></a><br><sub>Habit tracker</sub></td>
+<td align="center" width="25%"><a href="examples/Agent/Recipes"><img src="docs/examples/Recipes.webp" width="170" alt="Recipes"><br><b>Recipes</b></a><br><sub>Recipes</sub></td>
+<td align="center" width="25%"><a href="examples/Agent/Workouts"><img src="docs/examples/Workouts.webp" width="170" alt="Workouts"><br><b>Workouts</b></a><br><sub>Workout log</sub></td>
+<td align="center" width="25%"><a href="examples/Agent/Trips"><img src="docs/examples/Trips.webp" width="170" alt="Trips"><br><b>Trips</b></a><br><sub>Trip planner</sub></td>
 </tr>
 <tr>
-<td align="center" width="25%"><a href="examples/Agent/Reading"><img src="docs/examples/Reading.gif" width="170" alt="Reading"><br><b>Reading</b></a><br><sub>Reading journal</sub></td>
-<td align="center" width="25%"><a href="examples/Agent/Water"><img src="docs/examples/Water.gif" width="170" alt="Water"><br><b>Water</b></a><br><sub>Water reminder</sub></td>
-<td align="center" width="25%"><a href="examples/Agent/Todo"><img src="docs/examples/Todo.gif" width="170" alt="Todo"><br><b>Todo</b></a><br><sub>To-do list</sub></td>
-<td align="center" width="25%"><a href="examples/Agent/Pomodoro"><img src="docs/examples/Pomodoro.gif" width="170" alt="Pomodoro"><br><b>Pomodoro</b></a><br><sub>Pomodoro timer</sub></td>
+<td align="center" width="25%"><a href="examples/Agent/Reading"><img src="docs/examples/Reading.webp" width="170" alt="Reading"><br><b>Reading</b></a><br><sub>Reading journal</sub></td>
+<td align="center" width="25%"><a href="examples/Agent/Water"><img src="docs/examples/Water.webp" width="170" alt="Water"><br><b>Water</b></a><br><sub>Water reminder</sub></td>
+<td align="center" width="25%"><a href="examples/Agent/Todo"><img src="docs/examples/Todo.webp" width="170" alt="Todo"><br><b>Todo</b></a><br><sub>To-do list</sub></td>
+<td align="center" width="25%"><a href="examples/Agent/Pomodoro"><img src="docs/examples/Pomodoro.webp" width="170" alt="Pomodoro"><br><b>Pomodoro</b></a><br><sub>Pomodoro timer</sub></td>
 </tr>
 </table>
 
